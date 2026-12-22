@@ -195,26 +195,12 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .whatif p b{color:var(--red-ink)}
 
 
-/* ---------- affiliate slots: ledger rows, no scripts/pixels ---------- */
-.aff{margin-top:26px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);padding:18px 20px 14px}
-.aff-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line-strong);padding-bottom:10px}
-.aff-head h3{font-family:var(--serif);font-size:20px;margin:0;line-height:1.2}
-.aff-tag{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--red-ink);white-space:nowrap}
-.aff-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dotted var(--line)}
-.aff-row:last-of-type{border-bottom:0}
-.aff-row h4{margin:0;font-size:16px;line-height:1.3}
-.aff-row h4 .amt{color:var(--red-ink);font-variant-numeric:tabular-nums}
-.aff-row p{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55;max-width:58ch}
-.aff-btn{display:inline-block;cursor:pointer;font:inherit;border:1px solid var(--line-strong);background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;padding:10px 16px;border-radius:var(--radius);text-decoration:none;white-space:nowrap;min-height:44px;line-height:22px}
-.aff-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
-.aff-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
-.aff-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:10px 0 4px;border-top:1px dotted var(--line);padding-top:10px}
-.aff-soon{font-size:13px;font-weight:700;color:var(--red-ink);margin:8px 0 4px}
-.aff-slim{margin-top:26px;border-top:3px double var(--line-strong);border-bottom:1px solid var(--line-strong);padding:16px 0 14px}
-.aff-slim .aff-row{border-bottom:0;padding:8px 0 4px}
-@media(max-width:560px){.aff{padding:16px 14px 12px}.aff-row{grid-template-columns:1fr;gap:10px}.aff-btn{text-align:center}}
-
-/* ---------- support / buy me a coffee: quiet ledger row near the footer ---------- */
+/* ---------- support / buy me a coffee: slim bar under the masthead + quiet ledger row near the footer ---------- */
+.donate-top{display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:12px 0;border-bottom:1px solid var(--line)}
+.donate-top p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2);max-width:68ch}
+.donate-top p::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:9px}
+.donate-top .donate-btn{padding:8px 16px;font-size:14px;min-height:42px;flex:none}
 .donate{border-top:3px double var(--line-strong);margin-top:14px;padding:26px 0 8px}
 .donate-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
 .donate-body{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.65;max-width:62ch}
@@ -227,7 +213,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .donate-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 .donate-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:16px 0 0;
   border-top:1px dotted var(--line);padding-top:10px;max-width:92ch}
-@media(max-width:560px){.donate-row{grid-template-columns:1fr;gap:16px}.donate-btn{justify-content:center;width:100%}}
+@media(max-width:560px){.donate-row{grid-template-columns:1fr;gap:16px}.donate-btn{justify-content:center;width:100%}.donate-top{flex-direction:column;align-items:stretch;gap:10px;padding:14px 0}}
 
 /* ---------- credits ledger ---------- */
 .credits{border-top:3px double var(--line-strong);margin-top:14px;padding-top:26px}
@@ -338,7 +324,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .foot p{max-width:92ch;font-variant-numeric:tabular-nums}
 
 @media print{
-  body{background:#fff}.lang,.erase-row,input[type=range],.aff,.aff-slim,.donate{display:none!important}
+  body{background:#fff}.lang,.erase-row,input[type=range],.donate-top,.donate{display:none!important}
   .wrap{max-width:none}.stub{border-color:#000}
 }
 </style>
@@ -373,6 +359,15 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     </aside>
   </div>
 </header>
+
+<!-- SUPPORT / BUY ME A COFFEE (top): plain outbound link only. No widget, script or iframe. -->
+<aside class="donate-top" aria-label="Support this free tool">
+  <p data-i="donateTopText">Free, private, no ads — if this calculator helps you, you can keep it running with a coffee.</p>
+  <a class="donate-btn" href="https://buymeacoffee.com/incometax" target="_blank" rel="noopener noreferrer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5c0 1-1 1.2-1 2.2M11.5 3.5c0 1-1 1.2-1 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span data-i="donateBtn">Buy me a coffee →</span>
+  </a>
+</aside>
 
 <div class="grid">
   <!-- INPUTS -->
@@ -527,29 +522,6 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 
       <div id="recList" class="rec-list"></div>
 
-      <!-- AFFILIATE SLOT 1 of 2: plain outbound links only. No scripts, pixels or iframes.
-           Paste your real affiliate URLs into AFFILIATE_LINKS at the top of the script below. -->
-      <aside class="aff" aria-label="Affiliate links">
-        <div class="aff-head"><h3 data-i="affTitle">Open the account</h3><span class="aff-tag" data-i="affTag">Affiliate links</span></div>
-        <div class="aff-row">
-          <div><h4><span data-i="affWsName">Wealthsimple — FHSA / RRSP / TFSA</span> <span class="amt" data-i="affWsAmt">$25 bonus</span></h4>
-          <p data-i="affWsBody">For new funded clients (deposit terms apply). A simple place to open the FHSA, RRSP or TFSA the moves above point to — check the current offer before you sign up.</p></div>
-          <button type="button" class="aff-btn" data-aff="wealthsimple" data-i="affOpen">Open account →</button>
-        </div>
-        <div class="aff-row">
-          <div><h4><span data-i="affQtName">Questrade — self-directed FHSA / RRSP / TFSA</span> <span class="amt" data-i="affQtAmt">$50 cash back</span></h4>
-          <p data-i="affQtBody">When you fund $250 or more (terms apply). Self-directed investing if you prefer picking your own ETFs — check the current offer before you sign up.</p></div>
-          <button type="button" class="aff-btn" data-aff="questrade" data-i="affOpen">Open account →</button>
-        </div>
-        <div class="aff-row">
-          <div><h4 data-i="affCcName">Cashback credit card</h4>
-          <p data-i="affCcBody">Everyday spending back in your pocket. Compare the annual fee, cashback rate and welcome offer — and only carry a card you pay off in full each month.</p></div>
-          <button type="button" class="aff-btn" data-aff="creditCard" data-i="affSee">See the card →</button>
-        </div>
-        <p class="aff-note" data-i="affDisclosure">Affiliate links: if you open an account through these links, we may earn a commission at no cost to you. It never changes your numbers — calculations stay in your browser, and none of your numbers are sent with the link. If you tap a link, that provider sees a normal visit from your browser, like any website. Bonuses are set by each provider and can change; check the current offer and terms. Not financial advice.</p>
-        <p class="aff-soon" role="status" hidden></p>
-      </aside>
-
       <div class="whatif">
         <label for="extra" data-i="whatif">What if I contribute more to RRSP/FHSA?</label>
         <input type="range" id="extra" min="0" max="30000" step="250" value="5000" autocomplete="off">
@@ -582,17 +554,6 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
   </details>
 </section>
 
-<!-- AFFILIATE SLOT 2 of 2 (slim): same AFFILIATE_LINKS config, plain link only. -->
-<aside class="aff-slim" aria-label="Affiliate link">
-  <span class="aff-tag" data-i="affTag">Affiliate links</span>
-  <div class="aff-row">
-    <div><h4 data-i="affSlimTitle">Still need an FHSA, RRSP or TFSA?</h4>
-    <p data-i="affSlimBody">Wealthsimple and Questrade both offer new-client bonuses (terms apply, check the current offer). Opening through our links may earn us a commission at no cost to you — none of the numbers you typed are sent with the link. Not financial advice.</p></div>
-    <button type="button" class="aff-btn" data-aff="wealthsimple" data-i="affOpen">Open account →</button>
-  </div>
-  <p class="aff-soon" role="status" hidden></p>
-</aside>
-
 <!-- PRIVACY -->
 <section class="card priv" aria-label="Privacy">
   <p class="eyebrow"><span class="no">06</span><span data-i="privEyebrow">The fine print, up front</span></p>
@@ -602,9 +563,9 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     <li data-i="priv1"><strong>All calculations happen in your browser.</strong> The tax math runs on your device, in this tab — there is no server doing it for you.</li>
     <li data-i="priv2"><strong>Your numbers are never sent by this page.</strong> A security policy blocks this page from making any network connection at all, so what you type cannot be uploaded by the calculator.</li>
     <li data-i="priv3"><strong>Not stored by this page.</strong> No cookies, no local storage, no account. Like any website, the host that serves this page sees a normal page visit (such as your IP address), and your browser may keep the visit in its history or restore form values when you reopen it — that is your browser, not this page storing your numbers.</li>
-    <li data-i="priv4"><strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The two labelled affiliate boxes and the “buy me a coffee” button are plain links — they load nothing and receive none of your numbers. If you tap one, that destination site will see a normal visit from your browser (such as your IP address), like any link you open.</li>
+    <li data-i="priv4"><strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The “buy me a coffee” buttons are plain links — they load nothing and receive none of your numbers. If you tap one, that destination site will see a normal visit from your browser (such as your IP address), like any link you open.</li>
     <li data-i="priv5"><strong>It works offline.</strong> Once the page has loaded, you can turn on airplane mode and keep calculating — proof nothing needs to phone home.</li>
-    <li data-i="priv6"><strong>Links only act when you tap them.</strong> Official source links, the labelled affiliate links and the coffee link open in a new tab. They receive none of your numbers, though the destination will see a normal visit from your browser when you tap.</li>
+    <li data-i="priv6"><strong>Links only act when you tap them.</strong> Official source links and the coffee links open in a new tab. They receive none of your numbers, though the destination will see a normal visit from your browser when you tap.</li>
   </ul>
   <div class="verify" data-i="verify"><strong>Don't take our word for it:</strong> open your browser's developer tools → Network tab, then type your salary. You'll see zero requests. Or load the page, switch to airplane mode, and watch it keep working.</div>
   <div class="erase-row">
@@ -653,7 +614,12 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 <script>
 "use strict";
 /* ============================================================
-   AFFILIATE LINKS — owner: paste your real affiliate URLs here.
+   AFFILIATE LINKS — PAUSED (owner decision, Dec 2026): both
+   affiliate placements were removed from the page; nothing
+   affiliate is rendered. This config and the aff* strings in
+   the i18n table below are kept only so the slots can be
+   re-added later. To re-activate: restore the two placements,
+   then paste your real affiliate URLs here.
    This is the ONLY place to change. Join each program, copy your
    personal affiliate/referral link, and replace the placeholder.
    Only https:// URLs are accepted; anything else (placeholder,
@@ -708,9 +674,9 @@ var T={
  priv1:"<strong>All calculations happen in your browser.</strong> The tax math runs on your device, in this tab — there is no server doing it for you.",
  priv2:"<strong>Your numbers are never sent by this page.</strong> A security policy blocks this page from making any network connection at all, so what you type cannot be uploaded by the calculator.",
  priv3:"<strong>Not stored by this page.</strong> No cookies, no local storage, no account. Like any website, the host that serves this page sees a normal page visit (such as your IP address), and your browser may keep the visit in its history or restore form values when you reopen it — that is your browser, not this page storing your numbers.",
- priv4:"<strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The two labelled affiliate boxes and the “buy me a coffee” button are plain links — they load nothing and receive none of your numbers. If you tap one, that destination site will see a normal visit from your browser (such as your IP address), like any link you open.",
+ priv4:"<strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The “buy me a coffee” buttons are plain links — they load nothing and receive none of your numbers. If you tap one, that destination site will see a normal visit from your browser (such as your IP address), like any link you open.",
  priv5:"<strong>It works offline.</strong> Once the page has loaded, you can turn on airplane mode and keep calculating — proof nothing needs to phone home.",
- priv6:"<strong>Links only act when you tap them.</strong> Official source links, the labelled affiliate links and the coffee link open in a new tab. They receive none of your numbers, though the destination will see a normal visit from your browser when you tap.",
+ priv6:"<strong>Links only act when you tap them.</strong> Official source links and the coffee links open in a new tab. They receive none of your numbers, though the destination will see a normal visit from your browser when you tap.",
  verify:"<strong>Don't take our word for it:</strong> open your browser's developer tools → Network tab, then type your salary. You'll see zero requests. Or load the page, switch to airplane mode, and watch it keep working.",
  erase:"Erase everything I entered",erased:"Erased from this page. What you typed was never sent or stored by the calculator.",
  formEyebrow:"The form",stubEyebrow:"Statement of take-home pay",recEyebrow:"The ledger of moves",privEyebrow:"The fine print, up front",yourNumbers:"Your numbers",numbersSub:"Employment income only. Everything is calculated in your browser — nothing you type is sent or stored by this page.",
@@ -749,6 +715,7 @@ var T={
  affSlimBody:"Wealthsimple and Questrade both offer new-client bonuses (terms apply, check the current offer). Opening through our links may earn us a commission at no cost to you — none of the numbers you typed are sent with the link. Not financial advice.",
  affSoon:"Link coming soon — this affiliate link has not been set up yet.",
  donateEyebrow:"Support this free tool",donateTitle:"Buy me a coffee",donateBtn:"Buy me a coffee →",
+ donateTopText:"Free, private, no ads — if this calculator helps you, you can keep it running with a coffee.",donateSoon:"Link coming soon.",
  donateBody:"This calculator is free, does not track you, and never sends or stores the numbers you type. If it saved you money — or just made tax season less confusing — you can buy me a coffee. No pressure: it stays free either way.",
  donateNote:"Optional, one-time support via Buy Me a Coffee (the link opens in a new tab). This is a personal tip, not a charitable donation — it is not tax-deductible, and no tax receipt is issued. Buy Me a Coffee will see a normal visit from your browser when you tap it, but none of your numbers.",
  discTitle:"Estimate only — not tax advice.",
@@ -765,9 +732,9 @@ var T={
  priv1:"<strong>Tous les calculs se font dans votre navigateur.</strong> Les calculs d'impôt roulent sur votre appareil, dans cet onglet — aucun serveur ne les fait pour vous.",
  priv2:"<strong>Vos chiffres ne sont jamais transmis par cette page.</strong> Une politique de sécurité empêche cette page d'établir la moindre connexion réseau, donc ce que vous tapez ne peut pas être envoyé par le calculateur.",
  priv3:"<strong>Non enregistré par cette page.</strong> Aucun témoin (cookie), aucun stockage local, aucun compte. Comme pour tout site Web, l'hébergeur qui sert cette page voit une visite normale (par exemple votre adresse IP), et votre navigateur peut garder la visite dans son historique ou restaurer les valeurs du formulaire à la réouverture — c'est votre navigateur, pas cette page qui enregistre vos chiffres.",
- priv4:"<strong>Aucun traqueur, aucune analytique.</strong> Aucun script, police ou image de tiers n'est chargé. Les deux encadrés d'affiliation étiquetés et le bouton « offrez-moi un café » sont de simples liens — ils ne chargent rien et ne reçoivent aucun de vos chiffres. Si vous touchez un lien, le site de destination verra une visite normale de votre navigateur (par exemple votre adresse IP), comme pour tout lien que vous ouvrez.",
+ priv4:"<strong>Aucun traqueur, aucune analytique.</strong> Aucun script, police ou image de tiers n'est chargé. Les boutons « offrez-moi un café » sont de simples liens — ils ne chargent rien et ne reçoivent aucun de vos chiffres. Si vous touchez un lien, le site de destination verra une visite normale de votre navigateur (par exemple votre adresse IP), comme pour tout lien que vous ouvrez.",
  priv5:"<strong>Il fonctionne hors ligne.</strong> Une fois la page chargée, activez le mode avion et continuez à calculer — la preuve que rien n'a besoin de « téléphoner à la maison ».",
- priv6:"<strong>Les liens n'agissent que si vous les touchez.</strong> Les liens officiels, les liens d'affiliation étiquetés et le lien café s'ouvrent dans un nouvel onglet. Ils ne reçoivent aucun de vos chiffres, mais la destination verra une visite normale de votre navigateur lorsque vous touchez un lien.",
+ priv6:"<strong>Les liens n'agissent que si vous les touchez.</strong> Les liens officiels et les liens café s'ouvrent dans un nouvel onglet. Ils ne reçoivent aucun de vos chiffres, mais la destination verra une visite normale de votre navigateur lorsque vous touchez un lien.",
  verify:"<strong>Ne nous croyez pas sur parole :</strong> ouvrez les outils de développement de votre navigateur → onglet Réseau, puis tapez votre salaire. Vous verrez zéro requête. Ou chargez la page, passez en mode avion, et regardez-la continuer à fonctionner.",
  erase:"Effacer tout ce que j'ai saisi",erased:"Effacé de cette page. Ce que vous aviez tapé n'a jamais été transmis ni enregistré par le calculateur.",
  formEyebrow:"Le formulaire",stubEyebrow:"État du salaire net",recEyebrow:"Le registre des stratégies",privEyebrow:"Les petits caractères, en premier",yourNumbers:"Vos chiffres",numbersSub:"Revenu d'emploi seulement. Tout se calcule dans votre navigateur — rien de ce que vous tapez n'est transmis ni enregistré par cette page.",
@@ -806,6 +773,7 @@ var T={
  affSlimBody:"Wealthsimple et Questrade offrent tous deux des primes aux nouveaux clients (conditions applicables, vérifiez l'offre actuelle). Ouvrir un compte par nos liens peut nous rapporter une commission, sans frais pour vous — aucun des chiffres que vous avez tapés n'est transmis avec le lien. Ce n'est pas un avis financier.",
  affSoon:"Lien bientôt disponible — ce lien d'affiliation n'est pas encore configuré.",
  donateEyebrow:"Soutenez cet outil gratuit",donateTitle:"Offrez-moi un café",donateBtn:"Offrir un café →",
+ donateTopText:"Gratuit, privé, sans publicité — si ce calculateur vous aide, vous pouvez le soutenir avec un café.",donateSoon:"Lien bientôt disponible.",
  donateBody:"Ce calculateur est gratuit, ne vous suit pas, et ne transmet ni n'enregistre jamais les chiffres que vous tapez. S'il vous a fait économiser — ou simplement rendu la saison des impôts moins confuse — vous pouvez m'offrir un café. Sans pression : il reste gratuit dans tous les cas.",
  donateNote:"Soutien optionnel et ponctuel via Buy Me a Coffee (le lien s'ouvre dans un nouvel onglet). Il s'agit d'un pourboire personnel, pas d'un don de bienfaisance — ce n'est pas déductible d'impôt et aucun reçu fiscal n'est émis. Buy Me a Coffee verra une visite normale de votre navigateur lorsque vous touchez le lien, mais aucun de vos chiffres.",
  discTitle:"Estimation seulement — pas un avis fiscal.",
@@ -1617,41 +1585,19 @@ function validHttpsUrl(url){
     return (u.protocol==="https:" && u.hostname) ? u.href : "";
   }catch(e){ return ""; }
 }
-/* affiliate slots: a real https link turns the placeholder button into
-   a plain outbound anchor; otherwise it stays a <button> (no href, so
-   middle-click / right-click-open cannot spawn a duplicate page) and
-   clicking it only shows the "link coming soon" note. */
-Array.prototype.forEach.call(document.querySelectorAll("[data-aff]"),function(el){
-  var url=validHttpsUrl(AFFILIATE_LINKS[el.getAttribute("data-aff")]);
-  if(url){
-    var a=document.createElement("a");
-    a.className=el.className; a.href=url; a.target="_blank";
-    a.rel="sponsored noopener noreferrer";
-    a.setAttribute("data-aff",el.getAttribute("data-aff"));
-    a.setAttribute("data-i",el.getAttribute("data-i"));
-    a.textContent=el.textContent;
-    el.parentNode.replaceChild(a,el);
-  }else{
-    el.addEventListener("click",function(){
-      var box=el.closest(".aff,.aff-slim"), note=box?box.querySelector(".aff-soon"):null;
-      if(note){ note.textContent=t("affSoon"); note.hidden=false; }
-    });
-  }
-});
 /* donate / buy me a coffee: same https-only rule. A valid link stays a
    plain outbound anchor; an invalid one becomes a placeholder button. */
-(function(){
-  var a=$("donateBtn"); if(!a)return;
+Array.prototype.forEach.call(document.querySelectorAll(".donate-btn"),function(a){
   var url=validHttpsUrl(DONATE_LINK);
   if(url){ a.href=url; return; }
   var b=document.createElement("button");
-  b.type="button"; b.className=a.className; b.id=a.id; b.innerHTML=a.innerHTML;
+  b.type="button"; b.className=a.className; if(a.id)b.id=a.id; b.innerHTML=a.innerHTML;
   a.parentNode.replaceChild(b,a);
   b.addEventListener("click",function(){
-    var note=b.closest(".donate").querySelector(".donate-note");
-    if(note)note.textContent=t("affSoon");
+    var sec=b.closest(".donate"), note=sec?sec.querySelector(".donate-note"):null;
+    if(note)note.textContent=t("donateSoon");
   });
-})();
+});
 $("langFr").addEventListener("click",function(){setLang("fr");});
 Array.prototype.forEach.call(document.querySelectorAll("#incomeSeg button"),function(b){
   b.addEventListener("click",function(){
