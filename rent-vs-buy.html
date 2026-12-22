@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Rent vs Buy Calculator Canada 2026 — Which Wins?</title>
+<meta name="description" content="Free, private rent vs buy calculator for Canada 2026: compare net worth and break-even year with Canadian mortgage math, CMHC insurance and equal monthly outlays. No ads, no sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161411">
+<script>document.documentElement.setAttribute("data-theme",window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<link rel="canonical" href="https://refundready.ca/rent-vs-buy.html">
+<link rel="alternate" hreflang="en-CA" href="https://refundready.ca/rent-vs-buy.html">
+<link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/rent-vs-buy.html">
+<link rel="alternate" hreflang="x-default" href="https://refundready.ca/rent-vs-buy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RefundReady">
+<meta property="og:title" content="Rent vs Buy Calculator Canada 2026 — Which Wins?">
+<meta property="og:description" content="Compare renting and investing vs buying a home in Canada: net worth, break-even year, CMHC insurance and equal monthly outlays. Free and private — no ads, no sign-up.">
+<meta property="og:url" content="https://refundready.ca/rent-vs-buy.html">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://refundready.ca/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RefundReady — free, private Canadian rent vs buy calculator for 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rent vs Buy Calculator Canada 2026 — Which Wins?">
+<meta name="twitter:description" content="Rent and invest, or buy? Compare net worth and the break-even year with Canadian mortgage and CMHC math. Free, private, no sign-up.">
+<meta name="twitter:image" content="https://refundready.ca/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","@id":"https://refundready.ca/rent-vs-buy.html#app","name":"RefundReady — Rent vs Buy Calculator Canada 2026","url":"https://refundready.ca/rent-vs-buy.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":["en-CA","fr-CA"],"description":"Free, private Canadian rent vs buy calculator: monthly simulation with semi-annual mortgage compounding, CMHC mortgage insurance, equal monthly outlays, net worth comparison and break-even year.","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"featureList":["Rent vs buy net worth comparison","Break-even year and year-by-year table","Canadian semi-annual mortgage compounding","CMHC premium and provincial premium tax","English and French","Private: calculations run in the browser, no sign-up, no tracking, no ads"]},
+ {"@type":"FAQPage","@id":"https://refundready.ca/rent-vs-buy.html#faq","inLanguage":"en-CA","mainEntity":[
+  {"@type":"Question","name":"Is it better to rent or buy a home in Canada?","acceptedAnswer":{"@type":"Answer","text":"It depends mainly on how long you stay, home-price growth, rent, the mortgage rate and what the renter earns investing the down payment. Buying usually needs several years to overcome closing and selling costs. This calculator simulates both paths month by month with the same monthly outlay, so you can see the break-even year for your own numbers instead of a rule of thumb."}},
+  {"@type":"Question","name":"How does this calculator compare renting and buying fairly?","acceptedAnswer":{"@type":"Answer","text":"Both sides spend the same each month. The buyer pays the mortgage, property tax, insurance, maintenance and condo fees. The renter pays rent and invests the difference, starting with the down payment, closing costs and any CMHC premium tax the buyer spent upfront. At the end, buying net worth is the home value after selling costs minus the mortgage balance, and renting net worth is the investment portfolio."}},
+  {"@type":"Question","name":"What happens with less than 20% down in Canada?","acceptedAnswer":{"@type":"Answer","text":"Mortgage default insurance (usually CMHC) is generally required, and the premium is added to the loan: 2.80% at 80.01–85% loan-to-value, 3.10% at 85.01–90%, and 4.00% at 90.01–95%, plus 0.20% if amortization is over 25 years. Ontario, Quebec and Saskatchewan also charge sales tax on the premium, paid in cash at closing. Insured mortgages are not available at a purchase price of $1.5 million or more, so 20% down is needed there."}},
+  {"@type":"Question","name":"Are my numbers sent anywhere or stored?","acceptedAnswer":{"@type":"Answer","text":"No. Every calculation runs in your browser, and a Content-Security-Policy blocks the page from making any network connection at all. No sign-up, no tracking, no analytics, no ads. The numbers you type are never sent or stored by this page."}}
+ ]}
+]}
+</script>
+<style>
+:root{
+  --paper:#f7f5f0; --sheet:#fffdf8; --ink:#191713; --ink2:#4c473e; --muted:#716a5e;
+  --line:#d8d2c4; --line-strong:#191713; --red:#d80621; --red-ink:#b0051a;
+  --field:#fffdf8; --wash:#efeadf; --focus:#d80621;
+  --radius:3px;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){color-scheme:dark;--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);transition:background-color .25s ease,color .25s ease;font-family:var(--sans);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+::selection{background:var(--red);color:#fff}
+button,select,input{min-height:42px;font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+.num,td:last-child,.paygrid b,.rate b,.brow .tax,.brow .rng{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- masthead: newspaper nameplate, not a hero card ---------- */
+.masthead{border-top:6px solid var(--line-strong);margin-top:18px;padding-top:10px}
+.mast-rule{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  border-bottom:1px solid var(--line-strong);padding-bottom:8px}
+.badge{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.badge::before{content:"";display:inline-block;width:9px;height:9px;background:var(--red);margin-right:9px}
+.lang{display:flex;gap:2px;flex:none}
+.lang button{border:1px solid transparent;background:none;cursor:pointer;padding:6px 10px;min-height:38px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);border-radius:var(--radius)}
+.lang button:hover{color:var(--ink)}
+.lang button.on{color:var(--ink);border-color:var(--line-strong);box-shadow:inset 0 -3px 0 var(--red)}
+.mast-tools{display:flex;align-items:center;gap:10px;flex:none}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);
+  background:transparent;color:var(--ink);cursor:pointer;padding:6px 12px;min-height:38px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;border-radius:var(--radius)}
+.theme-btn:hover{background:var(--wash)}
+.theme-btn svg{flex:none;color:var(--red)}
+.theme-btn .icon-sun{display:none}
+:root[data-theme="dark"] .theme-btn .icon-sun{display:block}
+:root[data-theme="dark"] .theme-btn .icon-moon{display:none}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:560px){.badge{font-size:10.5px;letter-spacing:.1em}.theme-btn{padding:6px 9px}.mast-tools{gap:6px}.lang button{padding:6px 7px}}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:28px;
+  padding:26px 0 24px;border-bottom:3px double var(--line-strong)}
+@media(max-width:760px){.mast-grid{grid-template-columns:1fr;gap:18px;padding:20px 0}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,5.2vw,54px);line-height:1.04;
+  letter-spacing:-.015em;margin:0 0 14px;max-width:15ch;text-wrap:balance}
+.lede{margin:0;font-size:17px;line-height:1.55;color:var(--ink2);max-width:56ch}
+.privacy-note{border-left:1px solid var(--line-strong);padding-left:20px;align-self:start}
+@media(max-width:760px){.privacy-note{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}}
+.privacy-pill{display:flex;gap:9px;align-items:flex-start;font-weight:700;font-size:15px;line-height:1.4}
+.privacy-pill svg{flex:none;margin-top:2px;color:var(--red)}
+.trust{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:var(--ink2)}
+.trust li{padding:5px 0;border-top:1px dotted var(--line);display:flex;justify-content:space-between;gap:10px}
+.trust li::after{content:"—";color:var(--red);font-weight:700}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:372px minmax(0,1fr);gap:0;margin-top:0;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:26px 0}
+.form-card{padding-right:32px;border-right:1px solid var(--line)}
+.results-col{padding-left:32px;min-width:0}
+@media(max-width:900px){
+  .form-card{padding-right:0;border-right:0;border-bottom:1px solid var(--line-strong)}
+  .results-col{padding-left:0}
+}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.eyebrow .no{color:var(--red);font-family:var(--mono);letter-spacing:0;margin-right:8px}
+.card h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px;line-height:1.15}
+.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px;line-height:1.55;max-width:62ch}
+
+/* ---------- form: government-form fields ---------- */
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:20px 0 7px}
+.hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12.5px}
+select,input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--ink2);border-radius:var(--radius);
+  background:var(--field);font-size:16px;font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+select:hover,input[type=number]:hover{border-color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--focus)}
+input:invalid{border-color:var(--red);border-style:dashed}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.money input{padding-left:28px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;
+  background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius)}
+input[type=range]::-webkit-slider-thumb:hover{border-color:var(--red);background:var(--red)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius)}
+input[type=range]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--ink2);border-radius:var(--radius);overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;cursor:pointer;font-weight:600;font-size:14px;min-height:42px}
+.seg button+button{border-left:1px solid var(--ink2)}
+.seg button:hover{background:var(--wash)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+details{margin-top:24px;border-top:1px solid var(--line-strong)}
+summary{cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;
+  padding:14px 0 4px;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-family:var(--mono);color:var(--red);font-size:16px}
+details[open ] summary::after{content:"–"}
+.check{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:14.5px;letter-spacing:0;
+  text-transform:none;margin:20px 0 0;cursor:pointer;line-height:1.4}
+.check input{width:21px;height:21px;flex:none;margin:1px 0 0;accent-color:var(--red);cursor:pointer}
+
+/* ---------- results: the pay stub ---------- */
+.stub{background:var(--sheet);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:24px 26px 26px;margin-top:26px;position:relative}
+.stub::before{content:"";position:absolute;left:0;right:0;top:5px;border-top:1px dotted var(--line)}
+@media(max-width:560px){.stub{padding:20px 16px 22px}}
+.stub-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  border-bottom:1px solid var(--line-strong);padding-bottom:10px;margin-bottom:18px}
+.stub-head .eyebrow{margin:0}
+.stub-head .boxno{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.takehome .amt{font-family:var(--serif);font-size:clamp(52px,8.5vw,84px);font-weight:700;
+  letter-spacing:-.03em;line-height:.98;font-variant-numeric:tabular-nums lining-nums}
+.takehome .per{color:var(--ink2);font-size:14.5px;margin-top:8px}
+.zero-note{border:1px dashed var(--red);color:var(--red-ink);padding:10px 12px;font-size:14px;
+  margin:14px 0 0;border-radius:var(--radius);max-width:52ch}
+.paygrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line)}
+.paygrid div{padding:12px 14px 12px 0}
+.paygrid div+div{border-left:1px solid var(--line);padding-left:14px}
+.paygrid span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.paygrid b{display:block;font-family:var(--serif);font-size:clamp(19px,3vw,26px);font-weight:700;margin-top:2px}
+.stack{display:flex;height:14px;border:1px solid var(--line-strong);border-radius:0;overflow:hidden;margin:22px 0 9px;background:var(--wash)}
+.stack i{display:block;height:100%;transition:width .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+td{padding:9px 2px;border-bottom:1px dotted var(--line)}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+tr.total td{border-bottom:0;border-top:2px solid var(--line-strong);font-weight:800;padding-top:11px}
+tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border-top:1px solid var(--line-strong)}
+.rate{padding:14px 18px 2px 0}
+.rate+.rate{border-left:1px solid var(--line);padding-left:18px}
+.rate b{font-family:var(--serif);font-size:34px;font-weight:700;display:block;line-height:1.05}
+.rate span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px;max-width:30ch}
+@media(max-width:480px){.rates{grid-template-columns:1fr 1fr}.rate b{font-size:27px}}
+
+/* brackets as ledger rows */
+.brackets{margin-top:26px;border-top:1px solid var(--line-strong);padding-top:16px}
+.brackets h2{font-size:19px}
+.brow{display:grid;grid-template-columns:150px 1fr 92px;gap:14px;align-items:center;font-size:13px;
+  padding:7px 0;border-bottom:1px dotted var(--line)}
+.brow:last-child{border-bottom:0}
+.brow .bar{height:9px;background:var(--wash);border:1px solid var(--line);overflow:hidden}
+.brow .bar i{display:block;height:100%;background:var(--ink);transition:width .35s ease}
+.brow .tax{text-align:right;font-weight:700}
+.brow.dim{opacity:.42}
+.brow .rng{color:var(--muted);font-size:12px}
+@media(max-width:560px){.brow{grid-template-columns:112px 1fr 76px;gap:9px}}
+
+/* ---------- recommendations: ledger / margin entries ---------- */
+.recs{padding-top:30px}
+.rec-list{counter-reset:rec;border-top:2px solid var(--line-strong);margin-top:14px}
+.rec{counter-increment:rec;position:relative;padding:20px 0 20px 56px;border-bottom:1px solid var(--line)}
+.rec::before{content:counter(rec,decimal-leading-zero);position:absolute;left:0;top:22px;
+  font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
+.rec.best::before{color:var(--red)}
+@media(max-width:560px){.rec{padding-left:42px}}
+.rec .tag{display:block;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.rec.best .tag{color:var(--red-ink)}
+.rec h3{font-family:var(--serif);margin:0 0 7px;font-size:clamp(19px,2.6vw,23px);line-height:1.28;
+  font-weight:700;letter-spacing:-.01em;max-width:34ch;text-wrap:balance}
+.rec p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;max-width:64ch}
+.rec .impact{color:var(--red-ink);white-space:nowrap}
+.rec .apply{margin-top:14px;border:1px solid var(--line-strong);background:var(--ink);color:var(--paper);
+  font-weight:700;font-size:14px;padding:10px 18px;border-radius:var(--radius);cursor:pointer;min-height:44px;
+  transition:background .12s,transform .06s}
+.rec .apply:hover{background:var(--red);border-color:var(--red);color:#fff}
+.rec .apply:active{transform:translateY(1px)}
+.rec .apply:focus-visible,.erase:focus-visible,.lang button:focus-visible,.seg button:focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px}
+.rec .deadline{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:12px}
+.rec .deadline::before{content:"▸ ";color:var(--red)}
+
+.whatif{margin-top:26px;border:1px solid var(--line-strong);border-radius:var(--radius);
+  background:var(--sheet);padding:18px 20px 20px}
+.whatif label{margin-top:0}
+.whatif output{font-family:var(--serif);font-weight:700;font-size:30px;display:block;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.whatif p{margin:7px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.6;max-width:62ch}
+.whatif p b{color:var(--red-ink)}
+
+
+/* ---------- support / buy me a coffee: slim bar under the masthead + quiet ledger row near the footer ---------- */
+.donate-top{display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:12px 0;border-bottom:1px solid var(--line)}
+.donate-top p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2);max-width:68ch}
+.donate-top p::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:9px}
+.donate-top .donate-btn{padding:8px 16px;font-size:14px;min-height:42px;flex:none}
+.donate{border-top:3px double var(--line-strong);margin-top:14px;padding:26px 0 8px}
+.donate-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.donate-body{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.65;max-width:62ch}
+.donate-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-strong);
+  background:transparent;color:var(--ink);font-weight:700;font-size:15px;padding:12px 20px;
+  border-radius:var(--radius);text-decoration:none;white-space:nowrap;min-height:48px}
+.donate-btn svg{flex:none;color:var(--red)}
+.donate-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.donate-btn:hover svg{color:#fff}
+.donate-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.donate-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:16px 0 0;
+  border-top:1px dotted var(--line);padding-top:10px;max-width:92ch}
+@media(max-width:560px){.donate-row{grid-template-columns:1fr;gap:16px}.donate-btn{justify-content:center;width:100%}.donate-top{flex-direction:column;align-items:stretch;gap:10px;padding:14px 0}}
+
+/* ---------- credits ledger ---------- */
+.credits{border-top:3px double var(--line-strong);margin-top:14px;padding-top:26px}
+.cred-total{border:1px solid var(--line-strong);background:var(--sheet);border-radius:var(--radius);padding:18px 20px;margin:16px 0 8px}
+.cred-total .big{font-family:var(--serif);font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.02;font-variant-numeric:tabular-nums}
+.cred-total p{margin:8px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.6;max-width:72ch}
+.cred-total p b{color:var(--red-ink)}
+.cred-group{font-family:var(--serif);font-size:20px;margin:26px 0 4px}
+.cred-row{display:grid;grid-template-columns:104px minmax(0,1fr) 118px;gap:14px;padding:11px 0;border-bottom:1px dotted var(--line);align-items:start}
+.cred-row .st{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;padding-top:3px}
+.cred-row .st.yes{color:var(--red-ink)} .cred-row .st.maybe{color:var(--ink2)} .cred-row .st.no,.cred-row .st.ended{color:var(--muted)}
+.cred-row h4{margin:0;font-size:15.5px;line-height:1.35}
+.cred-row p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.55;max-width:68ch}
+.cred-row .amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cred-row .amt small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+@media(max-width:560px){.cred-row{grid-template-columns:78px minmax(0,1fr) 92px;gap:9px}.cred-row h4{font-size:14.5px}}
+.cred-showing{font-size:13.5px;color:var(--ink2);margin:16px 0 4px;line-height:1.6}
+.cred-showing b{color:var(--red-ink)}
+.cred-empty{color:var(--muted);font-size:14px;padding:10px 0;border-bottom:1px dotted var(--line)}
+/* three dropdown sections: eligible (open) / maybe / not eligible (closed).
+   The <details> elements are static in the page and only their contents are
+   re-rendered, so a section the reader opened stays open while they type. */
+.cred-acc{margin-top:14px;border:1px solid var(--line-strong);background:var(--sheet);
+  border-radius:var(--radius);padding:0 18px 10px}
+.cred-acc-yes{border-top:4px solid var(--red)}
+.cred-acc-maybe{background:transparent}
+.cred-acc-no{background:var(--wash)}
+.cred-acc summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;
+  padding:16px 0 12px;text-transform:none;letter-spacing:0;font-size:16px}
+.cred-acc summary:hover .acc-title{color:var(--red-ink)}
+.cred-acc summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cred-acc summary::after{float:none;margin-left:auto;font-size:20px;line-height:1}
+.acc-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.2}
+.acc-count{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
+.acc-meta{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cred-acc-yes .acc-meta{color:var(--red-ink)}
+.cred-acc-maybe .acc-meta{color:var(--ink2);font-weight:700;font-size:14px}
+.cred-acc-no .acc-meta,.cred-acc-no .acc-title{color:var(--ink2)}
+.acc-action{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.cred-acc .acc-hide{display:none}
+.cred-acc[open ] .acc-hide{display:inline}
+.cred-acc[open ] .acc-show{display:none}
+.cred-acc .cred-group{font-size:16px;margin:14px 0 2px}
+.cred-acc-intro{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:2px 0 6px;max-width:72ch}
+.cred-acc-intro b{color:var(--red-ink)}
+/* inside the eligible / maybe sections the heading already gives the status,
+   so rows drop the status column and read as a clean two-column ledger */
+.cred-row.plain{grid-template-columns:minmax(0,1fr) 118px}
+.cred-row p strong{color:var(--ink2)}
+@media(max-width:560px){
+  .cred-acc{padding:0 12px 8px}
+  .acc-title{font-size:19px}
+  .acc-action{display:none}
+  .cred-row.plain{grid-template-columns:minmax(0,1fr) 92px}
+}
+
+/* ---------- expected refund / money back ---------- */
+.refund-sec{padding-top:30px}
+.refund-box{border:1px solid var(--line-strong);border-top:6px solid var(--red);background:var(--sheet);
+  border-radius:var(--radius);padding:22px 24px 20px;margin-top:14px}
+@media(max-width:560px){.refund-box{padding:18px 16px 16px}}
+.refund-box .big{font-family:var(--serif);font-size:clamp(44px,7vw,68px);font-weight:700;line-height:1.02;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.refund-monthly{color:var(--ink2);font-size:14.5px;margin:8px 0 0}
+.refund-monthly b{color:var(--red-ink)}
+.refund-rows{margin-top:18px;border-top:1px solid var(--line-strong)}
+.refund-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:10px 0;
+  border-bottom:1px dotted var(--line);align-items:baseline}
+.refund-row .lbl{font-weight:600;font-size:14.5px;line-height:1.45}
+.refund-row .hint2{display:block;font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:2px}
+.refund-row .val{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.refund-row.subtotal{border-bottom:1px solid var(--line-strong)}
+.refund-row.total{border-bottom:0;border-top:2px solid var(--line-strong);font-size:16.5px;padding-top:12px}
+.refund-row.total .val{color:var(--red-ink);font-size:19px}
+.refund-note{font-size:13px;color:var(--muted);line-height:1.65;margin:14px 0 0;max-width:72ch}
+.refund-note strong{color:var(--ink2)}
+/* ---------- privacy: numbered clauses ---------- */
+.priv{border-top:3px double var(--line-strong);margin-top:14px;padding-top:26px}
+.privlist{list-style:none;counter-reset:priv;margin:16px 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media(max-width:680px){.privlist{grid-template-columns:1fr}}
+.privlist li{counter-increment:priv;position:relative;padding:13px 0 13px 44px;
+  border-top:1px dotted var(--line);font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.privlist li::before{content:counter(priv,decimal-leading-zero);position:absolute;left:0;top:15px;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--red)}
+.privlist strong{color:var(--ink)}
+.verify{margin-top:20px;border-left:3px solid var(--red);padding:4px 0 4px 16px;
+  font-size:14.5px;line-height:1.65;color:var(--ink2);max-width:78ch}
+.verify strong{color:var(--ink)}
+.erase-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.erase{border:1px solid var(--red);background:transparent;color:var(--red-ink);font-weight:700;
+  padding:11px 20px;border-radius:var(--radius);cursor:pointer;min-height:46px;transition:background .12s,color .12s}
+.erase:hover{background:var(--red);color:#fff}
+.erase:active{transform:translateY(1px)}
+.erased-msg{font-weight:700;font-size:14px}
+.erased-msg::before{content:"✓ ";color:var(--red)}
+
+/* ---------- footer small print ---------- */
+.foot{margin-top:34px;border-top:1px solid var(--line-strong);padding-top:18px;
+  color:var(--muted);font-size:13px;line-height:1.65}
+.disc{columns:2;column-gap:40px}
+@media(max-width:680px){.disc{columns:1}}
+.disc strong{color:var(--ink)}
+.foot h3{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);margin:22px 0 8px}
+.foot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);
+  text-underline-offset:3px;padding:5px 0;display:inline-block}
+.foot a:hover{color:var(--red-ink)}
+.foot p{max-width:92ch;font-variant-numeric:tabular-nums}
+
+@media print{
+  body{background:#fff;color:#191713}.lang,.theme-btn,.erase-row,input[type=range],.donate-top,.donate{display:none!important}
+  .wrap{max-width:none}.stub{border-color:#000}
+}
+
+.faq details{border-top:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35}
+.faq summary:hover{color:var(--red-ink)}
+.faq details p{margin:10px 0 2px;color:var(--ink2);max-width:72ch}
+
+.navlink{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink);
+ text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding:8px 0}
+.navlink:hover{color:var(--red-ink)}
+.conv td:first-child{color:var(--ink2)}
+.conv tr.hl td{background:var(--wash)}
+.assump{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;max-width:64ch}
+.toolsnav{margin:14px 0 0;font-size:14px;font-weight:700}.toolsnav a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding:6px 2px;display:inline-block}.toolsnav a:hover,.toolsnav a[aria-current="page"]{color:var(--red-ink)}
+/* ---------- rent vs buy extras ---------- */
+.toolsnav{margin:14px 0 0;font-size:14px;font-weight:700}.toolsnav a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding:6px 2px;display:inline-block}.toolsnav a:hover,.toolsnav a[aria-current="page"]{color:var(--red-ink)}
+.verdict{font-family:var(--serif);font-size:clamp(27px,4.4vw,40px);font-weight:700;line-height:1.14;letter-spacing:-.015em;text-wrap:balance}
+.verdict .win{color:var(--red-ink)}
+.breakeven{margin:10px 0 0;color:var(--ink2);font-size:15px}
+.breakeven b{color:var(--red-ink)}
+.nwgrid{display:grid;grid-template-columns:1fr 1fr;margin-top:20px;border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line)}
+.nwgrid div{padding:14px 14px 14px 0;min-width:0}
+.nwgrid div+div{border-left:1px solid var(--line);padding-left:14px}
+.nwgrid span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.nwgrid b{display:block;font-family:var(--serif);font-size:clamp(26px,4.6vw,42px);font-weight:700;margin-top:2px;line-height:1.05;font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+.bars{margin-top:20px}
+.barrow{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:center;margin-top:9px;font-size:12.5px;font-weight:700}
+.barrow .track{height:16px;background:var(--wash);border:1px solid var(--line);overflow:hidden}
+.barrow .track i{display:block;height:100%;transition:width .35s ease}
+.barrow.rentbar .track i{background:var(--ink)}
+.barrow.buybar .track i{background:var(--red)}
+.barrow .track i.neg{background:repeating-linear-gradient(45deg,var(--red) 0 5px,transparent 5px 10px)}
+.tablewrap{overflow:auto;max-height:540px;margin-top:6px}
+.ytable th{text-align:right;font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--muted);padding:9px 2px;border-bottom:1px solid var(--line-strong);position:sticky;top:0;background:var(--sheet)}
+.ytable th:first-child{text-align:left}
+.ytable td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ytable td:first-child{text-align:left;font-weight:700}
+.ytable tr.hl td{background:var(--wash)}
+.ytable td.pos{color:var(--red-ink);font-weight:700}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px;margin-top:16px;border-top:2px solid var(--line-strong)}
+.notes article{padding:18px 0 6px;border-bottom:1px solid var(--line)}
+.notes h3{font-family:var(--serif);font-size:19px;margin:0 0 7px;line-height:1.28}
+.notes p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6}
+.notes a,.srcline a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;padding:5px 0;display:inline-block;font-weight:700;font-size:14px}
+.notes a:hover,.srcline a:hover{color:var(--red-ink)}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.srcline{font-size:13.5px;color:var(--muted);margin-top:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="mast-rule">
+    <span class="badge" data-i="badge">2026 · All provinces &amp; territories</span>
+    <div class="mast-tools">
+      <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button id="langEn" class="on" type="button">EN</button>
+        <button id="langFr" type="button">FR</button>
+      </div>
+    </div>
+  </div>
+  <div class="mast-grid">
+    <div>
+      <h1 data-i="title">Rent or buy — which leaves you ahead?</h1>
+      <p class="lede" data-i="subtitle">A month-by-month Canadian comparison with the same monthly outlay on both sides: the renter invests the down payment and every dollar the buyer spends extra.</p>
+      <p class="toolsnav"><a href="/" data-i="navTax">Tax calculator</a> · <a href="/salary.html" data-i="navSalary">Salary converter</a> · <a href="/mortgage.html" data-i="navMortgage">Mortgage</a> · <a href="/rent-vs-buy.html" data-i="navRentBuy" aria-current="page">Rent vs buy</a></p>
+    </div>
+    <aside class="privacy-note">
+      <span class="privacy-pill">
+        <svg width="15" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>
+        <span data-i="privacyPill">Private — your numbers are never sent or stored by this page</span>
+      </span>
+      <ul class="trust">
+        <li data-i="trust1">No sign-up</li><li data-i="trust2">No tracking</li>
+        <li data-i="trust3">Not stored by this page</li><li data-i="trust4">Works offline once loaded</li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<aside class="donate-top" aria-label="Support this free tool">
+  <p data-i="donateTopText">Free, private, no ads — if this calculator helps you, you can keep it running with a coffee.</p>
+  <a class="donate-btn" href="https://buymeacoffee.com/incometax" target="_blank" rel="noopener noreferrer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5c0 1-1 1.2-1 2.2M11.5 3.5c0 1-1 1.2-1 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span data-i="donateBtn">Buy me a coffee →</span>
+  </a>
+</aside>
+
+<div class="grid">
+  <section class="card form-card" aria-label="Inputs">
+    <p class="eyebrow"><span class="no">01</span><span data-i="formEyebrow">Your situation</span></p>
+    <h2 data-i="formTitle">Rent, home and horizon</h2>
+    <p class="sub" data-i="formSub">Defaults are a starting point, not a forecast. Change anything — results update instantly, in your browser only.</p>
+
+    <label for="rent" data-i="rentLabel">Rent ($ / month)</label>
+    <div class="money"><span>$</span><input id="rent" type="number" inputmode="decimal" min="0" step="any" value="2000" autocomplete="off"></div>
+
+    <label for="price" data-i="priceLabel">Home price</label>
+    <div class="money"><span>$</span><input id="price" type="number" inputmode="decimal" min="0" step="any" value="600000" autocomplete="off"></div>
+
+    <label for="down" data-i="downLabel">Down payment</label>
+    <div class="money"><span>$</span><input id="down" type="number" inputmode="decimal" min="0" step="any" value="120000" autocomplete="off"></div>
+    <p class="assump" id="downPct"></p>
+
+    <div class="row2">
+      <div>
+        <label for="rate" data-i="rateLabel">Mortgage rate (% / year)</label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="any" value="4.5" autocomplete="off">
+      </div>
+      <div>
+        <label for="amort" data-i="amortLabel">Amortization (years)</label>
+        <select id="amort" autocomplete="off"></select>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div>
+        <label for="years" data-i="yearsLabel">Years staying (1–40)</label>
+        <input id="years" type="number" inputmode="numeric" min="1" max="40" step="1" value="10" autocomplete="off">
+      </div>
+      <div>
+        <label for="province" data-i="provLabel">Province (CMHC premium tax)</label>
+        <select id="province" autocomplete="off"></select>
+      </div>
+    </div>
+
+    <details>
+      <summary data-i="assumTitle">Assumptions — growth, costs and selling</summary>
+
+      <div class="row2">
+        <div>
+          <label for="apprec" data-i="apprecLabel">Home appreciation (% / year)</label>
+          <input id="apprec" type="number" inputmode="decimal" step="any" value="3" autocomplete="off">
+        </div>
+        <div>
+          <label for="rentInc" data-i="rentIncLabel">Rent increase (% / year)</label>
+          <input id="rentInc" type="number" inputmode="decimal" step="any" value="2.5" autocomplete="off">
+        </div>
+      </div>
+      <p class="assump" data-i="rentIncHint">Property tax, home insurance and condo fees also rise each year at this rent-increase rate.</p>
+
+      <label for="ret" data-i="retLabel">Investment return (% / year, before tax)</label>
+      <input id="ret" type="number" inputmode="decimal" step="any" value="5" autocomplete="off">
+
+      <div class="row2">
+        <div>
+          <label for="propTax" data-i="propTaxLabel">Property tax ($ / year)</label>
+          <div class="money"><span>$</span><input id="propTax" type="number" inputmode="decimal" min="0" step="any" value="4200" autocomplete="off"></div>
+        </div>
+        <div>
+          <label for="insurance" data-i="insuranceLabel">Home insurance ($ / year)</label>
+          <div class="money"><span>$</span><input id="insurance" type="number" inputmode="decimal" min="0" step="any" value="1200" autocomplete="off"></div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div>
+          <label for="maint" data-i="maintLabel">Maintenance (% of home value / year)</label>
+          <input id="maint" type="number" inputmode="decimal" min="0" step="any" value="1" autocomplete="off">
+        </div>
+        <div>
+          <label for="condo" data-i="condoLabel">Condo fees ($ / month)</label>
+          <div class="money"><span>$</span><input id="condo" type="number" inputmode="decimal" min="0" step="any" value="0" autocomplete="off"></div>
+        </div>
+      </div>
+
+      <label for="closing"><span data-i="closingLabel">Closing costs on buying</span> <span class="hint" data-i="closingHint">estimate incl. land transfer tax — varies widely by province/city, change it</span></label>
+      <div class="money"><span>$</span><input id="closing" type="number" inputmode="decimal" min="0" step="any" value="9000" autocomplete="off"></div>
+
+      <label for="selling" data-i="sellingLabel">Selling cost (% of sale price)</label>
+      <input id="selling" type="number" inputmode="decimal" min="0" step="any" value="5" autocomplete="off">
+    </details>
+
+    <div class="erase-row">
+      <button type="button" class="erase" id="eraseBtn" data-i="erase">Erase everything I entered</button>
+      <span class="erased-msg" id="erasedMsg" role="status" hidden></span>
+    </div>
+  </section>
+
+  <section class="card results-col" aria-label="Results">
+    <p class="eyebrow"><span class="no">02</span><span data-i="stubEyebrow">The verdict</span></p>
+    <h2 data-i="resultsTitle">Net worth after the years you stay</h2>
+    <div class="stub">
+      <div class="stub-head"><p class="eyebrow" data-i="verdictEyebrow">Rent and invest vs buy</p><span class="boxno" id="horizon"></span></div>
+      <div class="verdict" id="verdict"></div>
+      <p class="breakeven" id="breakeven"></p>
+      <div id="warnBox"></div>
+      <div class="nwgrid">
+        <div><span data-i="rentNWLabel">Renting net worth</span><b id="rentNW">$0</b></div>
+        <div><span data-i="buyNWLabel">Buying net worth</span><b id="buyNW">$0</b></div>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="barrow rentbar"><span data-i="barRent">Rent</span><div class="track"><i id="rentBar"></i></div></div>
+        <div class="barrow buybar"><span data-i="barBuy">Buy</span><div class="track"><i id="buyBar"></i></div></div>
+      </div>
+      <table><tbody id="detailBody"></tbody></table>
+      <p class="assump" data-i="modelNote">How the math works: Canadian mortgage with semi-annual compounding (monthly rate = (1 + rate/2)^(2/12) − 1), monthly payments, rate held for the whole period (no renewal change). Buyer monthly outlay = mortgage payment + property tax/12 + insurance/12 + maintenance (current home value × % ÷ 12) + condo fees. Rent rises once a year; tax, insurance and condo fees rise yearly at the rent-increase rate; home value appreciates monthly. The renter starts with the down payment + closing costs + CMHC premium tax invested, grows it at return ÷ 12 each month, and adds (buyer outlay − rent) monthly — negative means a withdrawal, so the portfolio can go negative. Buying net worth = home value after selling costs − mortgage balance. Excludes utilities differences, moving costs and rent-control specifics.</p>
+    </div>
+    <div class="stub">
+      <div class="stub-head"><p class="eyebrow" data-i="tableEyebrow">Year by year</p><span class="boxno" data-i="tableNote">difference = buy − rent</span></div>
+      <div class="tablewrap">
+        <table class="ytable">
+          <thead><tr><th data-i="thYear">Year</th><th data-i="thRent">Rent NW</th><th data-i="thBuy">Buy NW</th><th data-i="thDiff">Difference</th></tr></thead>
+          <tbody id="yearBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="card" aria-label="Canadian notes">
+  <p class="eyebrow"><span class="no">03</span><span data-i="notesEyebrow">Canadian notes</span></p>
+  <h2 data-i="notesTitle">Tax and first-time buyer details the math leaves out</h2>
+  <div class="notes">
+    <article>
+      <h3 data-i="note1Title">Principal residence exemption</h3>
+      <p data-i="note1Body">The gain on a home that was your principal residence for every year you owned it is generally tax-free in Canada — you still report the sale and designate it. That tax-free gain is one reason buying can win even when the raw numbers look close.</p>
+      <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/principal-residence-other-real-estate.html" target="_blank" rel="noopener noreferrer" data-i="note1Link">CRA: principal residence →</a>
+    </article>
+    <article>
+      <h3 data-i="note2Title">Investment return is before tax</h3>
+      <p data-i="note2Body">The renter portfolio here grows before tax. TFSA room could shelter some or all of that return; outside registered accounts, interest, dividends and capital gains are taxed differently. Lower the return input to test an after-tax version.</p>
+      <a href="/" data-i="note2Link">Tax calculator: TFSA, FHSA and RRSP room →</a>
+    </article>
+    <article>
+      <h3 data-i="note3Title">First-time buyer: FHSA and HBP</h3>
+      <p data-i="note3Body">First-time buyers can save a down payment in an FHSA (deductible in, tax-free out for a qualifying home) and may also withdraw from an RRSP under the Home Buyers' Plan. Neither benefit is in the numbers above — they tilt things toward buying.</p>
+      <a href="/" data-i="note3Link">See FHSA and RRSP moves in the tax calculator →</a>
+    </article>
+  </div>
+  <p class="srcline"><span data-i="srcLabel">Official sources:</span>
+    <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/preparing-mortgage.html" target="_blank" rel="noopener noreferrer">FCAC</a> ·
+    <a href="https://www.cmhc-schl.gc.ca/observer/2025/cmhc-mortgage-loan-insurance-explained" target="_blank" rel="noopener noreferrer">CMHC</a> ·
+    <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/principal-residence-other-real-estate.html" target="_blank" rel="noopener noreferrer">CRA</a>
+  </p>
+</section>
+
+<section class="card faq" aria-label="About this calculator">
+  <p class="eyebrow"><span class="no">04</span><span data-i="faqEyebrow">Questions, answered</span></p>
+  <h2 data-i="faqTitle">Rent vs buy in Canada — common questions</h2>
+  <p class="sub" data-i="faqSub">Break-even years, CMHC insurance under 20% down, and how the equal-outlay comparison works.</p>
+  <details><summary data-i="faqQ1">Is it better to rent or buy a home in Canada?</summary><p data-i="faqA1">It depends mainly on how long you stay, home-price growth, rent, the mortgage rate and what the renter earns investing the down payment. Buying usually needs several years to overcome closing and selling costs. This calculator simulates both paths month by month with the same monthly outlay, so you can see the break-even year for your own numbers instead of a rule of thumb.</p></details>
+  <details><summary data-i="faqQ2">How does this calculator compare renting and buying fairly?</summary><p data-i="faqA2">Both sides spend the same each month. The buyer pays the mortgage, property tax, insurance, maintenance and condo fees. The renter pays rent and invests the difference, starting with the down payment, closing costs and any CMHC premium tax the buyer spent upfront. At the end, buying net worth is the home value after selling costs minus the mortgage balance, and renting net worth is the investment portfolio.</p></details>
+  <details><summary data-i="faqQ3">What happens with less than 20% down in Canada?</summary><p data-i="faqA3">Mortgage default insurance (usually CMHC) is generally required, and the premium is added to the loan: 2.80% at 80.01–85% loan-to-value, 3.10% at 85.01–90%, and 4.00% at 90.01–95%, plus 0.20% if amortization is over 25 years. Ontario, Quebec and Saskatchewan also charge sales tax on the premium, paid in cash at closing. Insured mortgages are not available at a purchase price of $1.5 million or more, so 20% down is needed there.</p></details>
+  <details><summary data-i="faqQ4">Are my numbers sent anywhere or stored?</summary><p data-i="faqA4">No. Every calculation runs in your browser, and a Content-Security-Policy blocks the page from making any network connection at all. No sign-up, no tracking, no analytics, no ads. The numbers you type are never sent or stored by this page; like any website, the host sees a normal page visit and your browser may keep it in history.</p></details>
+</section>
+
+<section class="card donate" aria-label="Support this free tool">
+  <p class="eyebrow"><span class="no">05</span><span data-i="donateEyebrow">Support this free tool</span></p>
+  <div class="donate-row">
+    <div>
+      <h2 data-i="donateTitle">Buy me a coffee</h2>
+      <p class="donate-body" data-i="donateBody">This calculator is free, does not track you, and never sends or stores the numbers you type. If it helped you decide whether to rent or buy, you can buy me a coffee. No pressure: it stays free either way.</p>
+    </div>
+    <a class="donate-btn" href="https://buymeacoffee.com/incometax" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5c0 1-1 1.2-1 2.2M11.5 3.5c0 1-1 1.2-1 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span data-i="donateBtn">Buy me a coffee →</span>
+    </a>
+  </div>
+  <p class="donate-note" data-i="donateNote">Optional, one-time support via Buy Me a Coffee (opens in a new tab). A personal tip, not a charitable donation — not tax-deductible, no tax receipt. Buy Me a Coffee sees a normal visit when you tap it, but none of your numbers.</p>
+</section>
+
+<footer class="foot">
+  <div class="disc">
+    <strong data-i="discTitle">Estimate only — not financial advice.</strong>
+    <span data-i="disc">The result is driven by the assumptions you enter: appreciation, rent increases and investment returns are guesses, not forecasts, and small changes can flip the verdict. The mortgage rate is held for the whole period (no renewal, prepayment penalty or stress test), investment return is before tax, and the model excludes utilities differences, moving costs, rent-control specifics, FHSA/HBP benefits and the principal residence exemption. Closing costs vary widely by province and city. Confirm CMHC rules, taxes and your own situation with the FCAC, CMHC, the CRA or a licensed professional before deciding.</span>
+  </div>
+  <h3 data-i="moreTitle">More free tools</h3>
+  <div><a href="/" data-i="moreTax">Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves and credits</a></div>
+  <div><a href="/salary.html" data-i="moreSalary">Salary Converter Canada 2026 — hourly to annual and take-home pay</a></div>
+  <div><a href="/mortgage.html" data-i="moreMortgage">Mortgage Calculator Canada 2026 — payment, CMHC insurance and amortization</a></div>
+</footer>
+</div>
+
+<script>
+"use strict";
+var PROV={
+ QC:{name:"Quebec",fr:"Québec",premTax:0.09},ON:{name:"Ontario",fr:"Ontario",premTax:0.08},
+ BC:{name:"British Columbia",fr:"Colombie-Britannique",premTax:0},AB:{name:"Alberta",fr:"Alberta",premTax:0},
+ MB:{name:"Manitoba",fr:"Manitoba",premTax:0},SK:{name:"Saskatchewan",fr:"Saskatchewan",premTax:0.06},
+ NS:{name:"Nova Scotia",fr:"Nouvelle-Écosse",premTax:0},NB:{name:"New Brunswick",fr:"Nouveau-Brunswick",premTax:0},
+ NL:{name:"Newfoundland and Labrador",fr:"Terre-Neuve-et-Labrador",premTax:0},
+ PE:{name:"Prince Edward Island",fr:"Île-du-Prince-Édouard",premTax:0},
+ YT:{name:"Yukon",fr:"Yukon",premTax:0},NT:{name:"Northwest Territories",fr:"Territoires du Nord-Ouest",premTax:0},
+ NU:{name:"Nunavut",fr:"Nunavut",premTax:0}};
+var ORDER=["QC","ON","BC","AB","MB","SK","NS","NB","NL","PE","YT","NT","NU"];
+var DEFAULTS={rent:2000,price:600000,down:120000,rate:4.5,years:10,apprec:3,rentInc:2.5,ret:5,
+ propTax:4200,insurance:1200,maint:1,condo:0,closing:9000,selling:5};
+var lang="en";
+var T={
+ en:{badge:"2026 · All provinces & territories",title:"Rent or buy — which leaves you ahead?",
+  subtitle:"A month-by-month Canadian comparison with the same monthly outlay on both sides: the renter invests the down payment and every dollar the buyer spends extra.",
+  navTax:"Tax calculator",navSalary:"Salary converter",navMortgage:"Mortgage",navRentBuy:"Rent vs buy",
+  privacyPill:"Private — your numbers are never sent or stored by this page",
+  trust1:"No sign-up",trust2:"No tracking",trust3:"Not stored by this page",trust4:"Works offline once loaded",
+  themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark theme",themeToLight:"Switch to light theme",
+  donateTopText:"Free, private, no ads — if this calculator helps you, you can keep it running with a coffee.",donateBtn:"Buy me a coffee →",
+  formEyebrow:"Your situation",formTitle:"Rent, home and horizon",
+  formSub:"Defaults are a starting point, not a forecast. Change anything — results update instantly, in your browser only.",
+  rentLabel:"Rent ($ / month)",priceLabel:"Home price",downLabel:"Down payment",
+  downPct:"{pct} of the price. Under 20% down, CMHC insurance is added to the loan.",
+  rateLabel:"Mortgage rate (% / year)",amortLabel:"Amortization (years)",yearsLabel:"Years staying (1–40)",
+  provLabel:"Province (CMHC premium tax)",
+  assumTitle:"Assumptions — growth, costs and selling",
+  apprecLabel:"Home appreciation (% / year)",rentIncLabel:"Rent increase (% / year)",
+  rentIncHint:"Property tax, home insurance and condo fees also rise each year at this rent-increase rate.",
+  retLabel:"Investment return (% / year, before tax)",
+  propTaxLabel:"Property tax ($ / year)",insuranceLabel:"Home insurance ($ / year)",
+  maintLabel:"Maintenance (% of home value / year)",condoLabel:"Condo fees ($ / month)",
+  closingLabel:"Closing costs on buying",closingHint:"estimate incl. land transfer tax — varies widely by province/city, change it",
+  sellingLabel:"Selling cost (% of sale price)",
+  erase:"Erase everything I entered",erased:"Erased from this page. What you typed was never sent or stored by the calculator.",
+  stubEyebrow:"The verdict",resultsTitle:"Net worth after the years you stay",verdictEyebrow:"Rent and invest vs buy",
+  horizon:"{years} years",
+  verdictBuy:"Buying wins by <span class=\"win\">{amt}</span> after {years} years",
+  verdictRent:"Renting wins by <span class=\"win\">{amt}</span> after {years} years",
+  verdictTie:"It is a tie after {years} years — the assumptions decide it",
+  breakevenYes:"Break-even: buying pulls ahead in <b>year {year}</b> (first year-end buying net worth is at least renting).",
+  breakevenNo:"Break-even: <b>not within {years} years</b> — renting stays ahead the whole period.",
+  rentNWLabel:"Renting net worth",buyNWLabel:"Buying net worth",barRent:"Rent",barBuy:"Buy",
+  rPayment:"Mortgage payment (monthly)",rLoan:"Mortgage loan (incl. CMHC premium)",
+  rPremium:"CMHC premium added to loan",rPremiumTax:"CMHC premium tax (cash at closing)",
+  rUpfront:"Buyer cash upfront (down + closing + premium tax)",
+  rOutlay:"Buyer monthly outlay, year 1 (mortgage + tax + insurance + maintenance + condo)",
+  rRent1:"Rent, year 1 (monthly)",rHomeEnd:"Home value at end",rBalance:"Mortgage balance at end",
+  rTotalRent:"Total rent paid",rTotalInterest:"Total mortgage interest paid",
+  modelNote:"How the math works: Canadian mortgage with semi-annual compounding (monthly rate = (1 + rate/2)^(2/12) − 1), monthly payments, rate held for the whole period (no renewal change). Buyer monthly outlay = mortgage payment + property tax/12 + insurance/12 + maintenance (current home value × % ÷ 12) + condo fees. Rent rises once a year; tax, insurance and condo fees rise yearly at the rent-increase rate; home value appreciates monthly. The renter starts with the down payment + closing costs + CMHC premium tax invested, grows it at return ÷ 12 each month, and adds (buyer outlay − rent) monthly — negative means a withdrawal, so the portfolio can go negative. Buying net worth = home value after selling costs − mortgage balance. Excludes utilities differences, moving costs and rent-control specifics.",
+  tableEyebrow:"Year by year",tableNote:"difference = buy − rent",
+  thYear:"Year",thRent:"Rent NW",thBuy:"Buy NW",thDiff:"Difference",
+  warnIns:"Home price is $1.5 million or more with under 20% down: mortgage insurance is unavailable, so in reality you would need 20% down. No premium is added below — treat the result as hypothetical.",
+  warnLowDown:"Down payment is under 5%: that is generally below the minimum for an insured mortgage in Canada. The premium shown uses the top band — treat the result as hypothetical.",
+  warnDownCap:"Down payment is more than the home price, so it is capped at the price in the math.",
+  warnNegPortfolio:"The renter portfolio ends negative: rent ran ahead of the buyer outlay, so the renter is withdrawing (in real life, spending savings or borrowing), not investing.",
+  warnPaidOff:"The mortgage is fully repaid during the period, so the buyer monthly outlay drops after that point.",
+  notesEyebrow:"Canadian notes",notesTitle:"Tax and first-time buyer details the math leaves out",
+  note1Title:"Principal residence exemption",
+  note1Body:"The gain on a home that was your principal residence for every year you owned it is generally tax-free in Canada — you still report the sale and designate it. That tax-free gain is one reason buying can win even when the raw numbers look close.",
+  note1Link:"CRA: principal residence →",
+  note2Title:"Investment return is before tax",
+  note2Body:"The renter portfolio here grows before tax. TFSA room could shelter some or all of that return; outside registered accounts, interest, dividends and capital gains are taxed differently. Lower the return input to test an after-tax version.",
+  note2Link:"Tax calculator: TFSA, FHSA and RRSP room →",
+  note3Title:"First-time buyer: FHSA and HBP",
+  note3Body:"First-time buyers can save a down payment in an FHSA (deductible in, tax-free out for a qualifying home) and may also withdraw from an RRSP under the Home Buyers' Plan. Neither benefit is in the numbers above — they tilt things toward buying.",
+  note3Link:"See FHSA and RRSP moves in the tax calculator →",
+  srcLabel:"Official sources:",
+  faqEyebrow:"Questions, answered",faqTitle:"Rent vs buy in Canada — common questions",
+  faqSub:"Break-even years, CMHC insurance under 20% down, and how the equal-outlay comparison works.",
+  faqQ1:"Is it better to rent or buy a home in Canada?",
+  faqA1:"It depends mainly on how long you stay, home-price growth, rent, the mortgage rate and what the renter earns investing the down payment. Buying usually needs several years to overcome closing and selling costs. This calculator simulates both paths month by month with the same monthly outlay, so you can see the break-even year for your own numbers instead of a rule of thumb.",
+  faqQ2:"How does this calculator compare renting and buying fairly?",
+  faqA2:"Both sides spend the same each month. The buyer pays the mortgage, property tax, insurance, maintenance and condo fees. The renter pays rent and invests the difference, starting with the down payment, closing costs and any CMHC premium tax the buyer spent upfront. At the end, buying net worth is the home value after selling costs minus the mortgage balance, and renting net worth is the investment portfolio.",
+  faqQ3:"What happens with less than 20% down in Canada?",
+  faqA3:"Mortgage default insurance (usually CMHC) is generally required, and the premium is added to the loan: 2.80% at 80.01–85% loan-to-value, 3.10% at 85.01–90%, and 4.00% at 90.01–95%, plus 0.20% if amortization is over 25 years. Ontario, Quebec and Saskatchewan also charge sales tax on the premium, paid in cash at closing. Insured mortgages are not available at a purchase price of $1.5 million or more, so 20% down is needed there.",
+  faqQ4:"Are my numbers sent anywhere or stored?",
+  faqA4:"No. Every calculation runs in your browser, and a Content-Security-Policy blocks the page from making any network connection at all. No sign-up, no tracking, no analytics, no ads. The numbers you type are never sent or stored by this page; like any website, the host sees a normal page visit and your browser may keep it in history.",
+  donateEyebrow:"Support this free tool",donateTitle:"Buy me a coffee",
+  donateBody:"This calculator is free, does not track you, and never sends or stores the numbers you type. If it helped you decide whether to rent or buy, you can buy me a coffee. No pressure: it stays free either way.",
+  donateNote:"Optional, one-time support via Buy Me a Coffee (opens in a new tab). A personal tip, not a charitable donation — not tax-deductible, no tax receipt. Buy Me a Coffee sees a normal visit when you tap it, but none of your numbers.",
+  discTitle:"Estimate only — not financial advice.",
+  disc:"The result is driven by the assumptions you enter: appreciation, rent increases and investment returns are guesses, not forecasts, and small changes can flip the verdict. The mortgage rate is held for the whole period (no renewal, prepayment penalty or stress test), investment return is before tax, and the model excludes utilities differences, moving costs, rent-control specifics, FHSA/HBP benefits and the principal residence exemption. Closing costs vary widely by province and city. Confirm CMHC rules, taxes and your own situation with the FCAC, CMHC, the CRA or a licensed professional before deciding.",
+  moreTitle:"More free tools",
+  moreTax:"Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves and credits",
+  moreSalary:"Salary Converter Canada 2026 — hourly to annual and take-home pay",
+  moreMortgage:"Mortgage Calculator Canada 2026 — payment, CMHC insurance and amortization"},
+ fr:{badge:"2026 · Toutes les provinces et territoires",title:"Louer ou acheter — qu'est-ce qui vous laisse devant?",
+  subtitle:"Une comparaison canadienne mois par mois, avec la même dépense mensuelle des deux côtés : le locataire investit la mise de fonds et chaque dollar que l'acheteur dépense en plus.",
+  navTax:"Calculateur d'impôt",navSalary:"Convertisseur de salaire",navMortgage:"Hypothèque",navRentBuy:"Louer ou acheter",
+  privacyPill:"Privé — vos chiffres ne sont jamais transmis ni enregistrés par cette page",
+  trust1:"Aucune inscription",trust2:"Aucun suivi",trust3:"Non enregistré par cette page",trust4:"Fonctionne hors ligne une fois chargé",
+  themeDark:"Sombre",themeLight:"Clair",themeToDark:"Passer au thème sombre",themeToLight:"Passer au thème clair",
+  donateTopText:"Gratuit, privé, sans publicité — si ce calculateur vous aide, vous pouvez le soutenir avec un café.",donateBtn:"M'offrir un café →",
+  formEyebrow:"Votre situation",formTitle:"Loyer, maison et horizon",
+  formSub:"Les valeurs par défaut sont un point de départ, pas une prévision. Changez ce que vous voulez — les résultats se mettent à jour instantanément, dans votre navigateur seulement.",
+  rentLabel:"Loyer ($ / mois)",priceLabel:"Prix de la maison",downLabel:"Mise de fonds",
+  downPct:"{pct} du prix. À moins de 20 % de mise de fonds, l'assurance SCHL s'ajoute au prêt.",
+  rateLabel:"Taux hypothécaire (% / année)",amortLabel:"Amortissement (années)",yearsLabel:"Années sur place (1 à 40)",
+  provLabel:"Province (taxe sur la prime SCHL)",
+  assumTitle:"Hypothèses — croissance, coûts et vente",
+  apprecLabel:"Appréciation de la maison (% / année)",rentIncLabel:"Hausse du loyer (% / année)",
+  rentIncHint:"Les taxes foncières, l'assurance habitation et les frais de copropriété augmentent aussi chaque année à ce taux de hausse du loyer.",
+  retLabel:"Rendement des placements (% / année, avant impôt)",
+  propTaxLabel:"Taxes foncières ($ / année)",insuranceLabel:"Assurance habitation ($ / année)",
+  maintLabel:"Entretien (% de la valeur de la maison / année)",condoLabel:"Frais de copropriété ($ / mois)",
+  closingLabel:"Frais de clôture à l'achat",closingHint:"estimation incluant les droits de mutation — varie beaucoup selon la province/ville, à modifier",
+  sellingLabel:"Frais de vente (% du prix de vente)",
+  erase:"Effacer tout ce que j'ai saisi",erased:"Effacé de cette page. Ce que vous aviez tapé n'a jamais été transmis ni enregistré par le calculateur.",
+  stubEyebrow:"Le verdict",resultsTitle:"Valeur nette après vos années sur place",verdictEyebrow:"Louer et investir ou acheter",
+  horizon:"{years} ans",
+  verdictBuy:"Acheter gagne par <span class=\"win\">{amt}</span> après {years} ans",
+  verdictRent:"Louer gagne par <span class=\"win\">{amt}</span> après {years} ans",
+  verdictTie:"C'est égal après {years} ans — ce sont les hypothèses qui décident",
+  breakevenYes:"Seuil de rentabilité : l'achat passe devant à <b>l'année {year}</b> (première fin d'année où la valeur nette de l'achat égale ou dépasse celle de la location).",
+  breakevenNo:"Seuil de rentabilité : <b>pas en {years} ans</b> — la location reste devant toute la période.",
+  rentNWLabel:"Valeur nette en location",buyNWLabel:"Valeur nette en achat",barRent:"Louer",barBuy:"Acheter",
+  rPayment:"Paiement hypothécaire (mensuel)",rLoan:"Prêt hypothécaire (prime SCHL incluse)",
+  rPremium:"Prime SCHL ajoutée au prêt",rPremiumTax:"Taxe sur la prime SCHL (comptant à la clôture)",
+  rUpfront:"Comptant initial de l'acheteur (mise de fonds + clôture + taxe sur la prime)",
+  rOutlay:"Dépense mensuelle de l'acheteur, année 1 (hypothèque + taxes + assurance + entretien + copropriété)",
+  rRent1:"Loyer, année 1 (mensuel)",rHomeEnd:"Valeur de la maison à la fin",rBalance:"Solde hypothécaire à la fin",
+  rTotalRent:"Total des loyers payés",rTotalInterest:"Total des intérêts hypothécaires payés",
+  modelNote:"Comment le calcul fonctionne : hypothèque canadienne à capitalisation semestrielle (taux mensuel = (1 + taux/2)^(2/12) − 1), paiements mensuels, taux maintenu toute la période (aucun changement au renouvellement). Dépense mensuelle de l'acheteur = paiement hypothécaire + taxes foncières/12 + assurance/12 + entretien (valeur actuelle de la maison × % ÷ 12) + frais de copropriété. Le loyer augmente une fois par année; les taxes, l'assurance et les frais de copropriété augmentent chaque année au taux de hausse du loyer; la valeur de la maison s'apprécie chaque mois. Le locataire commence avec la mise de fonds + les frais de clôture + la taxe sur la prime SCHL investis, les fait croître à rendement ÷ 12 chaque mois, et ajoute (dépense de l'acheteur − loyer) chaque mois — un montant négatif est un retrait, donc le portefeuille peut devenir négatif. Valeur nette de l'achat = valeur de la maison après frais de vente − solde hypothécaire. Exclut les différences de services publics, les frais de déménagement et les particularités du contrôle des loyers.",
+  tableEyebrow:"Année par année",tableNote:"différence = achat − location",
+  thYear:"Année",thRent:"VN location",thBuy:"VN achat",thDiff:"Différence",
+  warnIns:"Le prix est de 1,5 million $ ou plus avec moins de 20 % de mise de fonds : l'assurance hypothécaire n'est pas offerte, donc en réalité il faudrait 20 % de mise de fonds. Aucune prime n'est ajoutée ci-dessous — considérez le résultat comme hypothétique.",
+  warnLowDown:"La mise de fonds est sous 5 % : c'est généralement sous le minimum pour une hypothèque assurée au Canada. La prime affichée utilise la tranche maximale — considérez le résultat comme hypothétique.",
+  warnDownCap:"La mise de fonds dépasse le prix de la maison, elle est donc plafonnée au prix dans le calcul.",
+  warnNegPortfolio:"Le portefeuille du locataire finit négatif : le loyer a dépassé la dépense de l'acheteur, donc le locataire retire de l'argent (en réalité, il puise dans ses épargnes ou emprunte) au lieu d'investir.",
+  warnPaidOff:"L'hypothèque est entièrement remboursée pendant la période, donc la dépense mensuelle de l'acheteur baisse après ce point.",
+  notesEyebrow:"Notes canadiennes",notesTitle:"Détails fiscaux et premier achat que le calcul laisse de côté",
+  note1Title:"Exemption pour résidence principale",
+  note1Body:"Le gain sur une maison qui a été votre résidence principale chaque année où vous l'avez possédée est généralement libre d'impôt au Canada — vous déclarez quand même la vente et la désignez. Ce gain libre d'impôt est une raison pour laquelle l'achat peut gagner même quand les chiffres bruts semblent serrés.",
+  note1Link:"ARC : résidence principale →",
+  note2Title:"Le rendement des placements est avant impôt",
+  note2Body:"Le portefeuille du locataire croît ici avant impôt. Des droits CELI pourraient abriter une partie ou la totalité de ce rendement; hors comptes enregistrés, les intérêts, dividendes et gains en capital sont imposés différemment. Baissez le rendement saisi pour tester une version après impôt.",
+  note2Link:"Calculateur d'impôt : droits CELI, CELIAPP et REER →",
+  note3Title:"Premier achat : CELIAPP et RAP",
+  note3Body:"Les acheteurs d'une première maison peuvent épargner leur mise de fonds dans un CELIAPP (déductible à l'entrée, libre d'impôt à la sortie pour une maison admissible) et peuvent aussi retirer d'un REER sous le Régime d'accession à la propriété. Aucun de ces avantages n'est dans les chiffres ci-dessus — ils penchent vers l'achat.",
+  note3Link:"Voir les gestes CELIAPP et REER dans le calculateur d'impôt →",
+  srcLabel:"Sources officielles :",
+  faqEyebrow:"Questions fréquentes",faqTitle:"Louer ou acheter au Canada — questions fréquentes",
+  faqSub:"Seuil de rentabilité, assurance SCHL sous 20 % de mise de fonds, et comment la comparaison à dépense égale fonctionne.",
+  faqQ1:"Vaut-il mieux louer ou acheter une maison au Canada?",
+  faqA1:"Cela dépend surtout du temps que vous restez, de la croissance des prix, du loyer, du taux hypothécaire et de ce que le locataire gagne en investissant la mise de fonds. L'achat a habituellement besoin de plusieurs années pour surmonter les frais de clôture et de vente. Ce calculateur simule les deux parcours mois par mois avec la même dépense mensuelle, pour voir le seuil de rentabilité avec vos propres chiffres plutôt qu'une règle approximative.",
+  faqQ2:"Comment ce calculateur compare-t-il louer et acheter équitablement?",
+  faqA2:"Les deux côtés dépensent le même montant chaque mois. L'acheteur paie l'hypothèque, les taxes foncières, l'assurance, l'entretien et les frais de copropriété. Le locataire paie le loyer et investit la différence, en commençant avec la mise de fonds, les frais de clôture et toute taxe sur la prime SCHL payée comptant par l'acheteur. À la fin, la valeur nette de l'achat est la valeur de la maison après frais de vente moins le solde hypothécaire, et celle de la location est le portefeuille de placements.",
+  faqQ3:"Que se passe-t-il avec moins de 20 % de mise de fonds au Canada?",
+  faqA3:"L'assurance prêt hypothécaire (habituellement la SCHL) est généralement requise, et la prime s'ajoute au prêt : 2,80 % à un ratio prêt-valeur de 80,01 à 85 %, 3,10 % de 85,01 à 90 %, et 4,00 % de 90,01 à 95 %, plus 0,20 % si l'amortissement dépasse 25 ans. L'Ontario, le Québec et la Saskatchewan imposent aussi une taxe de vente sur la prime, payée comptant à la clôture. Les hypothèques assurées ne sont pas offertes à un prix d'achat de 1,5 million $ ou plus, donc 20 % de mise de fonds y est requis.",
+  faqQ4:"Mes chiffres sont-ils transmis ou enregistrés quelque part?",
+  faqA4:"Non. Tous les calculs se font dans votre navigateur et une politique de sécurité du contenu empêche la page d'établir la moindre connexion réseau. Aucune inscription, aucun suivi, aucune analytique, aucune publicité. Les chiffres que vous tapez ne sont jamais transmis ni enregistrés par cette page; comme tout site Web, l'hébergeur voit une visite normale et votre navigateur peut la garder dans son historique.",
+  donateEyebrow:"Soutenir cet outil gratuit",donateTitle:"M'offrir un café",
+  donateBody:"Ce calculateur est gratuit, ne vous suit pas, et ne transmet ni n'enregistre jamais les chiffres que vous tapez. S'il vous a aidé à décider de louer ou d'acheter, vous pouvez m'offrir un café. Sans pression : il reste gratuit dans tous les cas.",
+  donateNote:"Soutien facultatif et unique via Buy Me a Coffee (s'ouvre dans un nouvel onglet). Un pourboire personnel, pas un don de bienfaisance — non déductible, aucun reçu fiscal. Buy Me a Coffee voit une visite normale quand vous cliquez, mais aucun de vos chiffres.",
+  discTitle:"Estimation seulement — pas un avis financier.",
+  disc:"Le résultat dépend des hypothèses que vous saisissez : l'appréciation, les hausses de loyer et les rendements de placements sont des estimations, pas des prévisions, et de petits changements peuvent renverser le verdict. Le taux hypothécaire est maintenu toute la période (aucun renouvellement, pénalité de remboursement anticipé ni test de résistance), le rendement des placements est avant impôt, et le modèle exclut les différences de services publics, les frais de déménagement, les particularités du contrôle des loyers, les avantages CELIAPP/RAP et l'exemption pour résidence principale. Les frais de clôture varient beaucoup selon la province et la ville. Confirmez les règles de la SCHL, les taxes et votre situation auprès de l'ACFC, de la SCHL, de l'ARC ou d'un professionnel autorisé avant de décider.",
+  moreTitle:"Autres outils gratuits",
+  moreTax:"Calculateur d'impôt canadien 2026 — salaire net, remboursement attendu, gestes CELIAPP/REER et crédits",
+  moreSalary:"Convertisseur de salaire Canada 2026 — de l'heure à l'année et salaire net",
+  moreMortgage:"Calculateur hypothécaire Canada 2026 — paiement, assurance SCHL et amortissement"}
+};
+function t(k){return T[lang][k]||k;}
+function fill(s,vals){return s.replace(/\{(\w+)\}/g,function(m,k){return vals[k]!==undefined?vals[k]:m;});}
+var fmt=function(n){return new Intl.NumberFormat(lang==="fr"?"fr-CA":"en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(Math.round(n));};
+var pct1=function(n){var s=(n*100).toFixed(1);if(lang==="fr")s=s.replace(".",",");return s+(lang==="fr"?" %":"%");};
+var pct2=function(n){var s=(n*100).toFixed(2);if(lang==="fr")s=s.replace(".",",");return s+(lang==="fr"?" %":"%");};
+var $=function(id){return document.getElementById(id);};
+function num(id,min,max){var v=parseFloat($(id).value);if(!isFinite(v))v=0;return Math.min(max,Math.max(min,v));}
+
+/* Pure model: monthly simulation, equal monthly outlays.
+   Canadian mortgage, semi-annual compounding: i=(1+r/2)^(2/12)-1. */
+function simulate(inp){
+ var price=Math.max(0,inp.price),downEff=Math.min(Math.max(0,inp.down),price);
+ var loanBase=Math.max(0,price-downEff),ltv=price>0?loanBase/price:0,downPct=price>0?downEff/price:0;
+ var insUnavailable=price>=1500000&&downPct<0.20&&loanBase>0;
+ var premRate=0;
+ if(loanBase>0&&ltv>0.80&&!insUnavailable){
+   premRate=ltv<=0.85?0.028:ltv<=0.90?0.031:0.040;
+   if(inp.amort>25)premRate+=0.002;
+ }
+ var premium=loanBase*premRate;
+ var premiumTax=premium*(PROV[inp.prov]?PROV[inp.prov].premTax:0);
+ var loan=loanBase+premium;
+ var i=inp.rate>0?Math.pow(1+inp.rate/2,2/12)-1:0;
+ var n=Math.max(1,Math.round(inp.amort*12));
+ var payment=loan<=0?0:(i>0?loan*i/(1-Math.pow(1+i,-n)):loan/n);
+ var upfront=downEff+Math.max(0,inp.closing)+premiumTax;
+ var portfolio=upfront,balance=loan,home=price;
+ var totalRent=0,totalInterest=0,firstOutlay=0,rows=[],breakeven=null,paidOff=false;
+ var months=Math.round(inp.years*12);
+ for(var m=1;m<=months;m++){
+   var yr=Math.floor((m-1)/12),grow=Math.pow(1+inp.rentInc,yr);
+   var rentM=Math.max(0,inp.rent)*grow;
+   var interest=balance*i,payM=0;
+   if(balance>0.005){payM=Math.min(payment,balance+interest);balance=balance+interest-payM;if(balance<0.005){balance=0;if(m<months)paidOff=true;}}
+   totalInterest+=interest;totalRent+=rentM;
+   var outlay=payM+Math.max(0,inp.propTax)/12*grow+Math.max(0,inp.insurance)/12*grow
+     +home*Math.max(0,inp.maint)/12+Math.max(0,inp.condo)*grow;
+   if(m===1)firstOutlay=outlay;
+   portfolio=portfolio*(1+inp.ret/12)+(outlay-rentM);
+   home=home*Math.pow(1+inp.apprec,1/12);
+   if(m%12===0){
+     var buyNW=home*(1-inp.selling)-balance;
+     rows.push({year:m/12,rentNW:portfolio,buyNW:buyNW,diff:buyNW-portfolio});
+     if(breakeven===null&&buyNW>=portfolio)breakeven=m/12;
+   }
+ }
+ var last=rows.length?rows[rows.length-1]:{rentNW:portfolio,buyNW:home*(1-inp.selling)-balance,diff:0};
+ return {downEff:downEff,downPct:downPct,ltv:ltv,insUnavailable:insUnavailable,premRate:premRate,
+  premium:premium,premiumTax:premiumTax,loan:loan,payment:payment,upfront:upfront,
+  firstOutlay:firstOutlay,homeEnd:home,balanceEnd:balance,totalRent:totalRent,
+  totalInterest:totalInterest,rows:rows,breakeven:breakeven,paidOff:paidOff,
+  rentNW:last.rentNW,buyNW:last.buyNW,diff:last.diff};
+}
+function readInputs(){
+ return {rent:num("rent",0,1000000),price:num("price",0,100000000),down:num("down",0,100000000),
+  rate:num("rate",0,30)/100,amort:parseInt($("amort").value,10)||25,
+  years:Math.round(num("years",1,40)),prov:$("province").value||"QC",
+  apprec:num("apprec",-50,50)/100,rentInc:num("rentInc",-50,50)/100,ret:num("ret",-50,100)/100,
+  propTax:num("propTax",0,10000000),insurance:num("insurance",0,10000000),
+  maint:num("maint",0,50)/100,condo:num("condo",0,1000000),
+  closing:num("closing",0,10000000),selling:num("selling",0,100)/100};
+}
+function buildProvinces(){var sel=$("province"),cur=sel.value||"QC";
+ sel.innerHTML=ORDER.map(function(c){return '<option value="'+c+'">'+(lang==="fr"?PROV[c].fr:PROV[c].name)+"</option>";}).join("");
+ sel.value=cur;}
+function buildAmort(){var sel=$("amort"),cur=sel.value||"25",opts="";
+ for(var y=5;y<=30;y++)opts+='<option value="'+y+'">'+y+"</option>";
+ sel.innerHTML=opts;sel.value=cur;}
+function render(){
+ var inp=readInputs(),r=simulate(inp);
+ $("downPct").textContent=fill(t("downPct"),{pct:pct1(inp.price>0?inp.down/inp.price:0)});
+ $("horizon").textContent=fill(t("horizon"),{years:inp.years});
+ var vKey=Math.abs(r.diff)<0.5?"verdictTie":(r.diff>0?"verdictBuy":"verdictRent");
+ $("verdict").innerHTML=fill(t(vKey),{amt:fmt(Math.abs(r.diff)),years:inp.years});
+ $("breakeven").innerHTML=r.breakeven!==null
+   ?fill(t("breakevenYes"),{year:r.breakeven})
+   :fill(t("breakevenNo"),{years:inp.years});
+ var warns=[];
+ if(r.insUnavailable)warns.push("warnIns");
+ if(inp.price>0&&inp.down/inp.price<0.05&&r.loan>0)warns.push("warnLowDown");
+ if(inp.down>inp.price)warns.push("warnDownCap");
+ if(r.rentNW<0)warns.push("warnNegPortfolio");
+ if(r.paidOff)warns.push("warnPaidOff");
+ $("warnBox").innerHTML=warns.map(function(k){return '<p class="zero-note">'+t(k)+"</p>";}).join("");
+ $("rentNW").textContent=fmt(r.rentNW);
+ $("buyNW").textContent=fmt(r.buyNW);
+ var maxAbs=Math.max(Math.abs(r.rentNW),Math.abs(r.buyNW),1);
+ var rb=$("rentBar"),bb=$("buyBar");
+ rb.style.width=(Math.abs(r.rentNW)/maxAbs*100)+"%";
+ bb.style.width=(Math.abs(r.buyNW)/maxAbs*100)+"%";
+ rb.className=r.rentNW<0?"neg":"";bb.className=r.buyNW<0?"neg":"";
+ var premLabel=t("rPremium")+(r.premRate>0?" ("+pct2(r.premRate)+")":"");
+ var rows=[[t("rPayment"),r.payment],[t("rLoan"),r.loan],[premLabel,r.premium],
+  [t("rPremiumTax"),r.premiumTax],[t("rUpfront"),r.upfront],[t("rOutlay"),r.firstOutlay],
+  [t("rRent1"),inp.rent],[t("rHomeEnd"),r.homeEnd],[t("rBalance"),r.balanceEnd],
+  [t("rTotalRent"),r.totalRent],[t("rTotalInterest"),r.totalInterest]];
+ $("detailBody").innerHTML=rows.map(function(x){
+   return "<tr><td>"+x[0]+"</td><td>"+fmt(x[1])+"</td></tr>";}).join("");
+ $("yearBody").innerHTML=r.rows.map(function(x){
+   return '<tr'+(x.year===r.breakeven?' class="hl"':"")+'><td>'+x.year+"</td><td>"+fmt(x.rentNW)
+     +"</td><td>"+fmt(x.buyNW)+'</td><td class="'+(x.diff>=0?"pos":"")+'">'+fmt(x.diff)+"</td></tr>";}).join("");
+}
+function currentTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+function updateThemeBtn(){var dark=currentTheme()==="dark",btn=$("themeBtn");
+ btn.setAttribute("aria-pressed",dark?"true":"false");
+ btn.setAttribute("aria-label",t(dark?"themeToLight":"themeToDark"));
+ $("themeLabel").textContent=t(dark?"themeLight":"themeDark");}
+$("themeBtn").addEventListener("click",function(){
+ document.documentElement.setAttribute("data-theme",currentTheme()==="dark"?"light":"dark");updateThemeBtn();});
+function setLang(l){lang=l;document.documentElement.lang=l==="fr"?"fr-CA":"en-CA";
+ $("langEn").classList.toggle("on",l==="en");$("langFr").classList.toggle("on",l==="fr");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.innerHTML=t(el.getAttribute("data-i"));});
+ buildProvinces();updateThemeBtn();render();}
+$("langEn").addEventListener("click",function(){setLang("en");});
+$("langFr").addEventListener("click",function(){setLang("fr");});
+Object.keys(DEFAULTS).concat(["amort","province"]).forEach(function(id){
+ $(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+Array.prototype.forEach.call(document.querySelectorAll("input,select"),function(el){
+ el.setAttribute("autocomplete","off");el.setAttribute("spellcheck","false");});
+$("eraseBtn").addEventListener("click",function(){
+ Object.keys(DEFAULTS).forEach(function(id){$(id).value=DEFAULTS[id];});
+ $("amort").value="25";$("province").value="QC";
+ render();var msg=$("erasedMsg");msg.textContent=t("erased");msg.hidden=false;});
+document.addEventListener("input",function(e){if(e.target.id!=="eraseBtn")$("erasedMsg").hidden=true;});
+buildAmort();buildProvinces();
+setLang("en");
+</script>
+</body>
+</html>

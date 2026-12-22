@@ -385,6 +385,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .conv td:first-child{color:var(--ink2)}
 .conv tr.hl td{background:var(--wash)}
 .assump{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;max-width:64ch}
+.toolsnav{margin:14px 0 0;font-size:14px;font-weight:700}.toolsnav a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding:6px 2px;display:inline-block}.toolsnav a:hover,.toolsnav a[aria-current="page"]{color:var(--red-ink)}
 </style>
 </head>
 <body>
@@ -408,7 +409,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     <div>
       <h1 data-i="title">Salary converter — hourly to annual, and what you keep</h1>
       <p class="lede" data-i="subtitle">Turn an hourly wage into annual, monthly, biweekly and weekly pay — then see your estimated 2026 take-home pay in your province.</p>
-      <a class="navlink" href="/" data-i="backLink">← Canadian Tax Calculator: refund, FHSA/RRSP moves &amp; credits</a>
+      <p class="toolsnav"><a href="/" data-i="navTax">Tax calculator</a> · <a href="/salary.html" data-i="navSalary" aria-current="page">Salary converter</a> · <a href="/mortgage.html" data-i="navMortgage">Mortgage</a> · <a href="/rent-vs-buy.html" data-i="navRentBuy">Rent vs buy</a></p>
     </div>
     <aside class="privacy-note">
       <span class="privacy-pill">
@@ -528,6 +529,8 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
   </div>
   <h3 data-i="moreTitle">More free tools</h3>
   <div><a href="/" data-i="moreLink">Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves &amp; credits</a></div>
+  <div><a href="/mortgage.html" data-i="moreMortgage">Mortgage Calculator Canada 2026 — payment, CMHC insurance &amp; stress test</a></div>
+  <div><a href="/rent-vs-buy.html" data-i="moreRentBuy">Rent vs Buy Calculator Canada 2026 — which wins?</a></div>
 </footer>
 </div>
 
@@ -677,7 +680,7 @@ var lang="en";
 var T={
  en:{badge:"2026 · All provinces & territories",title:"Salary converter — hourly to annual, and what you keep",
   subtitle:"Turn an hourly wage into annual, monthly, biweekly and weekly pay — then see your estimated 2026 take-home pay in your province.",
-  backLink:"← Canadian Tax Calculator: refund, FHSA/RRSP moves & credits",
+  backLink:"← Canadian Tax Calculator: refund, FHSA/RRSP moves & credits",navTax:"Tax calculator",navSalary:"Salary converter",navMortgage:"Mortgage",navRentBuy:"Rent vs buy",
   privacyPill:"Private — your numbers are never sent or stored by this page",
   trust1:"No sign-up",trust2:"No tracking",trust3:"Not stored by this page",trust4:"Works offline once loaded",
   themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark theme",themeToLight:"Switch to light theme",
@@ -704,12 +707,12 @@ var T={
   donateNote:"Optional, one-time support via Buy Me a Coffee (opens in a new tab). A personal tip, not a charitable donation — not tax-deductible, no tax receipt. Buy Me a Coffee sees a normal visit when you tap it, but none of your numbers.",
   discTitle:"Estimate only — not tax advice.",
   disc:"Conversions assume the hours and weeks you enter and a 5-day week for daily pay. Take-home uses 2026 federal and provincial/territorial brackets, basic personal amounts, the Canada employment amount, CPP/QPP, EI and QPIP rates, Ontario surtax & health premium, and the 16.5% Quebec federal abatement, with basic credits only and no RRSP/FHSA deduction. It does not include pension adjustments, capital gains, dividends, self-employment, benefits or employer deductions. Confirm with the CRA, Revenu Québec or a tax professional.",
-  moreTitle:"More free tools",moreLink:"Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves & credits",
+  moreTitle:"More free tools",moreLink:"Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves & credits",moreMortgage:"Mortgage Calculator Canada 2026 — payment, CMHC insurance & stress test",moreRentBuy:"Rent vs Buy Calculator Canada 2026 — which wins?",
   rAnnual:"Annual salary",rMonthly:"Monthly",rBiweekly:"Biweekly (every 2 weeks)",rWeekly:"Weekly",rDaily:"Daily (5-day week)",rHourly:"Hourly",
   rGross:"Gross pay",rFed:"Federal tax",rProv:"Provincial / territorial tax",rPayroll:"CPP/QPP + EI + QPIP",rTotal:"Total deductions",rNet:"Take-home pay"},
  fr:{badge:"2026 · Toutes les provinces et territoires",title:"Convertisseur de salaire — de l'heure à l'année, et ce qu'il vous reste",
   subtitle:"Convertissez un salaire horaire en paie annuelle, mensuelle, aux deux semaines et hebdomadaire — puis voyez votre salaire net estimé pour 2026 dans votre province.",
-  backLink:"← Calculateur d'impôt canadien : remboursement, CELIAPP/REER et crédits",
+  backLink:"← Calculateur d'impôt canadien : remboursement, CELIAPP/REER et crédits",navTax:"Calculateur d'impôt",navSalary:"Convertisseur de salaire",navMortgage:"Hypothèque",navRentBuy:"Louer ou acheter",
   privacyPill:"Privé — vos chiffres ne sont jamais transmis ni enregistrés par cette page",
   trust1:"Aucune inscription",trust2:"Aucun suivi",trust3:"Non enregistré par cette page",trust4:"Fonctionne hors ligne une fois chargé",
   themeDark:"Sombre",themeLight:"Clair",themeToDark:"Passer au thème sombre",themeToLight:"Passer au thème clair",
@@ -736,7 +739,7 @@ var T={
   donateNote:"Soutien facultatif et unique via Buy Me a Coffee (s'ouvre dans un nouvel onglet). Un pourboire personnel, pas un don de bienfaisance — non déductible, aucun reçu fiscal. Buy Me a Coffee voit une visite normale quand vous cliquez, mais aucun de vos chiffres.",
   discTitle:"Estimation seulement — pas un avis fiscal.",
   disc:"Les conversions supposent les heures et semaines saisies et une semaine de 5 jours pour la paie quotidienne. Le salaire net utilise les paliers fédéraux et provinciaux/territoriaux de 2026, les montants personnels de base, le montant canadien pour emploi, les taux RPC/RRQ, AE et RQAP, la surtaxe et la prime santé de l'Ontario, et l'abattement fédéral de 16,5 % du Québec, avec les crédits de base seulement et aucune déduction REER/CELIAPP. Il exclut les facteurs d'équivalence, gains en capital, dividendes, travail autonome, avantages et déductions de l'employeur. Confirmez auprès de l'ARC, de Revenu Québec ou d'un professionnel en fiscalité.",
-  moreTitle:"Autres outils gratuits",moreLink:"Calculateur d'impôt canadien 2026 — salaire net, remboursement attendu, CELIAPP/REER et crédits",
+  moreTitle:"Autres outils gratuits",moreLink:"Calculateur d'impôt canadien 2026 — salaire net, remboursement attendu, CELIAPP/REER et crédits",moreMortgage:"Calculateur hypothécaire Canada 2026 — paiement, assurance SCHL et test de résistance",moreRentBuy:"Louer ou acheter Canada 2026 — quel choix gagne?",
   rAnnual:"Salaire annuel",rMonthly:"Par mois",rBiweekly:"Aux 2 semaines",rWeekly:"Par semaine",rDaily:"Par jour (semaine de 5 jours)",rHourly:"Par heure",
   rGross:"Paie brute",rFed:"Impôt fédéral",rProv:"Impôt provincial / territorial",rPayroll:"RPC/RRQ + AE + RQAP",rTotal:"Total des retenues",rNet:"Salaire net"}
 };

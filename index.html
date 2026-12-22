@@ -475,6 +475,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .faq summary{cursor:pointer;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35}
 .faq summary:hover{color:var(--red-ink)}
 .faq details p{margin:10px 0 2px;color:var(--ink2);max-width:72ch}
+.toolsnav{margin:14px 0 0;font-size:14px;font-weight:700}.toolsnav a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding:6px 2px;display:inline-block}.toolsnav a:hover,.toolsnav a[aria-current="page"]{color:var(--red-ink)}
 </style>
 </head>
 <body>
@@ -499,7 +500,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     <div>
       <h1 data-i="title">Canadian Tax Calculator — with moves that pay you back</h1>
       <p class="lede" data-i="subtitle">See your take-home pay, then get personal, dollar-amount recommendations: how much more to put in your FHSA or RRSP to cut tax, drop a bracket, or unlock benefits.</p>
-      <p style="margin:12px 0 0"><a href="/salary.html" data-i="salaryLink" style="font-weight:700;font-size:14px;color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px">Salary converter: hourly → annual &amp; take-home →</a></p>
+      <p class="toolsnav"><a href="/" data-i="navTax" aria-current="page">Tax calculator</a> · <a href="/salary.html" data-i="navSalary">Salary converter</a> · <a href="/mortgage.html" data-i="navMortgage">Mortgage</a> · <a href="/rent-vs-buy.html" data-i="navRentBuy">Rent vs buy</a></p>
     </div>
     <aside class="privacy-note">
       <span class="privacy-pill">
@@ -884,7 +885,7 @@ var T={
  affSlimBody:"Wealthsimple and Questrade both offer new-client bonuses (terms apply, check the current offer). Opening through our links may earn us a commission at no cost to you — none of the numbers you typed are sent with the link. Not financial advice.",
  affSoon:"Link coming soon — this affiliate link has not been set up yet.",
  donateEyebrow:"Support this free tool",donateTitle:"Buy me a coffee",donateBtn:"Buy me a coffee →",
- salaryLink:"Salary converter: hourly → annual & take-home →",donateTopText:"Free, private, no ads — if this calculator helps you, you can keep it running with a coffee.",donateSoon:"Link coming soon.",
+ salaryLink:"Salary converter: hourly → annual & take-home →",navTax:"Tax calculator",navSalary:"Salary converter",navMortgage:"Mortgage",navRentBuy:"Rent vs buy",donateTopText:"Free, private, no ads — if this calculator helps you, you can keep it running with a coffee.",donateSoon:"Link coming soon.",
  donateBody:"This calculator is free, does not track you, and never sends or stores the numbers you type. If it saved you money — or just made tax season less confusing — you can buy me a coffee. No pressure: it stays free either way.",
  donateNote:"Optional, one-time support via Buy Me a Coffee (the link opens in a new tab). This is a personal tip, not a charitable donation — it is not tax-deductible, and no tax receipt is issued. Buy Me a Coffee will see a normal visit from your browser when you tap it, but none of your numbers.",
  discTitle:"Estimate only — not tax advice.",
@@ -943,7 +944,7 @@ var T={
  affSlimBody:"Wealthsimple et Questrade offrent tous deux des primes aux nouveaux clients (conditions applicables, vérifiez l'offre actuelle). Ouvrir un compte par nos liens peut nous rapporter une commission, sans frais pour vous — aucun des chiffres que vous avez tapés n'est transmis avec le lien. Ce n'est pas un avis financier.",
  affSoon:"Lien bientôt disponible — ce lien d'affiliation n'est pas encore configuré.",
  donateEyebrow:"Soutenez cet outil gratuit",donateTitle:"Offrez-moi un café",donateBtn:"Offrir un café →",
- salaryLink:"Convertisseur de salaire : horaire → annuel et net →",donateTopText:"Gratuit, privé, sans publicité — si ce calculateur vous aide, vous pouvez le soutenir avec un café.",donateSoon:"Lien bientôt disponible.",
+ salaryLink:"Convertisseur de salaire : horaire → annuel et net →",navTax:"Calculateur d'impôt",navSalary:"Convertisseur de salaire",navMortgage:"Hypothèque",navRentBuy:"Louer ou acheter",donateTopText:"Gratuit, privé, sans publicité — si ce calculateur vous aide, vous pouvez le soutenir avec un café.",donateSoon:"Lien bientôt disponible.",
  donateBody:"Ce calculateur est gratuit, ne vous suit pas, et ne transmet ni n'enregistre jamais les chiffres que vous tapez. S'il vous a fait économiser — ou simplement rendu la saison des impôts moins confuse — vous pouvez m'offrir un café. Sans pression : il reste gratuit dans tous les cas.",
  donateNote:"Soutien optionnel et ponctuel via Buy Me a Coffee (le lien s'ouvre dans un nouvel onglet). Il s'agit d'un pourboire personnel, pas d'un don de bienfaisance — ce n'est pas déductible d'impôt et aucun reçu fiscal n'est émis. Buy Me a Coffee verra une visite normale de votre navigateur lorsque vous touchez le lien, mais aucun de vos chiffres.",
  discTitle:"Estimation seulement — pas un avis fiscal.",

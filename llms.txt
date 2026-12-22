@@ -6,6 +6,8 @@
 
 URL: https://refundready.ca/
 Salary converter: https://refundready.ca/salary.html — hourly to annual/monthly/biweekly/weekly/daily pay plus estimated 2026 take-home by province.
+Mortgage calculator: https://refundready.ca/mortgage.html — Canadian mortgage payment (semi-annual compounding), CMHC insurance premium and stress-test qualifying rate.
+Rent vs buy: https://refundready.ca/rent-vs-buy.html — rent vs buy net-worth comparison over time with break-even year.
 Languages: English (en-CA) and French (fr-CA), toggle on the page.
 Price: free.
 
