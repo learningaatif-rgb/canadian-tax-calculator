@@ -13,7 +13,13 @@
 <title>Canadian Tax Calculator 2026 — Take-Home Pay & Refund</title>
 <meta name="description" content="Free, private Canadian tax calculator 2026: take-home pay, expected refund, FHSA/RRSP savings and credits in every province. No ads, no sign-up.">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161411">
+<script>/* Theme: follow the visitor's system setting by default. The toggle
+   switches it for this visit only — nothing is stored (no cookies, no
+   local/session storage), so the privacy promise stays intact. */
+document.documentElement.setAttribute("data-theme",
+  window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
 <link rel="canonical" href="https://refundready.ca/">
 <!-- One URL serves both languages (EN/FR toggle in the page), so hreflang
      variants all point to the same canonical URL. -->
@@ -145,14 +151,16 @@
   --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
 @media (prefers-color-scheme:dark){
-  :root{--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
+  :root:not([data-theme]){color-scheme:dark;--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
 }
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+body{margin:0;background:var(--paper);color:var(--ink);transition:background-color .25s ease,color .25s ease;font-family:var(--sans);
   font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
 ::selection{background:var(--red);color:#fff}
@@ -171,6 +179,17 @@ button,select,input{min-height:42px;font:inherit;color:inherit}
   font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);border-radius:var(--radius)}
 .lang button:hover{color:var(--ink)}
 .lang button.on{color:var(--ink);border-color:var(--line-strong);box-shadow:inset 0 -3px 0 var(--red)}
+.mast-tools{display:flex;align-items:center;gap:10px;flex:none}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);
+  background:transparent;color:var(--ink);cursor:pointer;padding:6px 12px;min-height:38px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;border-radius:var(--radius)}
+.theme-btn:hover{background:var(--wash)}
+.theme-btn svg{flex:none;color:var(--red)}
+.theme-btn .icon-sun{display:none}
+:root[data-theme="dark"] .theme-btn .icon-sun{display:block}
+:root[data-theme="dark"] .theme-btn .icon-moon{display:none}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:560px){.badge{font-size:10.5px;letter-spacing:.1em}.theme-btn{padding:6px 9px}.mast-tools{gap:6px}.lang button{padding:6px 7px}}
 .mast-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:28px;
   padding:26px 0 24px;border-bottom:3px double var(--line-strong)}
 @media(max-width:760px){.mast-grid{grid-template-columns:1fr;gap:18px;padding:20px 0}}
@@ -447,7 +466,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .foot p{max-width:92ch;font-variant-numeric:tabular-nums}
 
 @media print{
-  body{background:#fff}.lang,.erase-row,input[type=range],.donate-top,.donate{display:none!important}
+  body{background:#fff;color:#191713}.lang,.theme-btn,.erase-row,input[type=range],.donate-top,.donate{display:none!important}
   .wrap{max-width:none}.stub{border-color:#000}
 }
 
@@ -464,9 +483,16 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 <header class="masthead">
   <div class="mast-rule">
     <span class="badge" data-i="badge">2026 tax year · All provinces &amp; territories</span>
-    <div class="lang" role="group" aria-label="Language / Langue">
-      <button id="langEn" class="on" type="button">EN</button>
-      <button id="langFr" type="button">FR</button>
+    <div class="mast-tools">
+      <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button id="langEn" class="on" type="button">EN</button>
+        <button id="langFr" type="button">FR</button>
+      </div>
     </div>
   </div>
   <div class="mast-grid">
@@ -704,7 +730,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
   <ul class="privlist">
     <li data-i="priv1"><strong>All calculations happen in your browser.</strong> The tax math runs on your device, in this tab — there is no server doing it for you.</li>
     <li data-i="priv2"><strong>Your numbers are never sent by this page.</strong> A security policy blocks this page from making any network connection at all, so what you type cannot be uploaded by the calculator.</li>
-    <li data-i="priv3"><strong>Not stored by this page.</strong> No cookies, no local storage, no account. Like any website, the host that serves this page sees a normal page visit (such as your IP address), and your browser may keep the visit in its history or restore form values when you reopen it — that is your browser, not this page storing your numbers.</li>
+    <li data-i="priv3"><strong>Not stored by this page.</strong> No cookies, no local storage, no account — even your light/dark theme choice is not stored; it follows your device setting and resets when you leave. Like any website, the host that serves this page sees a normal page visit (such as your IP address), and your browser may keep the visit in its history or restore form values when you reopen it — that is your browser, not this page storing your numbers.</li>
     <li data-i="priv4"><strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The “buy me a coffee” buttons are plain links — they load nothing and receive none of your numbers. If you tap one, that destination site will see a normal visit from your browser (such as your IP address), like any link you open.</li>
     <li data-i="priv5"><strong>It works offline.</strong> Once the page has loaded, you can turn on airplane mode and keep calculating — proof nothing needs to phone home.</li>
     <li data-i="priv6"><strong>Links only act when you tap them.</strong> Official source links and the coffee links open in a new tab. They receive none of your numbers, though the destination will see a normal visit from your browser when you tap.</li>
@@ -810,12 +836,12 @@ var T={
  en:{badge:"2026 tax year · All provinces & territories",title:"Canadian Tax Calculator — with moves that pay you back",
  subtitle:"See your take-home pay, then get personal, dollar-amount recommendations: how much more to put in your FHSA or RRSP to cut tax, drop a bracket, or unlock benefits.",
  privacyPill:"Private — your numbers are never sent or stored by this page",
- trust1:"No sign-up",trust2:"No tracking",trust3:"Not stored by this page",trust4:"Works offline once loaded",
+ trust1:"No sign-up",trust2:"No tracking",trust3:"Not stored by this page",trust4:"Works offline once loaded",themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark theme",themeToLight:"Switch to light theme",
  privTitle:"Private by design — not by promise",
  privSub:"Your salary, province and family details are sensitive. This calculator is built so the numbers you type are never sent or stored by this page:",
  priv1:"<strong>All calculations happen in your browser.</strong> The tax math runs on your device, in this tab — there is no server doing it for you.",
  priv2:"<strong>Your numbers are never sent by this page.</strong> A security policy blocks this page from making any network connection at all, so what you type cannot be uploaded by the calculator.",
- priv3:"<strong>Not stored by this page.</strong> No cookies, no local storage, no account. Like any website, the host that serves this page sees a normal page visit (such as your IP address), and your browser may keep the visit in its history or restore form values when you reopen it — that is your browser, not this page storing your numbers.",
+ priv3:"<strong>Not stored by this page.</strong> No cookies, no local storage, no account — even your light/dark theme choice is not stored; it follows your device setting and resets when you leave. Like any website, the host that serves this page sees a normal page visit (such as your IP address), and your browser may keep the visit in its history or restore form values when you reopen it — that is your browser, not this page storing your numbers.",
  priv4:"<strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The “buy me a coffee” buttons are plain links — they load nothing and receive none of your numbers. If you tap one, that destination site will see a normal visit from your browser (such as your IP address), like any link you open.",
  priv5:"<strong>It works offline.</strong> Once the page has loaded, you can turn on airplane mode and keep calculating — proof nothing needs to phone home.",
  priv6:"<strong>Links only act when you tap them.</strong> Official source links and the coffee links open in a new tab. They receive none of your numbers, though the destination will see a normal visit from your browser when you tap.",
@@ -869,12 +895,12 @@ var T={
  fr:{badge:"Année d'imposition 2026 · Toutes les provinces et territoires",title:"Calculateur d'impôt canadien — avec des stratégies qui rapportent",
  subtitle:"Voyez votre salaire net, puis recevez des recommandations personnalisées en dollars : combien verser de plus à votre CELIAPP ou REER pour réduire l'impôt, changer de palier ou débloquer des prestations.",
  privacyPill:"Privé — vos chiffres ne sont jamais transmis ni enregistrés par cette page",
- trust1:"Aucune inscription",trust2:"Aucun suivi",trust3:"Non enregistré par cette page",trust4:"Fonctionne hors ligne une fois chargé",
+ trust1:"Aucune inscription",trust2:"Aucun suivi",trust3:"Non enregistré par cette page",trust4:"Fonctionne hors ligne une fois chargé",themeDark:"Sombre",themeLight:"Clair",themeToDark:"Passer au thème sombre",themeToLight:"Passer au thème clair",
  privTitle:"Privé par conception — pas par promesse",
  privSub:"Votre salaire, votre province et votre situation familiale sont sensibles. Ce calculateur est conçu pour que les chiffres que vous tapez ne soient jamais transmis ni enregistrés par cette page :",
  priv1:"<strong>Tous les calculs se font dans votre navigateur.</strong> Les calculs d'impôt roulent sur votre appareil, dans cet onglet — aucun serveur ne les fait pour vous.",
  priv2:"<strong>Vos chiffres ne sont jamais transmis par cette page.</strong> Une politique de sécurité empêche cette page d'établir la moindre connexion réseau, donc ce que vous tapez ne peut pas être envoyé par le calculateur.",
- priv3:"<strong>Non enregistré par cette page.</strong> Aucun témoin (cookie), aucun stockage local, aucun compte. Comme pour tout site Web, l'hébergeur qui sert cette page voit une visite normale (par exemple votre adresse IP), et votre navigateur peut garder la visite dans son historique ou restaurer les valeurs du formulaire à la réouverture — c'est votre navigateur, pas cette page qui enregistre vos chiffres.",
+ priv3:"<strong>Non enregistré par cette page.</strong> Aucun témoin (cookie), aucun stockage local, aucun compte — même votre choix de thème clair/sombre n'est pas enregistré; il suit le réglage de votre appareil et se réinitialise quand vous partez. Comme pour tout site Web, l'hébergeur qui sert cette page voit une visite normale (par exemple votre adresse IP), et votre navigateur peut garder la visite dans son historique ou restaurer les valeurs du formulaire à la réouverture — c'est votre navigateur, pas cette page qui enregistre vos chiffres.",
  priv4:"<strong>Aucun traqueur, aucune analytique.</strong> Aucun script, police ou image de tiers n'est chargé. Les boutons « offrez-moi un café » sont de simples liens — ils ne chargent rien et ne reçoivent aucun de vos chiffres. Si vous touchez un lien, le site de destination verra une visite normale de votre navigateur (par exemple votre adresse IP), comme pour tout lien que vous ouvrez.",
  priv5:"<strong>Il fonctionne hors ligne.</strong> Une fois la page chargée, activez le mode avion et continuez à calculer — la preuve que rien n'a besoin de « téléphoner à la maison ».",
  priv6:"<strong>Les liens n'agissent que si vous les touchez.</strong> Les liens officiels et les liens café s'ouvrent dans un nouvel onglet. Ils ne reçoivent aucun de vos chiffres, mais la destination verra une visite normale de votre navigateur lorsque vous touchez un lien.",
@@ -1714,11 +1740,23 @@ function buildProvinces(){
   sel.innerHTML=ORDER.map(function(c){return '<option value="'+c+'">'+(lang==="fr"?PROV[c].fr:PROV[c].name)+"</option>";}).join("");
   sel.value=cur;
 }
+/* ---------- theme toggle: session-only, never stored ---------- */
+function currentTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+function updateThemeBtn(){
+  var dark=currentTheme()==="dark", btn=$("themeBtn");
+  btn.setAttribute("aria-pressed",dark?"true":"false");
+  btn.setAttribute("aria-label",t(dark?"themeToLight":"themeToDark"));
+  $("themeLabel").textContent=t(dark?"themeLight":"themeDark");
+}
+$("themeBtn").addEventListener("click",function(){
+  document.documentElement.setAttribute("data-theme",currentTheme()==="dark"?"light":"dark");
+  updateThemeBtn();
+});
 function setLang(l){
   lang=l; document.documentElement.lang=l==="fr"?"fr-CA":"en-CA";
   $("langEn").classList.toggle("on",l==="en"); $("langFr").classList.toggle("on",l==="fr");
   Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.innerHTML=t(el.getAttribute("data-i"));});
-  buildProvinces(); render();
+  buildProvinces(); updateThemeBtn(); render();
 }
 $("langEn").addEventListener("click",function(){setLang("en");});
 /* Outbound config URLs are accepted only if they are valid https://
