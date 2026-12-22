@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#f7f5f0"/>
+  <rect width="1200" height="10" fill="#191713"/>
+  <text x="56" y="96" font-family="Georgia, serif" font-size="27" font-weight="bold" letter-spacing="3" fill="#d80621">REFUNDREADY.CA</text>
+  <text x="54" y="196" font-family="Georgia, serif" font-size="66" font-weight="bold" fill="#191713">Canadian Tax</text>
+  <text x="54" y="272" font-family="Georgia, serif" font-size="66" font-weight="bold" fill="#191713">Calculator 2026</text>
+  <text x="56" y="336" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#4c473e">Take-home pay. Expected refund.</text>
+  <text x="56" y="376" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#4c473e">FHSA &amp; RRSP savings.</text>
+  <rect x="56" y="518" width="124" height="8" fill="#d80621"/>
+  <text x="56" y="570" font-family="Georgia, serif" font-size="25" font-weight="bold" fill="#191713">Free · Private · No ads · No sign-up</text>
+  <g transform="translate(880,120)">
+    <path d="M120 0 L138 52 L186 26 L172 78 L224 70 L188 112 L232 122 L176 150 L196 196 L140 168 L128 224 L112 168 L56 196 L76 150 L20 122 L64 112 L28 70 L80 78 L66 26 L114 52 Z" fill="#d80621"/>
+  </g>
+  <g transform="translate(820,360)" fill="none" stroke="#191713" stroke-width="7">
+    <rect x="0" y="0" width="250" height="200" rx="10" fill="#fffdf8"/>
+    <rect x="28" y="28" width="194" height="44" rx="6"/>
+    <circle cx="55" cy="112" r="13"/><circle cx="125" cy="112" r="13"/><circle cx="195" cy="112" r="13"/>
+    <circle cx="55" cy="160" r="13"/><circle cx="125" cy="160" r="13"/><circle cx="195" cy="160" r="13" fill="#d80621" stroke="#d80621"/>
+  </g>
+</svg>
