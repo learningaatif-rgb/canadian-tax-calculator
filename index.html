@@ -1,0 +1,1648 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<!-- Privacy hardening: this policy forbids the page from making any network
+     connection at all (connect-src 'none'), loading external scripts, fonts,
+     images or trackers, or submitting forms. Everything runs locally. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Private Canadian Tax Calculator 2026 — Nothing Leaves Your Browser</title>
+<meta name="description" content="A 100% private 2026 Canadian tax calculator: every calculation runs in your browser, no data is sent, saved, or tracked. Take-home pay by province plus personalized FHSA, RRSP and benefit moves.">
+<style>
+:root{
+  --paper:#f7f5f0; --sheet:#fffdf8; --ink:#191713; --ink2:#4c473e; --muted:#716a5e;
+  --line:#d8d2c4; --line-strong:#191713; --red:#d80621; --red-ink:#b0051a;
+  --field:#fffdf8; --wash:#efeadf; --focus:#d80621;
+  --radius:3px;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+::selection{background:var(--red);color:#fff}
+button,select,input{min-height:42px;font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+.num,td:last-child,.paygrid b,.rate b,.brow .tax,.brow .rng{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- masthead: newspaper nameplate, not a hero card ---------- */
+.masthead{border-top:6px solid var(--line-strong);margin-top:18px;padding-top:10px}
+.mast-rule{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  border-bottom:1px solid var(--line-strong);padding-bottom:8px}
+.badge{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.badge::before{content:"";display:inline-block;width:9px;height:9px;background:var(--red);margin-right:9px}
+.lang{display:flex;gap:2px;flex:none}
+.lang button{border:1px solid transparent;background:none;cursor:pointer;padding:6px 10px;min-height:38px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);border-radius:var(--radius)}
+.lang button:hover{color:var(--ink)}
+.lang button.on{color:var(--ink);border-color:var(--line-strong);box-shadow:inset 0 -3px 0 var(--red)}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:28px;
+  padding:26px 0 24px;border-bottom:3px double var(--line-strong)}
+@media(max-width:760px){.mast-grid{grid-template-columns:1fr;gap:18px;padding:20px 0}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,5.2vw,54px);line-height:1.04;
+  letter-spacing:-.015em;margin:0 0 14px;max-width:15ch;text-wrap:balance}
+.lede{margin:0;font-size:17px;line-height:1.55;color:var(--ink2);max-width:56ch}
+.privacy-note{border-left:1px solid var(--line-strong);padding-left:20px;align-self:start}
+@media(max-width:760px){.privacy-note{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}}
+.privacy-pill{display:flex;gap:9px;align-items:flex-start;font-weight:700;font-size:15px;line-height:1.4}
+.privacy-pill svg{flex:none;margin-top:2px;color:var(--red)}
+.trust{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:var(--ink2)}
+.trust li{padding:5px 0;border-top:1px dotted var(--line);display:flex;justify-content:space-between;gap:10px}
+.trust li::after{content:"—";color:var(--red);font-weight:700}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:372px minmax(0,1fr);gap:0;margin-top:0;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:26px 0}
+.form-card{padding-right:32px;border-right:1px solid var(--line)}
+.results-col{padding-left:32px;min-width:0}
+@media(max-width:900px){
+  .form-card{padding-right:0;border-right:0;border-bottom:1px solid var(--line-strong)}
+  .results-col{padding-left:0}
+}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.eyebrow .no{color:var(--red);font-family:var(--mono);letter-spacing:0;margin-right:8px}
+.card h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px;line-height:1.15}
+.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px;line-height:1.55;max-width:62ch}
+
+/* ---------- form: government-form fields ---------- */
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:20px 0 7px}
+.hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12.5px}
+select,input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--ink2);border-radius:var(--radius);
+  background:var(--field);font-size:16px;font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+select:hover,input[type=number]:hover{border-color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--focus)}
+input:invalid{border-color:var(--red);border-style:dashed}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.money input{padding-left:28px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;
+  background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius)}
+input[type=range]::-webkit-slider-thumb:hover{border-color:var(--red);background:var(--red)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius)}
+input[type=range]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--ink2);border-radius:var(--radius);overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;cursor:pointer;font-weight:600;font-size:14px;min-height:42px}
+.seg button+button{border-left:1px solid var(--ink2)}
+.seg button:hover{background:var(--wash)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+details{margin-top:24px;border-top:1px solid var(--line-strong)}
+summary{cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;
+  padding:14px 0 4px;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-family:var(--mono);color:var(--red);font-size:16px}
+details[open ] summary::after{content:"–"}
+.check{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:14.5px;letter-spacing:0;
+  text-transform:none;margin:20px 0 0;cursor:pointer;line-height:1.4}
+.check input{width:21px;height:21px;flex:none;margin:1px 0 0;accent-color:var(--red);cursor:pointer}
+
+/* ---------- results: the pay stub ---------- */
+.stub{background:var(--sheet);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:24px 26px 26px;margin-top:26px;position:relative}
+.stub::before{content:"";position:absolute;left:0;right:0;top:5px;border-top:1px dotted var(--line)}
+@media(max-width:560px){.stub{padding:20px 16px 22px}}
+.stub-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  border-bottom:1px solid var(--line-strong);padding-bottom:10px;margin-bottom:18px}
+.stub-head .eyebrow{margin:0}
+.stub-head .boxno{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.takehome .amt{font-family:var(--serif);font-size:clamp(52px,8.5vw,84px);font-weight:700;
+  letter-spacing:-.03em;line-height:.98;font-variant-numeric:tabular-nums lining-nums}
+.takehome .per{color:var(--ink2);font-size:14.5px;margin-top:8px}
+.zero-note{border:1px dashed var(--red);color:var(--red-ink);padding:10px 12px;font-size:14px;
+  margin:14px 0 0;border-radius:var(--radius);max-width:52ch}
+.paygrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line)}
+.paygrid div{padding:12px 14px 12px 0}
+.paygrid div+div{border-left:1px solid var(--line);padding-left:14px}
+.paygrid span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.paygrid b{display:block;font-family:var(--serif);font-size:clamp(19px,3vw,26px);font-weight:700;margin-top:2px}
+.stack{display:flex;height:14px;border:1px solid var(--line-strong);border-radius:0;overflow:hidden;margin:22px 0 9px;background:var(--wash)}
+.stack i{display:block;height:100%;transition:width .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+td{padding:9px 2px;border-bottom:1px dotted var(--line)}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+tr.total td{border-bottom:0;border-top:2px solid var(--line-strong);font-weight:800;padding-top:11px}
+tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border-top:1px solid var(--line-strong)}
+.rate{padding:14px 18px 2px 0}
+.rate+.rate{border-left:1px solid var(--line);padding-left:18px}
+.rate b{font-family:var(--serif);font-size:34px;font-weight:700;display:block;line-height:1.05}
+.rate span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px;max-width:30ch}
+@media(max-width:480px){.rates{grid-template-columns:1fr 1fr}.rate b{font-size:27px}}
+
+/* brackets as ledger rows */
+.brackets{margin-top:26px;border-top:1px solid var(--line-strong);padding-top:16px}
+.brackets h2{font-size:19px}
+.brow{display:grid;grid-template-columns:150px 1fr 92px;gap:14px;align-items:center;font-size:13px;
+  padding:7px 0;border-bottom:1px dotted var(--line)}
+.brow:last-child{border-bottom:0}
+.brow .bar{height:9px;background:var(--wash);border:1px solid var(--line);overflow:hidden}
+.brow .bar i{display:block;height:100%;background:var(--ink);transition:width .35s ease}
+.brow .tax{text-align:right;font-weight:700}
+.brow.dim{opacity:.42}
+.brow .rng{color:var(--muted);font-size:12px}
+@media(max-width:560px){.brow{grid-template-columns:112px 1fr 76px;gap:9px}}
+
+/* ---------- recommendations: ledger / margin entries ---------- */
+.recs{padding-top:30px}
+.rec-list{counter-reset:rec;border-top:2px solid var(--line-strong);margin-top:14px}
+.rec{counter-increment:rec;position:relative;padding:20px 0 20px 56px;border-bottom:1px solid var(--line)}
+.rec::before{content:counter(rec,decimal-leading-zero);position:absolute;left:0;top:22px;
+  font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
+.rec.best::before{color:var(--red)}
+@media(max-width:560px){.rec{padding-left:42px}}
+.rec .tag{display:block;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.rec.best .tag{color:var(--red-ink)}
+.rec h3{font-family:var(--serif);margin:0 0 7px;font-size:clamp(19px,2.6vw,23px);line-height:1.28;
+  font-weight:700;letter-spacing:-.01em;max-width:34ch;text-wrap:balance}
+.rec p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;max-width:64ch}
+.rec .impact{color:var(--red-ink);white-space:nowrap}
+.rec .apply{margin-top:14px;border:1px solid var(--line-strong);background:var(--ink);color:var(--paper);
+  font-weight:700;font-size:14px;padding:10px 18px;border-radius:var(--radius);cursor:pointer;min-height:44px;
+  transition:background .12s,transform .06s}
+.rec .apply:hover{background:var(--red);border-color:var(--red);color:#fff}
+.rec .apply:active{transform:translateY(1px)}
+.rec .apply:focus-visible,.erase:focus-visible,.lang button:focus-visible,.seg button:focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px}
+.rec .deadline{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:12px}
+.rec .deadline::before{content:"▸ ";color:var(--red)}
+
+.whatif{margin-top:26px;border:1px solid var(--line-strong);border-radius:var(--radius);
+  background:var(--sheet);padding:18px 20px 20px}
+.whatif label{margin-top:0}
+.whatif output{font-family:var(--serif);font-weight:700;font-size:30px;display:block;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.whatif p{margin:7px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.6;max-width:62ch}
+.whatif p b{color:var(--red-ink)}
+
+
+/* ---------- affiliate slots: ledger rows, no scripts/pixels ---------- */
+.aff{margin-top:26px;border:1px solid var(--line-strong);border-radius:var(--radius);background:var(--sheet);padding:18px 20px 14px}
+.aff-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--line-strong);padding-bottom:10px}
+.aff-head h3{font-family:var(--serif);font-size:20px;margin:0;line-height:1.2}
+.aff-tag{font-size:10.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--red-ink);white-space:nowrap}
+.aff-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px dotted var(--line)}
+.aff-row:last-of-type{border-bottom:0}
+.aff-row h4{margin:0;font-size:16px;line-height:1.3}
+.aff-row h4 .amt{color:var(--red-ink);font-variant-numeric:tabular-nums}
+.aff-row p{margin:3px 0 0;font-size:13.5px;color:var(--muted);line-height:1.55;max-width:58ch}
+.aff-btn{display:inline-block;border:1px solid var(--line-strong);background:var(--ink);color:var(--paper);font-weight:700;font-size:14px;padding:10px 16px;border-radius:var(--radius);text-decoration:none;white-space:nowrap;min-height:44px;line-height:22px}
+.aff-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.aff-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.aff-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:10px 0 4px;border-top:1px dotted var(--line);padding-top:10px}
+.aff-soon{font-size:13px;font-weight:700;color:var(--red-ink);margin:8px 0 4px}
+.aff-slim{margin-top:26px;border-top:3px double var(--line-strong);border-bottom:1px solid var(--line-strong);padding:16px 0 14px}
+.aff-slim .aff-row{border-bottom:0;padding:8px 0 4px}
+@media(max-width:560px){.aff{padding:16px 14px 12px}.aff-row{grid-template-columns:1fr;gap:10px}.aff-btn{text-align:center}}
+
+/* ---------- support / buy me a coffee: quiet ledger row near the footer ---------- */
+.donate{border-top:3px double var(--line-strong);margin-top:14px;padding:26px 0 8px}
+.donate-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.donate-body{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.65;max-width:62ch}
+.donate-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-strong);
+  background:transparent;color:var(--ink);font-weight:700;font-size:15px;padding:12px 20px;
+  border-radius:var(--radius);text-decoration:none;white-space:nowrap;min-height:48px}
+.donate-btn svg{flex:none;color:var(--red)}
+.donate-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.donate-btn:hover svg{color:#fff}
+.donate-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.donate-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:16px 0 0;
+  border-top:1px dotted var(--line);padding-top:10px;max-width:92ch}
+@media(max-width:560px){.donate-row{grid-template-columns:1fr;gap:16px}.donate-btn{justify-content:center;width:100%}}
+
+/* ---------- credits ledger ---------- */
+.credits{border-top:3px double var(--line-strong);margin-top:14px;padding-top:26px}
+.cred-total{border:1px solid var(--line-strong);background:var(--sheet);border-radius:var(--radius);padding:18px 20px;margin:16px 0 8px}
+.cred-total .big{font-family:var(--serif);font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.02;font-variant-numeric:tabular-nums}
+.cred-total p{margin:8px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.6;max-width:72ch}
+.cred-total p b{color:var(--red-ink)}
+.cred-group{font-family:var(--serif);font-size:20px;margin:26px 0 4px}
+.cred-row{display:grid;grid-template-columns:104px minmax(0,1fr) 118px;gap:14px;padding:11px 0;border-bottom:1px dotted var(--line);align-items:start}
+.cred-row .st{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;padding-top:3px}
+.cred-row .st.yes{color:var(--red-ink)} .cred-row .st.maybe{color:var(--ink2)} .cred-row .st.no,.cred-row .st.ended{color:var(--muted)}
+.cred-row h4{margin:0;font-size:15.5px;line-height:1.35}
+.cred-row p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.55;max-width:68ch}
+.cred-row .amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cred-row .amt small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+@media(max-width:560px){.cred-row{grid-template-columns:78px minmax(0,1fr) 92px;gap:9px}.cred-row h4{font-size:14.5px}}
+.cred-showing{font-size:13.5px;color:var(--ink2);margin:16px 0 4px;line-height:1.6}
+.cred-showing b{color:var(--red-ink)}
+.cred-empty{color:var(--muted);font-size:14px;padding:10px 0;border-bottom:1px dotted var(--line)}
+/* three dropdown sections: eligible (open) / maybe / not eligible (closed).
+   The <details> elements are static in the page and only their contents are
+   re-rendered, so a section the reader opened stays open while they type. */
+.cred-acc{margin-top:14px;border:1px solid var(--line-strong);background:var(--sheet);
+  border-radius:var(--radius);padding:0 18px 10px}
+.cred-acc-yes{border-top:4px solid var(--red)}
+.cred-acc-maybe{background:transparent}
+.cred-acc-no{background:var(--wash)}
+.cred-acc summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;
+  padding:16px 0 12px;text-transform:none;letter-spacing:0;font-size:16px}
+.cred-acc summary:hover .acc-title{color:var(--red-ink)}
+.cred-acc summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cred-acc summary::after{float:none;margin-left:auto;font-size:20px;line-height:1}
+.acc-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.2}
+.acc-count{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
+.acc-meta{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cred-acc-yes .acc-meta{color:var(--red-ink)}
+.cred-acc-maybe .acc-meta{color:var(--ink2);font-weight:700;font-size:14px}
+.cred-acc-no .acc-meta,.cred-acc-no .acc-title{color:var(--ink2)}
+.acc-action{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.cred-acc .acc-hide{display:none}
+.cred-acc[open ] .acc-hide{display:inline}
+.cred-acc[open ] .acc-show{display:none}
+.cred-acc .cred-group{font-size:16px;margin:14px 0 2px}
+.cred-acc-intro{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:2px 0 6px;max-width:72ch}
+.cred-acc-intro b{color:var(--red-ink)}
+/* inside the eligible / maybe sections the heading already gives the status,
+   so rows drop the status column and read as a clean two-column ledger */
+.cred-row.plain{grid-template-columns:minmax(0,1fr) 118px}
+.cred-row p strong{color:var(--ink2)}
+@media(max-width:560px){
+  .cred-acc{padding:0 12px 8px}
+  .acc-title{font-size:19px}
+  .acc-action{display:none}
+  .cred-row.plain{grid-template-columns:minmax(0,1fr) 92px}
+}
+
+/* ---------- expected refund / money back ---------- */
+.refund-sec{padding-top:30px}
+.refund-box{border:1px solid var(--line-strong);border-top:6px solid var(--red);background:var(--sheet);
+  border-radius:var(--radius);padding:22px 24px 20px;margin-top:14px}
+@media(max-width:560px){.refund-box{padding:18px 16px 16px}}
+.refund-box .big{font-family:var(--serif);font-size:clamp(44px,7vw,68px);font-weight:700;line-height:1.02;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.refund-monthly{color:var(--ink2);font-size:14.5px;margin:8px 0 0}
+.refund-monthly b{color:var(--red-ink)}
+.refund-rows{margin-top:18px;border-top:1px solid var(--line-strong)}
+.refund-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:10px 0;
+  border-bottom:1px dotted var(--line);align-items:baseline}
+.refund-row .lbl{font-weight:600;font-size:14.5px;line-height:1.45}
+.refund-row .hint2{display:block;font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:2px}
+.refund-row .val{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.refund-row.subtotal{border-bottom:1px solid var(--line-strong)}
+.refund-row.total{border-bottom:0;border-top:2px solid var(--line-strong);font-size:16.5px;padding-top:12px}
+.refund-row.total .val{color:var(--red-ink);font-size:19px}
+.refund-note{font-size:13px;color:var(--muted);line-height:1.65;margin:14px 0 0;max-width:72ch}
+.refund-note strong{color:var(--ink2)}
+/* ---------- privacy: numbered clauses ---------- */
+.priv{border-top:3px double var(--line-strong);margin-top:14px;padding-top:26px}
+.privlist{list-style:none;counter-reset:priv;margin:16px 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media(max-width:680px){.privlist{grid-template-columns:1fr}}
+.privlist li{counter-increment:priv;position:relative;padding:13px 0 13px 44px;
+  border-top:1px dotted var(--line);font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.privlist li::before{content:counter(priv,decimal-leading-zero);position:absolute;left:0;top:15px;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--red)}
+.privlist strong{color:var(--ink)}
+.verify{margin-top:20px;border-left:3px solid var(--red);padding:4px 0 4px 16px;
+  font-size:14.5px;line-height:1.65;color:var(--ink2);max-width:78ch}
+.verify strong{color:var(--ink)}
+.erase-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.erase{border:1px solid var(--red);background:transparent;color:var(--red-ink);font-weight:700;
+  padding:11px 20px;border-radius:var(--radius);cursor:pointer;min-height:46px;transition:background .12s,color .12s}
+.erase:hover{background:var(--red);color:#fff}
+.erase:active{transform:translateY(1px)}
+.erased-msg{font-weight:700;font-size:14px}
+.erased-msg::before{content:"✓ ";color:var(--red)}
+
+/* ---------- footer small print ---------- */
+.foot{margin-top:34px;border-top:1px solid var(--line-strong);padding-top:18px;
+  color:var(--muted);font-size:13px;line-height:1.65}
+.disc{columns:2;column-gap:40px}
+@media(max-width:680px){.disc{columns:1}}
+.disc strong{color:var(--ink)}
+.foot h3{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);margin:22px 0 8px}
+.foot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);
+  text-underline-offset:3px;padding:5px 0;display:inline-block}
+.foot a:hover{color:var(--red-ink)}
+.foot p{max-width:92ch;font-variant-numeric:tabular-nums}
+
+@media print{
+  body{background:#fff}.lang,.erase-row,input[type=range],.aff,.aff-slim,.donate{display:none!important}
+  .wrap{max-width:none}.stub{border-color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mast-rule">
+    <span class="badge" data-i="badge">2026 tax year · All provinces &amp; territories</span>
+    <div class="lang" role="group" aria-label="Language / Langue">
+      <button id="langEn" class="on" type="button">EN</button>
+      <button id="langFr" type="button">FR</button>
+    </div>
+  </div>
+  <div class="mast-grid">
+    <div>
+      <h1 data-i="title">Canadian Tax Calculator — with moves that pay you back</h1>
+      <p class="lede" data-i="subtitle">See your take-home pay, then get personal, dollar-amount recommendations: how much more to put in your FHSA or RRSP to cut tax, drop a bracket, or unlock benefits.</p>
+    </div>
+    <aside class="privacy-note">
+      <span class="privacy-pill">
+        <svg width="15" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>
+        <span data-i="privacyPill">100% private — your numbers never leave this browser</span>
+      </span>
+      <ul class="trust">
+        <li data-i="trust1">No sign-up</li>
+        <li data-i="trust2">No tracking</li>
+        <li data-i="trust3">Nothing saved</li>
+        <li data-i="trust4">Works offline once loaded</li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<div class="grid">
+  <!-- INPUTS -->
+  <section class="card form-card" aria-label="Inputs">
+    <p class="eyebrow"><span class="no">01</span><span data-i="formEyebrow">The form</span></p>
+    <h2 data-i="yourNumbers">Your numbers</h2>
+    <p class="sub" data-i="numbersSub">Employment income only. Everything is calculated in your browser — nothing you type is sent or saved anywhere.</p>
+
+    <label for="province" data-i="province">Province / territory of residence</label>
+    <select id="province"></select>
+
+    <label data-i="incomeType">Income type</label>
+    <div class="seg" id="incomeSeg">
+      <button type="button" data-mode="annual" class="on" data-i="annual">Annual salary</button>
+      <button type="button" data-mode="hourly" data-i="hourly">Hourly wage</button>
+    </div>
+
+    <div id="annualBox">
+      <label for="income" data-i="gross">Gross employment income <span class="hint" data-i="grossHint">(before tax, per year)</span></label>
+      <div class="money"><span>$</span><input type="number" id="income" value="75000" min="0" max="2000000" step="500" inputmode="numeric"></div>
+      <input type="range" id="incomeRange" min="0" max="250000" step="1000" value="75000" aria-label="Income slider">
+    </div>
+    <div id="hourlyBox" hidden>
+      <div class="row2">
+        <div>
+          <label for="wage" data-i="wage">Hourly wage</label>
+          <div class="money"><span>$</span><input type="number" id="wage" value="28" min="0" step="0.25" inputmode="decimal"></div>
+        </div>
+        <div>
+          <label for="hours" data-i="hours">Hours / week</label>
+          <input type="number" id="hours" value="37.5" min="0" max="80" step="0.5" inputmode="decimal">
+        </div>
+      </div>
+      <p class="sub" id="hourlyAnnual" style="margin:10px 0 0;font-variant-numeric:tabular-nums"></p>
+    </div>
+
+    <label for="fhsa">FHSA <span class="hint" data-i="fhsaHint">contribution this year (max $8,000/yr, $40,000 lifetime)</span></label>
+    <div class="money"><span>$</span><input type="number" id="fhsa" value="0" min="0" max="16000" step="100" inputmode="numeric"></div>
+
+    <label for="rrsp">RRSP <span class="hint" data-i="rrspHint">contribution you plan to deduct this year</span></label>
+    <div class="money"><span>$</span><input type="number" id="rrsp" value="0" min="0" max="200000" step="100" inputmode="numeric"></div>
+
+    <label class="check"><input type="checkbox" id="firstHome" checked>
+      <span data-i="firstHome">I'm a first-time home buyer (FHSA eligible)</span></label>
+
+    <details>
+      <summary data-i="family">Family &amp; benefits (optional)</summary>
+      <label for="marital" data-i="marital">Marital status</label>
+      <select id="marital">
+        <option value="single" data-i="single">Single</option>
+        <option value="couple" data-i="couple">Married / common-law</option>
+      </select>
+      <div id="spouseBox" hidden>
+        <label for="spouse" data-i="spouse">Spouse / partner net income</label>
+        <div class="money"><span>$</span><input type="number" id="spouse" value="0" min="0" step="500" inputmode="numeric"></div>
+      </div>
+      <div class="row2">
+        <div>
+          <label for="kidsU6" data-i="kidsU6">Children under 6</label>
+          <input type="number" id="kidsU6" value="0" min="0" max="10" step="1" inputmode="numeric">
+        </div>
+        <div>
+          <label for="kids617" data-i="kids617">Children 6–17</label>
+          <input type="number" id="kids617" value="0" min="0" max="10" step="1" inputmode="numeric">
+        </div>
+      </div>
+      <label for="other" data-i="other">Other deductions <span class="hint" data-i="otherHint">(union dues, childcare, etc.)</span></label>
+      <div class="money"><span>$</span><input type="number" id="other" value="0" min="0" step="100" inputmode="numeric"></div>
+    </details>
+
+    <details>
+      <summary data-i="creditsForm">Credits check — more about you (optional)</summary>
+      <p class="sub" style="margin-top:10px" data-i="creditsFormSub">Tick what applies and enter amounts you paid. The credits ledger below updates instantly — still only in your browser.</p>
+      <label class="check"><input type="checkbox" id="age65"><span data-i="age65">I'm 65 or older</span></label>
+      <label class="check"><input type="checkbox" id="dtc"><span data-i="dtc">I have an approved Disability Tax Credit (Form T2201)</span></label>
+      <label class="check"><input type="checkbox" id="dtcChild"><span data-i="dtcChild">My child is approved for the Disability Tax Credit</span></label>
+      <label class="check"><input type="checkbox" id="caregiver"><span data-i="caregiver">I care for an infirm spouse / dependant (caregiver amount)</span></label>
+      <label class="check"><input type="checkbox" id="eligibleDep"><span data-i="eligibleDep">I'm single and support an eligible dependant who lives with me</span></label>
+      <label class="check"><input type="checkbox" id="boughtHome"><span data-i="boughtHome">I bought my first home this year</span></label>
+      <label class="check"><input type="checkbox" id="northern"><span data-i="northern">I live in a prescribed northern / rural zone</span></label>
+      <label class="check"><input type="checkbox" id="volunteer"><span data-i="volunteer">Volunteer firefighter / search &amp; rescue (200+ hours)</span></label>
+      <div class="row2">
+        <div><label for="rent" data-i="rent">Rent paid / year</label><div class="money"><span>$</span><input type="number" id="rent" value="0" min="0" step="100" inputmode="numeric"></div></div>
+        <div><label for="proptax" data-i="proptax">Property tax / year</label><div class="money"><span>$</span><input type="number" id="proptax" value="0" min="0" step="100" inputmode="numeric"></div></div>
+      </div>
+      <div class="row2">
+        <div><label for="tuition" data-i="tuition">Tuition paid</label><div class="money"><span>$</span><input type="number" id="tuition" value="0" min="0" step="100" inputmode="numeric"></div></div>
+        <div><label for="donations" data-i="donations">Charitable donations</label><div class="money"><span>$</span><input type="number" id="donations" value="0" min="0" step="50" inputmode="numeric"></div></div>
+      </div>
+      <div class="row2">
+        <div><label for="medical" data-i="medical">Medical expenses</label><div class="money"><span>$</span><input type="number" id="medical" value="0" min="0" step="100" inputmode="numeric"></div></div>
+        <div><label for="childcare" data-i="childcare">Child care paid</label><div class="money"><span>$</span><input type="number" id="childcare" value="0" min="0" step="100" inputmode="numeric"></div></div>
+      </div>
+      <div class="row2">
+        <div><label for="pensionInc" data-i="pensionInc">Pension income (not CPP/OAS)</label><div class="money"><span>$</span><input type="number" id="pensionInc" value="0" min="0" step="100" inputmode="numeric"></div></div>
+        <div><label for="studentLoan" data-i="studentLoan">Student loan interest</label><div class="money"><span>$</span><input type="number" id="studentLoan" value="0" min="0" step="50" inputmode="numeric"></div></div>
+      </div>
+      <div class="row2">
+        <div><label for="moving" data-i="moving">Moving expenses (for work/school)</label><div class="money"><span>$</span><input type="number" id="moving" value="0" min="0" step="100" inputmode="numeric"></div></div>
+        <div><label for="homeAccess" data-i="homeAccess">Home accessibility renos</label><div class="money"><span>$</span><input type="number" id="homeAccess" value="0" min="0" step="100" inputmode="numeric"></div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- RESULTS -->
+  <div class="results-col">
+    <section class="card takehome stub" aria-live="polite">
+      <div class="stub-head"><p class="eyebrow"><span class="no">02</span><span data-i="stubEyebrow">Statement of take-home pay</span></p><span class="boxno">T4 · 2026</span></div>
+      <h2 data-i="takeHome">Your take-home pay</h2>
+      <div class="amt" id="netAnnual">$0</div>
+      <div class="per" id="netPer"></div>
+      <p class="zero-note" id="zeroNote" hidden></p>
+      <div class="paygrid">
+        <div><span data-i="monthly">Monthly</span><b id="netMonthly">—</b></div>
+        <div><span data-i="biweekly">Biweekly</span><b id="netBiweekly">—</b></div>
+        <div><span data-i="weekly">Weekly</span><b id="netWeekly">—</b></div>
+      </div>
+
+      <div class="stack" id="stack" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+
+      <table id="breakdown"></table>
+
+      <div class="rates">
+        <div class="rate"><b id="avgRate">—</b><span data-i="avgRate">Average rate — share of every dollar that goes to tax &amp; payroll</span></div>
+        <div class="rate"><b id="margRate">—</b><span data-i="margRate">Marginal rate — tax saved per $1,000 you deduct (RRSP/FHSA)</span></div>
+      </div>
+
+      <div class="brackets">
+        <h2 data-i="bracketTitle">Where your taxable income lands (federal)</h2>
+        <p class="sub" id="bracketSub"></p>
+        <div id="bracketRows"></div>
+      </div>
+    </section>
+
+    <section class="card refund-sec" aria-live="polite">
+      <p class="eyebrow"><span class="no">03</span><span data-i="refundEyebrow">Expected refund</span></p>
+      <h2 data-i="refundTitle">Your expected total refund / money back</h2>
+      <p class="sub" data-i="refundSub">Estimated for 2026 from the numbers you entered. Refundable benefits are paid through the year; the refund part arrives when you file your return.</p>
+      <div class="refund-box">
+        <div class="big" id="refundTotal">≈ $0 / yr</div>
+        <p class="refund-monthly" id="refundMonthly"></p>
+        <div class="refund-rows" id="refundRows"></div>
+        <p class="refund-note" id="refundNote"></p>
+      </div>
+    </section>
+
+    <section class="card recs" aria-live="polite">
+      <p class="eyebrow"><span class="no">04</span><span data-i="recEyebrow">The ledger of moves</span></p>
+      <h2 data-i="recTitle">Smart moves for your numbers</h2>
+      <p class="sub" data-i="recSub">Computed live from what you entered. Tap “Apply” to see the effect instantly — then check your actual FHSA/RRSP room in CRA My Account before contributing.</p>
+
+      <div id="recList" class="rec-list"></div>
+
+      <!-- AFFILIATE SLOT 1 of 2: plain outbound links only. No scripts, pixels or iframes.
+           Paste your real affiliate URLs into AFFILIATE_LINKS at the top of the script below. -->
+      <aside class="aff" aria-label="Affiliate links">
+        <div class="aff-head"><h3 data-i="affTitle">Open the account</h3><span class="aff-tag" data-i="affTag">Affiliate links</span></div>
+        <div class="aff-row">
+          <div><h4><span data-i="affWsName">Wealthsimple — FHSA / RRSP / TFSA</span> <span class="amt" data-i="affWsAmt">$25 bonus</span></h4>
+          <p data-i="affWsBody">For new funded clients (deposit terms apply). A simple place to open the FHSA, RRSP or TFSA the moves above point to — check the current offer before you sign up.</p></div>
+          <a class="aff-btn" data-aff="wealthsimple" href="#REPLACE_WITH_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer" data-i="affOpen">Open account →</a>
+        </div>
+        <div class="aff-row">
+          <div><h4><span data-i="affQtName">Questrade — self-directed FHSA / RRSP / TFSA</span> <span class="amt" data-i="affQtAmt">$50 cash back</span></h4>
+          <p data-i="affQtBody">When you fund $250 or more (terms apply). Self-directed investing if you prefer picking your own ETFs — check the current offer before you sign up.</p></div>
+          <a class="aff-btn" data-aff="questrade" href="#REPLACE_WITH_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer" data-i="affOpen">Open account →</a>
+        </div>
+        <div class="aff-row">
+          <div><h4 data-i="affCcName">Cashback credit card</h4>
+          <p data-i="affCcBody">Everyday spending back in your pocket. Compare the annual fee, cashback rate and welcome offer — and only carry a card you pay off in full each month.</p></div>
+          <a class="aff-btn" data-aff="creditCard" href="#REPLACE_WITH_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer" data-i="affSee">See the card →</a>
+        </div>
+        <p class="aff-note" data-i="affDisclosure">Affiliate links: if you open an account through these links, we may earn a commission at no cost to you. It never changes your numbers — calculations stay in your browser. Bonuses are set by each provider and can change; check the current offer and terms. Not financial advice.</p>
+        <p class="aff-soon" role="status" hidden></p>
+      </aside>
+
+      <div class="whatif">
+        <label for="extra" data-i="whatif">What if I contribute more to RRSP/FHSA?</label>
+        <input type="range" id="extra" min="0" max="30000" step="250" value="5000">
+        <output id="extraOut"></output>
+        <p id="extraText"></p>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- CREDITS & BENEFITS -->
+<section class="card credits" aria-live="polite">
+  <p class="eyebrow"><span class="no">05</span><span data-i="credEyebrow">Every credit, checked</span></p>
+  <h2 data-i="credTitle">Credits &amp; benefits you may qualify for</h2>
+  <p class="sub" data-i="credSub">Federal programs plus your province's own list, checked against your numbers. Amounts are 2026 estimates — the CRA / Revenu Québec calculates the real entitlement from your filed return. Filing a return every year is what unlocks almost all of them.</p>
+  <div class="cred-total"><div class="big" id="credTotal">$0</div><p id="credTotalText"></p></div>
+
+  <p class="cred-showing" id="credShowing"></p>
+  <details class="cred-acc cred-acc-yes" id="eligibleBox" open>
+    <summary id="eligibleSummary"></summary>
+    <div id="eligibleList"></div>
+  </details>
+  <details class="cred-acc cred-acc-maybe" id="maybeBox">
+    <summary id="maybeSummary"></summary>
+    <div id="maybeList"></div>
+  </details>
+  <details class="cred-acc cred-acc-no" id="notEligibleBox">
+    <summary id="notEligibleSummary"></summary>
+    <div id="notEligibleList"></div>
+  </details>
+</section>
+
+<!-- AFFILIATE SLOT 2 of 2 (slim): same AFFILIATE_LINKS config, plain link only. -->
+<aside class="aff-slim" aria-label="Affiliate link">
+  <span class="aff-tag" data-i="affTag">Affiliate links</span>
+  <div class="aff-row">
+    <div><h4 data-i="affSlimTitle">Still need an FHSA, RRSP or TFSA?</h4>
+    <p data-i="affSlimBody">Wealthsimple and Questrade both offer new-client bonuses (terms apply, check the current offer). Opening through our links may earn us a commission at no cost to you — your numbers never leave this browser. Not financial advice.</p></div>
+    <a class="aff-btn" data-aff="wealthsimple" href="#REPLACE_WITH_AFFILIATE_LINK" target="_blank" rel="sponsored noopener noreferrer" data-i="affOpen">Open account →</a>
+  </div>
+  <p class="aff-soon" role="status" hidden></p>
+</aside>
+
+<!-- PRIVACY -->
+<section class="card priv" aria-label="Privacy">
+  <p class="eyebrow"><span class="no">06</span><span data-i="privEyebrow">The fine print, up front</span></p>
+  <h2 data-i="privTitle">Private by design — not by promise</h2>
+  <p class="sub" data-i="privSub">Your salary, province and family details are sensitive. This calculator is built so they physically cannot go anywhere:</p>
+  <ul class="privlist">
+    <li data-i="priv1"><strong>All calculations happen in your browser.</strong> The tax math runs on your device, in this tab — there is no server doing it for you.</li>
+    <li data-i="priv2"><strong>No data is sent anywhere.</strong> The page is locked down with a security policy that blocks it from making any network connection at all.</li>
+    <li data-i="priv3"><strong>Nothing is saved.</strong> No cookies, no local storage, no account. Close the tab and everything you typed is gone.</li>
+    <li data-i="priv4"><strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The two labelled affiliate boxes and the “buy me a coffee” button are plain links — they load nothing and see none of your numbers unless you tap one and continue on that provider's site.</li>
+    <li data-i="priv5"><strong>It works offline.</strong> Once the page has loaded, you can turn on airplane mode and keep calculating — proof nothing needs to phone home.</li>
+    <li data-i="priv6"><strong>Links only act when you tap them.</strong> Official source links, the labelled affiliate links and the coffee link open in a new tab; they receive none of your numbers.</li>
+  </ul>
+  <div class="verify" data-i="verify"><strong>Don't take our word for it:</strong> open your browser's developer tools → Network tab, then type your salary. You'll see zero requests. Or load the page, switch to airplane mode, and watch it keep working.</div>
+  <div class="erase-row">
+    <button type="button" class="erase" id="eraseBtn" data-i="erase">Erase everything I entered</button>
+    <span class="erased-msg" id="erasedMsg" role="status" hidden></span>
+  </div>
+</section>
+
+<!-- SUPPORT / BUY ME A COFFEE: plain outbound link only. No widget, script or iframe. -->
+<section class="card donate" aria-label="Support this free tool">
+  <p class="eyebrow"><span class="no">07</span><span data-i="donateEyebrow">Support this free tool</span></p>
+  <div class="donate-row">
+    <div>
+      <h2 data-i="donateTitle">Buy me a coffee</h2>
+      <p class="donate-body" data-i="donateBody">This calculator is free, private, and has no tracking. If it saved you money — or just made tax season less confusing — you can buy me a coffee. No pressure: it stays free either way.</p>
+    </div>
+    <a class="donate-btn" id="donateBtn" href="https://buymeacoffee.com/incometax" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5c0 1-1 1.2-1 2.2M11.5 3.5c0 1-1 1.2-1 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span data-i="donateBtn">Buy me a coffee →</span>
+    </a>
+  </div>
+  <p class="donate-note" data-i="donateNote">Optional, one-time support via Buy Me a Coffee (the link opens in a new tab). This is a personal tip, not a charitable donation — it is not tax-deductible, and no tax receipt is issued. The link receives none of your numbers.</p>
+</section>
+
+<footer class="foot">
+  <div class="disc">
+    <strong data-i="discTitle">Estimate only — not tax advice.</strong>
+    <span data-i="disc">This calculator uses 2026 federal and provincial/territorial brackets, basic personal amounts, the Canada employment amount, CPP/QPP, EI and QPIP rates, Ontario surtax &amp; health premium, and the 16.5% Quebec federal abatement. It assumes employment income, basic credits only, and deductions claimed this year. The credits ledger estimates the main federal and provincial credits/benefits from the details you enter; programs marked “varies” are not in the total. It does not include pension adjustments, capital gains, dividends, or self-employment. Benefit figures are estimates using July 2026–June 2027 program parameters applied to your family net income; the CRA calculates your actual entitlement from your filed return. Always confirm contribution room and eligibility before acting.</span>
+  </div>
+  <h3 data-i="methTitle">Methodology — what is included, province by province</h3>
+  <p data-i="methBody"></p>
+  <h3 data-i="sources">Sources &amp; official tools</h3>
+  <div>
+    <a href="https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit/how-much.html" target="_blank" rel="noopener noreferrer">Canada Child Benefit — how much you can get (canada.ca)</a><br>
+    <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/rc4210/canada-groceries-essentials-benefit.html" target="_blank" rel="noopener noreferrer">CRA — Canada Groceries and Essentials Benefit &amp; related provincial credits (RC4210)</a><br>
+    <a href="https://www.revenuquebec.ca/en/citizens/tax-credits/" target="_blank" rel="noopener noreferrer">Revenu Québec — Tax credits for individuals (solidarity, work premium, caregivers…)</a><br>
+    <a href="https://www.canada.ca/en/department-finance/news/2025/03/removing-the-consumer-carbon-price-effective-april-1-2025.html" target="_blank" rel="noopener noreferrer">Finance Canada — consumer carbon price &amp; Canada Carbon Rebate ended April 2025</a><br>
+    <a href="https://assets.kpmg.com/content/dam/kpmgsites/ca/pdf/services/tax/personal-tables/ca-federal-and-provincial-territorial-non-refundable-tax-credit-rates-and-amounts-2026.pdf.coredownload.inline.pdf" target="_blank" rel="noopener noreferrer">KPMG — 2026 non-refundable credit rates &amp; amounts (disability, age, spouse…)</a><br>
+    <a href="https://www.wealthsimple.com/en-ca/learn/canada-groceries-essentials-benefit" target="_blank" rel="noopener noreferrer">Canada Groceries and Essentials Benefit amounts &amp; thresholds</a><br>
+    <a href="https://assets.kpmg.com/content/dam/kpmgsites/ca/pdf/services/tax/personal-tables/ca-federal-and-provincial-territorial-income-tax-rates-and-brackets-for-2026.pdf.coredownload.inline.pdf" target="_blank" rel="noopener noreferrer">KPMG — 2026 federal &amp; provincial tax rates and brackets</a>
+  </div>
+  <p data-i="keyFigures">Key 2026 figures used: federal brackets 14% / 20.5% / 26% / 29% / 33%, basic personal amount $16,452; CPP 5.95% to $74,600 + CPP2 4% to $85,000; QPP 6.30%; EI 1.63% (Quebec 1.30%) to $68,900; QPIP 0.43% to $103,000; FHSA $8,000/yr, $40,000 lifetime; RRSP new room 18% of prior-year earned income to $33,810; TFSA new room $7,000.</p>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   AFFILIATE LINKS — owner: paste your real affiliate URLs here.
+   This is the ONLY place to change. Join each program, copy your
+   personal affiliate/referral link, and replace the placeholder.
+   Until then, clicking a slot shows "Link coming soon" and goes
+   nowhere. Plain links only: no tracking scripts or pixels, so
+   the privacy promise and CSP (connect-src 'none') stay intact.
+   ============================================================ */
+var AFFILIATE_LINKS = {
+  wealthsimple: "#REPLACE_WITH_AFFILIATE_LINK",
+  questrade:    "#REPLACE_WITH_AFFILIATE_LINK",
+  creditCard:   "#REPLACE_WITH_AFFILIATE_LINK"
+};
+/* ============================================================
+   DONATE / BUY ME A COFFEE — owner's page. Plain link only:
+   no widget, script or iframe, so the privacy promise and CSP
+   (connect-src 'none') stay intact.
+   ============================================================ */
+var DONATE_LINK = "https://buymeacoffee.com/incometax";
+/* ---------- 2026 data ---------- */
+var FED = { brackets:[[58523,.14],[117045,.205],[181440,.26],[258482,.29],[Infinity,.33]],
+            bpa:16452, bpaMin:14829, bpaLo:181440, bpaHi:258482, employment:1501 };
+var PROV = {
+ QC:{name:"Quebec", fr:"Québec", bpa:18952, br:[[54345,.14],[108680,.19],[132245,.24],[Infinity,.2575]]},
+ ON:{name:"Ontario", fr:"Ontario", bpa:12989, br:[[53891,.0505],[107785,.0915],[150000,.1116],[220000,.1216],[Infinity,.1316]]},
+ BC:{name:"British Columbia", fr:"Colombie-Britannique", bpa:13216, br:[[50363,.056],[100728,.077],[115648,.105],[140430,.1229],[190405,.147],[265545,.168],[Infinity,.205]]},
+ AB:{name:"Alberta", fr:"Alberta", bpa:22769, br:[[61200,.08],[154259,.10],[185111,.12],[246813,.13],[370220,.14],[Infinity,.15]]},
+ MB:{name:"Manitoba", fr:"Manitoba", bpa:15780, br:[[47000,.108],[100000,.1275],[Infinity,.174]]},
+ SK:{name:"Saskatchewan", fr:"Saskatchewan", bpa:20381, br:[[54532,.105],[155805,.125],[Infinity,.145]]},
+ NS:{name:"Nova Scotia", fr:"Nouvelle-Écosse", bpa:11932, br:[[30995,.0879],[61991,.1495],[97417,.1667],[157124,.175],[Infinity,.21]]},
+ NB:{name:"New Brunswick", fr:"Nouveau-Brunswick", bpa:13664, br:[[52333,.094],[104666,.14],[193861,.16],[Infinity,.195]]},
+ NL:{name:"Newfoundland and Labrador", fr:"Terre-Neuve-et-Labrador", bpa:13094, br:[[44678,.087],[89354,.145],[159528,.158],[223340,.178],[285319,.198],[570638,.208],[1141275,.213],[Infinity,.218]]},
+ PE:{name:"Prince Edward Island", fr:"Île-du-Prince-Édouard", bpa:15000, br:[[33928,.095],[65820,.1347],[106890,.166],[142520,.1762],[200000,.19],[Infinity,.20]]},
+ YT:{name:"Yukon", fr:"Yukon", bpa:16452, br:[[58523,.064],[117045,.09],[181440,.109],[500000,.128],[Infinity,.15]]},
+ NT:{name:"Northwest Territories", fr:"Territoires du Nord-Ouest", bpa:18198, br:[[53003,.059],[106009,.086],[172346,.122],[Infinity,.1405]]},
+ NU:{name:"Nunavut", fr:"Nunavut", bpa:19659, br:[[55801,.04],[111602,.07],[181439,.09],[Infinity,.115]]}
+};
+var ORDER=["QC","ON","BC","AB","MB","SK","NS","NB","NL","PE","YT","NT","NU"];
+
+/* ---------- i18n ---------- */
+var lang="en";
+var T={
+ en:{badge:"2026 tax year · All provinces & territories",title:"Canadian Tax Calculator — with moves that pay you back",
+ subtitle:"See your take-home pay, then get personal, dollar-amount recommendations: how much more to put in your FHSA or RRSP to cut tax, drop a bracket, or unlock benefits.",
+ privacyPill:"100% private — your numbers never leave this browser",
+ trust1:"No sign-up",trust2:"No tracking",trust3:"Nothing saved",trust4:"Works offline once loaded",
+ privTitle:"Private by design — not by promise",
+ privSub:"Your salary, province and family details are sensitive. This calculator is built so they physically cannot go anywhere:",
+ priv1:"<strong>All calculations happen in your browser.</strong> The tax math runs on your device, in this tab — there is no server doing it for you.",
+ priv2:"<strong>No data is sent anywhere.</strong> The page is locked down with a security policy that blocks it from making any network connection at all.",
+ priv3:"<strong>Nothing is saved.</strong> No cookies, no local storage, no account. Close the tab and everything you typed is gone.",
+ priv4:"<strong>No trackers or analytics.</strong> No third-party scripts, fonts or images are loaded. The two labelled affiliate boxes and the “buy me a coffee” button are plain links — they load nothing and see none of your numbers unless you tap one and continue on that provider's site.",
+ priv5:"<strong>It works offline.</strong> Once the page has loaded, you can turn on airplane mode and keep calculating — proof nothing needs to phone home.",
+ priv6:"<strong>Links only act when you tap them.</strong> Official source links, the labelled affiliate links and the coffee link open in a new tab; they receive none of your numbers.",
+ verify:"<strong>Don't take our word for it:</strong> open your browser's developer tools → Network tab, then type your salary. You'll see zero requests. Or load the page, switch to airplane mode, and watch it keep working.",
+ erase:"Erase everything I entered",erased:"Erased. Nothing was saved, so there's nothing left to delete.",
+ formEyebrow:"The form",stubEyebrow:"Statement of take-home pay",recEyebrow:"The ledger of moves",privEyebrow:"The fine print, up front",yourNumbers:"Your numbers",numbersSub:"Employment income only. Everything is calculated in your browser — nothing you type is sent or saved anywhere.",
+ province:"Province / territory of residence",incomeType:"Income type",annual:"Annual salary",hourly:"Hourly wage",
+ gross:"Gross employment income",grossHint:"(before tax, per year)",wage:"Hourly wage",hours:"Hours / week",
+ fhsaHint:"contribution this year (max $8,000/yr, $40,000 lifetime)",rrspHint:"contribution you plan to deduct this year",
+ firstHome:"I'm a first-time home buyer (FHSA eligible)",family:"Family & benefits (optional)",
+ marital:"Marital status",single:"Single",couple:"Married / common-law",spouse:"Spouse / partner net income",
+ kidsU6:"Children under 6",kids617:"Children 6–17",other:"Other deductions",otherHint:"(union dues, childcare, etc.)",
+ takeHome:"Your take-home pay",monthly:"Monthly",biweekly:"Biweekly",weekly:"Weekly",
+ avgRate:"Average rate — share of every dollar that goes to tax & payroll",
+ margRate:"Marginal rate — tax saved per $1,000 you deduct (RRSP/FHSA)",
+ bracketTitle:"Where your taxable income lands (federal)",
+ recTitle:"Smart moves for your numbers",
+ recSub:"Computed live from what you entered. Tap “Apply” to see the effect instantly — then check your actual FHSA/RRSP room in CRA My Account before contributing.",
+ whatif:"What if I contribute more to RRSP/FHSA?",
+ creditsForm:"Credits check — more about you (optional)",creditsFormSub:"Tick what applies and enter amounts you paid. The credits ledger below updates instantly — still only in your browser.",
+ age65:"I'm 65 or older",dtc:"I have an approved Disability Tax Credit (Form T2201)",dtcChild:"My child is approved for the Disability Tax Credit",
+ caregiver:"I care for an infirm spouse / dependant (caregiver amount)",eligibleDep:"I'm single and support an eligible dependant who lives with me",
+ boughtHome:"I bought my first home this year",northern:"I live in a prescribed northern / rural zone",volunteer:"Volunteer firefighter / search & rescue (200+ hours)",
+ rent:"Rent paid / year",proptax:"Property tax / year",tuition:"Tuition paid",donations:"Charitable donations",medical:"Medical expenses",childcare:"Child care paid",
+ pensionInc:"Pension income (not CPP/OAS)",studentLoan:"Student loan interest",moving:"Moving expenses (for work/school)",homeAccess:"Home accessibility renos",
+ credEyebrow:"Every credit, checked",credTitle:"Credits & benefits you may qualify for",
+ credSub:"Federal programs plus your province's own list, checked against your numbers and sorted into three dropdowns below: eligible for you, maybe eligible, and not eligible / ended. Amounts are 2026 estimates — the CRA / Revenu Québec calculates the real entitlement from your filed return. Filing a return every year is what unlocks almost all of them.",
+ refundEyebrow:"Expected refund",refundTitle:"Your expected total refund / money back",
+ refundSub:"Estimated for 2026 from the numbers you entered. Refundable benefits are paid through the year; the refund part arrives when you file your return.",
+ affTitle:"Open the account",affTag:"Affiliate links",affOpen:"Open account →",affSee:"See the card →",
+ affWsName:"Wealthsimple — FHSA / RRSP / TFSA",affWsAmt:"$25 bonus",
+ affWsBody:"For new funded clients (deposit terms apply). A simple place to open the FHSA, RRSP or TFSA the moves above point to — check the current offer before you sign up.",
+ affQtName:"Questrade — self-directed FHSA / RRSP / TFSA",affQtAmt:"$50 cash back",
+ affQtBody:"When you fund $250 or more (terms apply). Self-directed investing if you prefer picking your own ETFs — check the current offer before you sign up.",
+ affCcName:"Cashback credit card",
+ affCcBody:"Everyday spending back in your pocket. Compare the annual fee, cashback rate and welcome offer — and only carry a card you pay off in full each month.",
+ affDisclosure:"Affiliate links: if you open an account through these links, we may earn a commission at no cost to you. It never changes your numbers — calculations stay in your browser. Bonuses are set by each provider and can change; check the current offer and terms. Not financial advice.",
+ affSlimTitle:"Still need an FHSA, RRSP or TFSA?",
+ affSlimBody:"Wealthsimple and Questrade both offer new-client bonuses (terms apply, check the current offer). Opening through our links may earn us a commission at no cost to you — your numbers never leave this browser. Not financial advice.",
+ affSoon:"Link coming soon — this affiliate link has not been set up yet.",
+ donateEyebrow:"Support this free tool",donateTitle:"Buy me a coffee",donateBtn:"Buy me a coffee →",
+ donateBody:"This calculator is free, private, and has no tracking. If it saved you money — or just made tax season less confusing — you can buy me a coffee. No pressure: it stays free either way.",
+ donateNote:"Optional, one-time support via Buy Me a Coffee (the link opens in a new tab). This is a personal tip, not a charitable donation — it is not tax-deductible, and no tax receipt is issued. The link receives none of your numbers.",
+ discTitle:"Estimate only — not tax advice.",
+ disc:"This calculator uses 2026 federal and provincial/territorial brackets, basic personal amounts, the Canada employment amount, CPP/QPP, EI and QPIP rates, Ontario surtax & health premium, and the 16.5% Quebec federal abatement. It assumes employment income and deductions claimed this year. The credits ledger estimates the main federal and provincial credits/benefits from the details you enter; programs marked “varies” are not in the total. It does not include pension adjustments, capital gains, dividends, or self-employment. Benefit figures are estimates using July 2026–June 2027 program parameters applied to your family net income; the CRA calculates your actual entitlement from your filed return. The expected refund assumes your employer withheld tax with only the basic credits and no RRSP/FHSA deduction, so your actual refund depends on tax actually withheld or paid. Always confirm contribution room and eligibility before acting.",
+ sources:"Sources & official tools",methTitle:"Methodology — what is included, province by province",
+ methBody:"Return-style estimate (like a filed return, not payroll withholding). Included: 2026 federal/provincial brackets and basic personal amounts; CPP/QPP+CPP2/QPP2, EI, QPIP; Canada employment amount; Quebec 16.5% federal abatement, Quebec deduction for workers (6%, max $1,450) and no Quebec credit for QPP/EI/QPIP; BC tax reduction (up to $690); Ontario surtax, health premium, LIFT credit and Ontario tax reduction; spouse/eligible-dependant, age, pension, disability, caregiver, tuition, donation, medical, first-home, home-accessibility, student-loan and volunteer amounts you enter (federal amounts are 2026 CRA figures; some provincial personal amounts are approximated at the provincial basic amount / lowest rate and labelled estimates). Benefits use July 2026–June 2027 parameters where published. Excluded / “varies”: pension adjustments, capital gains, dividends, self-employment, adoption/fertility and other niche credits, most municipal programs, and any amount we could not verify from an official source — those rows say “varies — check official link” and are not in the total. The federal consumer carbon tax and Canada Carbon Rebate ended in April 2025, as did BC's climate action tax credit; the federal public-transit credit ended in 2017. Estimates only — confirm in CRA My Account / Revenu Québec before claiming.",
+ keyFigures:"Key 2026 figures used: federal brackets 14% / 20.5% / 26% / 29% / 33%, basic personal amount $16,452; CPP 5.95% to $74,600 + CPP2 4% to $85,000; QPP 6.30%; EI 1.63% (Quebec 1.30%) to $68,900; QPIP 0.43% to $103,000; FHSA $8,000/yr, $40,000 lifetime; RRSP new room 18% of prior-year earned income to $33,810; TFSA new room $7,000."},
+ fr:{badge:"Année d'imposition 2026 · Toutes les provinces et territoires",title:"Calculateur d'impôt canadien — avec des stratégies qui rapportent",
+ subtitle:"Voyez votre salaire net, puis recevez des recommandations personnalisées en dollars : combien verser de plus à votre CELIAPP ou REER pour réduire l'impôt, changer de palier ou débloquer des prestations.",
+ privacyPill:"100 % privé — vos chiffres ne quittent jamais ce navigateur",
+ trust1:"Aucune inscription",trust2:"Aucun suivi",trust3:"Rien n'est enregistré",trust4:"Fonctionne hors ligne une fois chargé",
+ privTitle:"Privé par conception — pas par promesse",
+ privSub:"Votre salaire, votre province et votre situation familiale sont sensibles. Ce calculateur est conçu pour qu'ils ne puissent physiquement aller nulle part :",
+ priv1:"<strong>Tous les calculs se font dans votre navigateur.</strong> Les calculs d'impôt roulent sur votre appareil, dans cet onglet — aucun serveur ne les fait pour vous.",
+ priv2:"<strong>Aucune donnée n'est transmise.</strong> La page est verrouillée par une politique de sécurité qui l'empêche d'établir la moindre connexion réseau.",
+ priv3:"<strong>Rien n'est enregistré.</strong> Aucun témoin (cookie), aucun stockage local, aucun compte. Fermez l'onglet et tout ce que vous avez tapé disparaît.",
+ priv4:"<strong>Aucun traqueur, aucune analytique.</strong> Aucun script, police ou image de tiers n'est chargé. Les deux encadrés d'affiliation étiquetés et le bouton « offrez-moi un café » sont de simples liens — ils ne chargent rien et ne voient aucun de vos chiffres, sauf si vous touchez un lien et continuez sur le site du fournisseur.",
+ priv5:"<strong>Il fonctionne hors ligne.</strong> Une fois la page chargée, activez le mode avion et continuez à calculer — la preuve que rien n'a besoin de « téléphoner à la maison ».",
+ priv6:"<strong>Les liens n'agissent que si vous les touchez.</strong> Les liens officiels, les liens d'affiliation étiquetés et le lien café s'ouvrent dans un nouvel onglet; ils ne reçoivent aucun de vos chiffres.",
+ verify:"<strong>Ne nous croyez pas sur parole :</strong> ouvrez les outils de développement de votre navigateur → onglet Réseau, puis tapez votre salaire. Vous verrez zéro requête. Ou chargez la page, passez en mode avion, et regardez-la continuer à fonctionner.",
+ erase:"Effacer tout ce que j'ai saisi",erased:"Effacé. Rien n'avait été enregistré, il ne reste donc rien à supprimer.",
+ formEyebrow:"Le formulaire",stubEyebrow:"État du salaire net",recEyebrow:"Le registre des stratégies",privEyebrow:"Les petits caractères, en premier",yourNumbers:"Vos chiffres",numbersSub:"Revenu d'emploi seulement. Tout se calcule dans votre navigateur — rien de ce que vous tapez n'est transmis ni enregistré.",
+ province:"Province / territoire de résidence",incomeType:"Type de revenu",annual:"Salaire annuel",hourly:"Salaire horaire",
+ gross:"Revenu d'emploi brut",grossHint:"(avant impôt, par année)",wage:"Salaire horaire",hours:"Heures / semaine",
+ fhsaHint:"cotisation cette année (max 8 000 $/an, 40 000 $ à vie)",rrspHint:"cotisation que vous déduirez cette année",
+ firstHome:"Je suis un premier acheteur (admissible au CELIAPP)",family:"Famille et prestations (optionnel)",
+ marital:"État civil",single:"Célibataire",couple:"Marié / conjoint de fait",spouse:"Revenu net du conjoint",
+ kidsU6:"Enfants de moins de 6 ans",kids617:"Enfants de 6 à 17 ans",other:"Autres déductions",otherHint:"(cotisations syndicales, garde d'enfants, etc.)",
+ takeHome:"Votre salaire net",monthly:"Par mois",biweekly:"Aux 2 semaines",weekly:"Par semaine",
+ avgRate:"Taux moyen — part de chaque dollar en impôt et cotisations",
+ margRate:"Taux marginal — impôt économisé par 1 000 $ déduit (REER/CELIAPP)",
+ bracketTitle:"Où se situe votre revenu imposable (fédéral)",
+ recTitle:"Stratégies pour vos chiffres",
+ recSub:"Calculées en direct à partir de vos données. Touchez « Appliquer » pour voir l'effet — puis vérifiez vos droits CELIAPP/REER dans Mon dossier ARC avant de cotiser.",
+ whatif:"Et si je cotisais plus au REER/CELIAPP?",
+ creditsForm:"Vérification des crédits — plus sur vous (optionnel)",creditsFormSub:"Cochez ce qui s'applique et entrez les montants payés. Le registre des crédits ci-dessous se met à jour instantanément — toujours dans votre navigateur seulement.",
+ age65:"J'ai 65 ans ou plus",dtc:"J'ai un crédit d'impôt pour personnes handicapées approuvé (formulaire T2201)",dtcChild:"Mon enfant est approuvé pour le crédit d'impôt pour personnes handicapées",
+ caregiver:"Je prends soin d'un conjoint / d'une personne à charge infirme (montant pour aidant)",eligibleDep:"Je suis célibataire et je subvient aux besoins d'une personne à charge admissible qui vit avec moi",
+ boughtHome:"J'ai acheté ma première maison cette année",northern:"Je vis dans une zone nordique / rurale prescrite",volunteer:"Pompier volontaire / recherche et sauvetage (200 h et plus)",
+ rent:"Loyer payé / année",proptax:"Taxes foncières / année",tuition:"Frais de scolarité payés",donations:"Dons de bienfaisance",medical:"Frais médicaux",childcare:"Frais de garde payés",
+ pensionInc:"Revenu de pension (pas RPC/SV)",studentLoan:"Intérêts sur prêt étudiant",moving:"Frais de déménagement (travail/études)",homeAccess:"Rénos d'accessibilité du domicile",
+ credEyebrow:"Chaque crédit, vérifié",credTitle:"Crédits et prestations auxquels vous pourriez avoir droit",
+ credSub:"Les programmes fédéraux plus la liste de votre province, vérifiés selon vos chiffres et triés en trois menus déroulants ci-dessous : admissible pour vous, peut-être admissible, et non admissible / terminé. Montants estimés pour 2026 — l'ARC / Revenu Québec calcule le droit réel à partir de votre déclaration. Produire une déclaration chaque année est ce qui débloque presque tout.",
+ refundEyebrow:"Remboursement attendu",refundTitle:"Votre remboursement total attendu / argent récupéré",
+ refundSub:"Estimé pour 2026 à partir des chiffres saisis. Les prestations remboursables sont versées pendant l'année; la partie remboursement arrive quand vous produisez votre déclaration.",
+ affTitle:"Ouvrir le compte",affTag:"Liens d'affiliation",affOpen:"Ouvrir un compte →",affSee:"Voir la carte →",
+ affWsName:"Wealthsimple — CELIAPP / REER / CELI",affWsAmt:"prime de 25 $",
+ affWsBody:"Pour les nouveaux clients qui financent leur compte (conditions de dépôt applicables). Un endroit simple pour ouvrir le CELIAPP, le REER ou le CELI visé par les stratégies ci-dessus — vérifiez l'offre actuelle avant de vous inscrire.",
+ affQtName:"Questrade — CELIAPP / REER / CELI autogérés",affQtAmt:"50 $ en argent",
+ affQtBody:"Lorsque vous financez 250 $ ou plus (conditions applicables). Investissement autogéré si vous préférez choisir vos propres FNB — vérifiez l'offre actuelle avant de vous inscrire.",
+ affCcName:"Carte de crédit avec remise en argent",
+ affCcBody:"Vos dépenses quotidiennes vous rapportent. Comparez les frais annuels, le taux de remise et l'offre de bienvenue — et ne gardez qu'une carte que vous remboursez en entier chaque mois.",
+ affDisclosure:"Liens d'affiliation : si vous ouvrez un compte par ces liens, nous pouvons recevoir une commission, sans frais pour vous. Cela ne change jamais vos chiffres — les calculs restent dans votre navigateur. Les primes sont fixées par chaque fournisseur et peuvent changer; vérifiez l'offre et les conditions actuelles. Ce n'est pas un avis financier.",
+ affSlimTitle:"Il vous faut encore un CELIAPP, un REER ou un CELI?",
+ affSlimBody:"Wealthsimple et Questrade offrent tous deux des primes aux nouveaux clients (conditions applicables, vérifiez l'offre actuelle). Ouvrir un compte par nos liens peut nous rapporter une commission, sans frais pour vous — vos chiffres ne quittent jamais ce navigateur. Ce n'est pas un avis financier.",
+ affSoon:"Lien bientôt disponible — ce lien d'affiliation n'est pas encore configuré.",
+ donateEyebrow:"Soutenez cet outil gratuit",donateTitle:"Offrez-moi un café",donateBtn:"Offrir un café →",
+ donateBody:"Ce calculateur est gratuit, privé et sans suivi. S'il vous a fait économiser — ou simplement rendu la saison des impôts moins confuse — vous pouvez m'offrir un café. Sans pression : il reste gratuit dans tous les cas.",
+ donateNote:"Soutien optionnel et ponctuel via Buy Me a Coffee (le lien s'ouvre dans un nouvel onglet). Il s'agit d'un pourboire personnel, pas d'un don de bienfaisance — ce n'est pas déductible d'impôt et aucun reçu fiscal n'est émis. Le lien ne reçoit aucun de vos chiffres.",
+ discTitle:"Estimation seulement — pas un avis fiscal.",
+ disc:"Ce calculateur utilise les paliers fédéraux et provinciaux/territoriaux 2026, les montants personnels de base, le montant canadien pour emploi, les taux RPC/RRQ, AE et RQAP, la surtaxe et la prime santé de l'Ontario, et l'abattement fédéral de 16,5 % du Québec. Il suppose un revenu d'emploi, les crédits de base seulement, et des déductions demandées cette année. Le registre des crédits estime les principaux crédits et prestations fédéraux et provinciaux selon les détails saisis; les programmes marqués « varie » ne sont pas dans le total. Il exclut les facteurs d'équivalence, gains en capital, dividendes et travail autonome. Les prestations sont estimées avec les paramètres de juillet 2026 à juin 2027 appliqués à votre revenu familial net; l'ARC calcule votre droit réel à partir de votre déclaration. Le remboursement attendu suppose que votre employeur a retenu l'impôt avec seulement les crédits de base et aucune déduction REER/CELIAPP, donc votre remboursement réel dépend de l'impôt réellement retenu ou payé. Confirmez toujours vos droits de cotisation et votre admissibilité avant d'agir.",
+ sources:"Sources et outils officiels",methTitle:"Méthodologie — ce qui est inclus, province par province",
+ methBody:"Estimation de type déclaration (comme une déclaration produite, pas les retenues à la paie). Inclus : paliers et montants personnels de base fédéraux/provinciaux 2026; RPC/RRQ+RPC2/RRQ2, AE, RQAP; montant canadien pour emploi; abattement fédéral de 16,5 % du Québec, déduction pour travailleurs du Québec (6 %, max 1 450 $) et aucun crédit québécois pour RRQ/AE/RQAP; réduction d'impôt de la C.-B. (jusqu'à 690 $); surtaxe, prime santé, crédit LIFT et réduction d'impôt de l'Ontario; montants pour conjoint/personne à charge admissible, âge, pension, handicap, aidant, scolarité, dons, frais médicaux, première maison, accessibilité, prêt étudiant et bénévolat que vous saisissez (montants fédéraux 2026 de l'ARC; certains montants personnels provinciaux sont approximés au montant de base provincial / taux le plus bas et marqués comme estimations). Les prestations utilisent les paramètres de juillet 2026 à juin 2027 quand ils sont publiés. Exclus / « varie » : facteurs d'équivalence, gains en capital, dividendes, travail autonome, crédits d'adoption/fertilité et autres crédits niches, la plupart des programmes municipaux, et tout montant non vérifiable auprès d'une source officielle — ces lignes indiquent « varie — vérifiez le lien officiel » et ne sont pas dans le total. La taxe carbone fédérale pour les consommateurs et la Remise canadienne sur le carbone ont pris fin en avril 2025, tout comme le crédit d'action climatique de la C.-B.; le crédit fédéral pour le transport en commun a pris fin en 2017. Estimations seulement — confirmez dans Mon dossier ARC / Revenu Québec avant de demander.",
+ keyFigures:"Chiffres clés 2026 : paliers fédéraux 14 % / 20,5 % / 26 % / 29 % / 33 %, montant personnel de base 16 452 $; RPC 5,95 % jusqu'à 74 600 $ + RPC2 4 % jusqu'à 85 000 $; RRQ 6,30 %; AE 1,63 % (Québec 1,30 %) jusqu'à 68 900 $; RQAP 0,43 % jusqu'à 103 000 $; CELIAPP 8 000 $/an, 40 000 $ à vie; nouveaux droits REER 18 % du revenu gagné de l'an dernier jusqu'à 33 810 $; nouveaux droits CELI 7 000 $."}
+};
+function t(k){return T[lang][k]||k;}
+var fmt=function(n){return new Intl.NumberFormat(lang==="fr"?"fr-CA":"en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(Math.round(n));};
+var pct=function(n){return (n*100).toFixed(1).replace(".",lang==="fr"?" ,":".")+"%";};
+
+/* ---------- tax engine ---------- */
+function bracketTax(income,br){var tax=0,prev=0;for(var i=0;i<br.length;i++){var cap=br[i][0],rate=br[i][1];
+  if(income>prev){tax+=(Math.min(income,cap)-prev)*rate;prev=cap;}else break;}return tax;}
+function payroll(gross,prov){
+  var qc=prov==="QC";
+  var pensionable=Math.max(0,Math.min(gross,74600)-3500);
+  var cpp=pensionable*(qc?0.063:0.0595);
+  var cpp2=Math.max(0,Math.min(gross,85000)-74600)*0.04;
+  var base=pensionable*(qc?0.053:0.0495);            /* credit portion */
+  var enhanced=pensionable*0.01+cpp2;                 /* deductible portion */
+  var ei=Math.min(gross,68900)*(qc?0.0130:0.0163);
+  var qpip=qc?Math.min(gross,103000)*0.0043:0;
+  return {cpp:cpp,cpp2:cpp2,base:base,enhanced:enhanced,ei:ei,qpip:qpip,qc:qc};
+}
+function ontarioHealth(taxable){
+  if(taxable<=20000)return 0;
+  if(taxable<=36000)return Math.min(300,(taxable-20000)*0.06);
+  if(taxable<=48000)return Math.min(450,300+(taxable-36000)*0.06);
+  if(taxable<=72000)return Math.min(600,450+(taxable-48000)*0.25);
+  if(taxable<=200000)return Math.min(750,600+(taxable-72000)*0.25);
+  return Math.min(900,750+(taxable-200000)*0.25);
+}
+var DTC_PROV={QC:4208,ON:10494,BC:9913,AB:17563,MB:6180,SK:14266,NS:7341,NB:10210,NL:7549,PE:6890,YT:10341,NT:14758,NU:16733};
+function tuitionRate(prov){ /* provincial tuition credit rate on new tuition */
+  if(prov==="ON"||prov==="AB"||prov==="SK")return 0;
+  if(prov==="QC")return 0.08;
+  return PROV[prov].br[0][1];
+}
+function childcareDed(inp){ /* federal deduction caps: $8,000 under 7, $5,000 age 7-16, $11,000 DTC child */
+  var paid=Math.max(0,inp.childcare||0), kids=(inp.u6||0)+(inp.k617||0);
+  if(!kids)return paid;
+  var cap=8000*(inp.u6||0)+5000*(inp.k617||0);
+  if(inp.dtcChild)cap=Math.max(cap,11000);
+  return Math.min(paid,cap);
+}
+function qcChildcareAmt(inp,afni){ /* Revenu Quebec Schedule C: rate table + expense caps */
+  var paid=Math.max(0,inp.childcare||0); if(!paid)return 0;
+  var kids=(inp.u6||0)+(inp.k617||0), cap=paid;
+  if(kids){cap=12525*(inp.u6||0)+6305*(inp.k617||0);
+    if(inp.dtcChild)cap=Math.max(cap,17145);
+    cap=Math.min(paid,cap);}
+  var rate=afni<=25305?0.78:afni<=44620?0.75:afni<=46270?0.74:afni<=47935?0.73:
+           afni<=49565?0.72:afni<=51225?0.71:afni<=122290?0.70:0.67;
+  return cap*rate;
+}
+function creditAmounts(inp,netIncome){
+  var kids=(inp.u6||0)+(inp.k617||0);
+  /* spouse/eligible-dependant maximum phases $16,452 -> $14,829 with the BPA */
+  var maxAmt=FED.bpa;
+  if(netIncome>FED.bpaLo){var mf=Math.min(1,(netIncome-FED.bpaLo)/(FED.bpaHi-FED.bpaLo));maxAmt=FED.bpa-(FED.bpa-FED.bpaMin)*mf;}
+  var spouseAmt=inp.couple?Math.max(0,maxAmt-(inp.spouse||0))+(inp.caregiver?2740:0):0;
+  var depAmt=(!inp.couple&&inp.eligibleDep)?maxAmt:0;
+  var ageAmt=inp.age65?Math.max(0,9208-0.15*Math.max(0,netIncome-46432)):0;
+  var pensionAmt=Math.min(2000,inp.pensionInc||0);
+  var dtcAmt=(inp.dtc?10341:0)+(inp.dtcChild?10341+6032:0);
+  var caregiverAmt=inp.caregiver?Math.max(0,8773-Math.max(0,(inp.couple?(inp.spouse||0):0)-20601)):0; /* nil at dependant income $29,374 */
+  var medicalAmt=Math.max(0,(inp.medical||0)-Math.min(netIncome*0.03,2890));
+  var fedAmt=spouseAmt+depAmt+ageAmt+pensionAmt+dtcAmt+caregiverAmt+(inp.tuition||0)+medicalAmt
+    +(inp.boughtHome?10000:0)+Math.min(20000,inp.homeAccess||0)+(inp.studentLoan||0)+(inp.volunteer?6000:0);
+  var P=PROV[inp.prov];
+  var spouseProv=inp.couple?Math.max(0,P.bpa-(inp.spouse||0)):0;
+  var depProv=(!inp.couple&&inp.eligibleDep)?P.bpa:0;
+  var ageProv=inp.age65?(inp.prov==="QC"?3986:Math.max(0,6300-0.15*Math.max(0,netIncome-46432))):0;
+  var dtcProv=((inp.dtc||inp.dtcChild)?DTC_PROV[inp.prov]:0);
+  var provAmt=spouseProv+depProv+ageProv+Math.min(1500,inp.pensionInc||0)+dtcProv+(inp.caregiver?6000:0)
+    +(inp.tuition||0)*tuitionRate(inp.prov)/P.br[0][1]+medicalAmt+(inp.boughtHome&&inp.prov==="QC"?5000:0)+Math.min(20000,inp.homeAccess||0)+(inp.studentLoan||0);
+  var don=inp.donations||0;
+  return {spouseAmt:spouseAmt,depAmt:depAmt,ageAmt:ageAmt,pensionAmt:pensionAmt,dtcAmt:dtcAmt,
+    caregiverAmt:caregiverAmt,medicalAmt:medicalAmt,fedAmt:fedAmt,provAmt:provAmt,spouseProv:spouseProv,
+    depProv:depProv,ageProv:ageProv,dtcProv:dtcProv,kids:kids,
+    donFed:0.14*Math.min(200,don)+0.29*Math.max(0,don-200),
+    donProv:P.br[0][1]*Math.min(200,don)+(P.br[0][1]+0.06)*Math.max(0,don-200)};
+}
+function compute(inp){
+  var gross=Math.max(0,inp.gross), pay=payroll(gross,inp.prov);
+  var fhsaDed=Math.min(Math.max(0,inp.fhsa),16000); /* $8,000/yr + up to $8,000 carryforward */
+  var contrib=Math.max(0,inp.rrsp)+fhsaDed;
+  var ded=contrib+Math.max(0,inp.other)
+    +childcareDed(inp)+Math.max(0,inp.moving||0)+(inp.northern?4015:0);
+  var taxable=Math.max(0,gross-ded-pay.enhanced);
+  var netIncome=Math.max(0,gross-ded-pay.enhanced); /* approx line 23600 */
+  /* federal */
+  var bpa=FED.bpa;
+  if(netIncome>FED.bpaLo){var f=Math.min(1,(netIncome-FED.bpaLo)/(FED.bpaHi-FED.bpaLo));bpa=FED.bpa-(FED.bpa-FED.bpaMin)*f;}
+  var ca=creditAmounts(inp,netIncome);
+  var fedCredits=(bpa+Math.min(FED.employment,gross)+pay.base+pay.ei+pay.qpip+ca.fedAmt)*0.14+ca.donFed;
+  var fed=Math.max(0,bracketTax(taxable,FED.brackets)-fedCredits);
+  if(inp.prov==="QC")fed*=0.835; /* 16.5% abatement */
+  /* provincial */
+  var P=PROV[inp.prov], pbpa=P.bpa;
+  if(inp.prov==="MB"&&netIncome>200000)pbpa=Math.max(0,P.bpa*(1-(netIncome-200000)/200000));
+  if(inp.prov==="YT"&&netIncome>FED.bpaLo){var g=Math.min(1,(netIncome-FED.bpaLo)/(FED.bpaHi-FED.bpaLo));pbpa=P.bpa-(P.bpa-FED.bpaMin)*g;}
+  var lowRate=P.br[0][1];
+  /* Quebec: no provincial credit for QPP/EI/QPIP; instead the deduction for
+     workers (6% of employment income, max $1,450 in 2026) cuts QC taxable income. */
+  var provTaxable=inp.prov==="QC"?Math.max(0,taxable-Math.min(1450,gross*0.06)):taxable;
+  var payrollCredit=inp.prov==="QC"?0:(pay.base+pay.ei);
+  var provCredits=(pbpa+payrollCredit+(inp.prov==="YT"?Math.min(FED.employment,gross):0)+ca.provAmt)*lowRate+ca.donProv;
+  var prov=Math.max(0,bracketTax(provTaxable,P.br)-provCredits);
+  if(inp.prov==="BC"){ /* BC tax reduction: up to $690, gone by $44,952 net income */
+    prov=Math.max(0,prov-Math.max(0,Math.min(prov,690-0.0356*Math.max(0,netIncome-25570))));
+  }
+  if(inp.prov==="ON"){ /* return-style: LIFT credit + Ontario tax reduction, then health premium */
+    var surtax=0.20*Math.max(0,prov-5818)+0.36*Math.max(0,prov-7446);
+    prov=prov+surtax;
+    var famNet=netIncome+(inp.couple?(inp.spouse||0):0);
+    var lift=Math.max(0,Math.min(875,gross*0.0505)-0.05*Math.max(Math.max(0,netIncome-32500),Math.max(0,famNet-65000)));
+    prov=Math.max(0,prov-lift);
+    var basicRed=300+554*ca.kids;
+    prov=Math.max(0,prov-Math.max(0,2*basicRed-prov));
+    prov=prov+ontarioHealth(taxable);
+  }
+  var payrollTotal=pay.cpp+pay.cpp2+pay.ei+pay.qpip;
+  var total=fed+prov+payrollTotal;
+  return {gross:gross,taxable:taxable,netIncome:netIncome,fed:fed,prov:prov,pay:pay,
+          payroll:payrollTotal,total:total,net:gross-total-contrib,ded:ded,contrib:contrib,ca:ca,
+          incomeTax:fed+prov};
+}
+/* benefits: July 2026–June 2027 parameters */
+function groceryBenefit(afni,couple,kids){
+  var base=(couple||kids>0)?890:445; /* single parent: first child counts $445, not $234 */
+  var amt=base+kids*234;
+  if(!couple&&kids===0)amt=445+Math.min(234,Math.max(0,(afni-11564)*0.02));
+  amt-=Math.max(0,afni-46432)*0.05;
+  return Math.max(0,amt);
+}
+function ccb(afni,u6,k617){
+  var kids=u6+k617; if(!kids)return 0;
+  var max=u6*8157+k617*6883, red=0;
+  var r1=[0,.07,.135,.19,.23][Math.min(kids,4)], fixed=[0,3123,6022,8476,10260][Math.min(kids,4)],
+      r2=[0,.032,.057,.08,.095][Math.min(kids,4)];
+  if(afni>82847)red=fixed+(afni-82847)*r2;
+  else if(afni>38237)red=(afni-38237)*r1;
+  return Math.max(0,max-red);
+}
+
+/* ---------- UI ---------- */
+var $=function(id){return document.getElementById(id);};
+var mode="annual";
+function readInputs(){
+  var gross=mode==="annual"?+$("income").value||0:(+$("wage").value||0)*(+$("hours").value||0)*52;
+  return {prov:$("province").value,gross:gross,rrsp:+$("rrsp").value||0,fhsa:+$("fhsa").value||0,
+    other:+$("other").value||0,firstHome:$("firstHome").checked,
+    couple:$("marital").value==="couple",spouse:+$("spouse").value||0,
+    u6:+$("kidsU6").value||0,k617:+$("kids617").value||0,
+    age65:$("age65").checked,dtc:$("dtc").checked,dtcChild:$("dtcChild").checked,
+    caregiver:$("caregiver").checked,eligibleDep:$("eligibleDep").checked,
+    boughtHome:$("boughtHome").checked,northern:$("northern").checked,volunteer:$("volunteer").checked,
+    rent:+$("rent").value||0,proptax:+$("proptax").value||0,tuition:+$("tuition").value||0,
+    donations:+$("donations").value||0,medical:+$("medical").value||0,childcare:+$("childcare").value||0,
+    pensionInc:+$("pensionInc").value||0,studentLoan:+$("studentLoan").value||0,
+    moving:+$("moving").value||0,homeAccess:+$("homeAccess").value||0};
+}
+function afniOf(inp,res){return res.netIncome+(inp.couple?inp.spouse:0);}
+function taxSavedBy(inp,extra,field){
+  var a=compute(inp), b=Object.assign({},inp); b[field]=(b[field]||0)+extra;
+  return a.incomeTax-compute(b).incomeTax;
+}
+
+
+/* presentation only: ease the hero figure between values */
+var shownNet=null, netAnim=null;
+function animateNet(val){
+  var el=$("netAnnual");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(shownNet===null||reduce||shownNet===val){shownNet=val;el.textContent=fmt(val);return;}
+  if(netAnim)cancelAnimationFrame(netAnim);
+  var from=shownNet,start=null;
+  function step(ts){
+    if(!start)start=ts;
+    var k=Math.min(1,(ts-start)/280), e=1-Math.pow(1-k,3);
+    shownNet=from+(val-from)*e;
+    el.textContent=fmt(shownNet);
+    if(k<1)netAnim=requestAnimationFrame(step); else {shownNet=val;el.textContent=fmt(val);}
+  }
+  netAnim=requestAnimationFrame(step);
+}
+
+function render(){
+  var inp=readInputs(), r=compute(inp), fr=lang==="fr";
+  if(mode==="hourly")$("hourlyAnnual").textContent=(fr?"≈ ":"≈ ")+fmt(inp.gross)+(fr?" par année (52 semaines)":" per year (52 weeks)");
+  animateNet(r.net);
+  var zn=$("zeroNote");
+  if(r.gross<=0){zn.hidden=false;zn.textContent=fr?"Aucun revenu saisi pour l'instant. Entrez un salaire ou un taux horaire à gauche — le relevé et les stratégies se rempliront en dollars exacts.":"No income entered yet. Add a salary or hourly wage on the form — this statement and the moves below will fill in with exact dollars.";}
+  else zn.hidden=true;
+  $("netPer").textContent=fr?"par année, après impôt, cotisations et vos cotisations REER/CELIAPP":"per year, after tax, payroll and your RRSP/FHSA contributions";
+  $("netMonthly").textContent=fmt(r.net/12);
+  $("netBiweekly").textContent=fmt(r.net/26);
+  $("netWeekly").textContent=fmt(r.net/52);
+
+  var pensionName=r.pay.qc?"QPP / RRQ":"CPP / RPC";
+  var rows=[
+    [fr?"Revenu brut":"Gross income",r.gross,"#191713"],
+    [fr?"Impôt fédéral":"Federal tax",-r.fed,"#d80621"],
+    [(fr?"Impôt ":"")+ (fr?PROV[inp.prov].fr:PROV[inp.prov].name)+(fr?"":" tax"),-r.prov,"#57503f"],
+    [pensionName+(r.pay.cpp2>0?" (+2)":""),-(r.pay.cpp+r.pay.cpp2),"#8a8271"],
+    [fr?"Assurance-emploi":"Employment Insurance",-r.pay.ei,"#b3ab98"]
+  ];
+  if(r.pay.qpip>0)rows.push(["QPIP / RQAP",-r.pay.qpip,"#6e6350"]);
+  if(r.contrib>0)rows.push([fr?"Vos cotisations REER/CELIAPP":"Your RRSP/FHSA contributions",-r.contrib,"#2e2a21"]);
+  $("breakdown").innerHTML=rows.map(function(x,i){
+    return "<tr"+(i===0?' class="total"':"")+"><td>"+x[0]+"</td><td>"+(x[1]<0?"−":"")+fmt(Math.abs(x[1]))+"</td></tr>";
+  }).join("")+"<tr class='total'><td>"+(fr?"Total impôt + cotisations":"Total tax + payroll")+"</td><td>−"+fmt(r.total)+"</td></tr>";
+
+  var parts=rows.slice(1).map(function(x){return {label:x[0],val:Math.abs(x[1]),color:x[2]};}).filter(function(x){return x.val>0;});
+  var denom=Math.max(1,r.gross);
+  $("stack").innerHTML=parts.map(function(p){return '<i style="width:'+(p.val/denom*100)+'%;background:'+p.color+'"></i>';}).join("")+
+    '<i style="flex:1;background:var(--ink)"></i>';
+  $("legend").innerHTML=parts.map(function(p){return "<span><i style='background:"+p.color+"'></i>"+p.label+" "+fmt(p.val)+"</span>";}).join("")+
+    "<span><i style='background:var(--ink)'></i>"+(fr?"Net":"Take-home")+" "+fmt(r.net)+"</span>";
+
+  $("avgRate").textContent=r.gross?pct(r.total/r.gross):"—";
+  $("margRate").textContent=pct(Math.max(0,taxSavedBy(inp,1000,"rrsp"))/1000);
+
+  /* federal brackets */
+  var prev=0, html="";
+  FED.brackets.forEach(function(b){
+    var cap=b[0], rate=b[1];
+    var inBracket=Math.max(0,Math.min(r.taxable,cap)-prev);
+    var width=cap===Infinity?Math.min(100,inBracket/600):(inBracket/(cap-prev))*100;
+    var range=cap===Infinity?(fmt(prev)+"+"):(fmt(prev)+" – "+fmt(cap));
+    html+="<div class='brow"+(inBracket<=0?" dim":"")+"'><span><b>"+pct(rate)+"</b><br><span class='rng'>"+range+"</span></span>"+
+      "<span class='bar'><i style='width:"+Math.min(100,width)+"%'></i></span>"+
+      "<span class='tax'>"+(inBracket>0?fmt(inBracket*rate):"—")+"</span></div>";
+    prev=cap;
+  });
+  $("bracketRows").innerHTML=html;
+  $("bracketSub").textContent=(fr?"Revenu imposable : ":"Taxable income: ")+fmt(r.taxable)+
+    (fr?" — l'impôt ne s'applique qu'à la portion dans chaque palier.":" — each rate applies only to the slice of income inside that bracket.");
+
+  renderRefund(inp,r);
+  renderRecs(inp,r);
+  renderWhatIf(inp,r);
+  renderCredits(inp,r);
+}
+
+function recCard(o){
+  return "<div class='rec"+(o.best?" best":"")+"'><span class='tag'>"+o.tag+"</span><h3>"+o.title+"</h3><p>"+o.body+"</p>"+
+    (o.deadline?"<div class='deadline'>"+o.deadline+"</div>":"")+
+    (o.apply?'<button type="button" class="apply" data-field="'+o.apply.field+'" data-amt="'+o.apply.amt+'">'+o.apply.label+"</button>":"")+"</div>";
+}
+
+
+/* ---------- credits & benefits ledger ----------
+   Amounts trace to CRA / Revenu Québec / provincial 2026 figures where
+   published; anything unverified is shown as "varies" with no dollar
+   figure and is excluded from the total. */
+function L(en,fr){return lang==="fr"?fr:en;}
+function it(n,st,amt,how,ref,info){return {n:n,st:st,amt:amt,how:how,ref:!!ref,info:!!info};}
+function cwbAmt(inp,afni){
+  var kids=inp.u6+inp.k617, family=inp.couple||kids>0;
+  var basic=Math.min(family?2869:1665,0.27*Math.max(0,inp.gross-3000));
+  var adj=afni-(inp.couple?Math.min(Math.min(inp.gross,inp.spouse||0),16714):0);
+  basic-=0.15*Math.max(0,adj-(family?31251:27392));
+  var supp=inp.dtc?Math.min(860,0.27*Math.max(0,inp.gross-1150))-0.15*Math.max(0,afni-(family?50377:38495)):0;
+  return Math.max(0,basic)+Math.max(0,supp);
+}
+function childBen(monthly,kids,afni,thr,rate){
+  if(!kids)return 0;
+  return Math.max(0,monthly*12*kids-(rate||0.05)*Math.max(0,afni-thr));
+}
+function fedItems(inp,r,afni){
+  var fr=lang==="fr",kids=inp.u6+inp.k617,ca=r.ca,low=PROV[inp.prov].br[0][1];
+  var marg=Math.max(0,taxSavedBy(inp,1000,"rrsp"))/1000;
+  var gb=groceryBenefit(afni,inp.couple,kids), cc=ccb(afni,inp.u6,inp.k617), cw=cwbAmt(inp,afni);
+  var cdbAmt=inp.dtcChild?Math.max(0,3480-0.032*Math.max(0,afni-82847)):0;
+  var cwbVaries=["QC","AB","NU"].indexOf(inp.prov)>=0; /* reconfigured CWB; 2026 Schedule 6 unpublished */
+  var tRate=tuitionRate(inp.prov);
+  var items=[
+   it(L("Canada Groceries and Essentials Benefit (formerly GST/HST credit)","Prestation canadienne pour l'épicerie et les essentiels (ancien crédit TPS/TVH)"),
+      gb>0?"yes":"no",gb,L("Automatic quarterly payment when you file your return. This replaced the GST/HST credit in July 2026 — it is the same program, not a second payment.","Versement trimestriel automatique quand vous produisez votre déclaration. Elle a remplacé le crédit pour la TPS/TVH en juillet 2026 — c'est le même programme, pas un deuxième paiement."),1),
+   it(L("Canada Child Benefit","Allocation canadienne pour enfants"),kids?(cc>0?"yes":"no"):"no",cc,
+      L("Monthly, tax-free. Apply once (Form RC66 / birth registration), then file every year.","Mensuelle, libre d'impôt. Demandez une fois (formulaire RC66 / enregistrement de naissance), puis produisez chaque année."),1),
+   it(L("Child disability benefit","Prestation pour enfants handicapés"),inp.dtcChild?(cdbAmt>0?"yes":"no"):(kids?"maybe":"no"),
+      cdbAmt,L("Up to $3,480/yr per child approved for the DTC (July 2026–June 2027), paid with the CCB and reduced 3.2% of family net income over $82,847. Needs Form T2201 approval.","Jusqu'à 3 480 $/an par enfant approuvé pour le CIPH (juillet 2026 à juin 2027), versée avec l'ACE et réduite de 3,2 % du revenu familial net au-delà de 82 847 $. Exige l'approbation du formulaire T2201."),1),
+   it(L("Canada Workers Benefit (+ disability supplement)","Allocation canadienne pour les travailleurs (+ supplément pour invalidité)"),
+      cwbVaries?"maybe":(cw>0?"yes":"no"),cwbVaries?null:cw,
+      cwbVaries?L("Quebec, Alberta and Nunavut run their own reconfigured Canada Workers Benefit, with their own maximums and cut-offs (in 2025 the maximum was higher than the general $1,665/$2,869 in Quebec, Alberta and Nunavut). The official 2026 Schedule 6 for your province/territory is not published yet, so this is shown as varies and left out of the total rather than guessed. Claim on your return (Schedule 6); up to half can arrive in advance.","Le Québec, l'Alberta et le Nunavut ont leur propre allocation canadienne pour les travailleurs reconfigurée, avec leurs propres maximums et seuils (en 2025, le maximum dépassait les 1 665 $/2 869 $ généraux au Québec, en Alberta et au Nunavut). L'annexe 6 officielle 2026 pour votre province/territoire n'est pas encore publiée; le montant est donc affiché comme variable et exclu du total plutôt que deviné. Demandez-la dans votre déclaration (annexe 6); jusqu'à la moitié peut arriver d'avance.")
+      :L("Refundable credit for low-income workers: up to $1,665 single / $2,869 family, +$860 with DTC. Claim on your return (Schedule 6); up to half can arrive in advance.","Crédit remboursable pour travailleurs à faible revenu : jusqu'à 1 665 $ seul / 2 869 $ famille, +860 $ avec CIPH. Demandez-le dans votre déclaration (annexe 6); jusqu'à la moitié peut arriver d'avance."),1),
+   it(L("Disability tax credit (DTC)","Crédit d'impôt pour personnes handicapées (CIPH)"),
+      (inp.dtc||inp.dtcChild)?"yes":"maybe",
+      (inp.dtc||inp.dtcChild)?Math.round(ca.dtcAmt*0.14*(inp.prov==="QC"?0.835:1)+ca.dtcProv*low):0,
+      L("Federal amount $10,341 in 2026 (up to $1,448 of federal tax) + your province's amount; +$6,032 supplement under 18. Needs a medical practitioner to certify Form T2201 and CRA approval; can be claimed back up to 10 years and transferred to a supporting family member. Tick the box in the form if approved.","Montant fédéral de 10 341 $ en 2026 (jusqu'à 1 448 $ d'impôt fédéral) + le montant de votre province; supplément de 6 032 $ pour les moins de 18 ans. Exige la certification du formulaire T2201 par un professionnel de la santé et l'approbation de l'ARC; rétroactif jusqu'à 10 ans et transférable à un proche aidant. Cochez la case du formulaire si approuvé.")),
+   it(L("Canada Disability Benefit","Prestation canadienne pour les personnes handicapées"),
+      "maybe",null,
+      L("Up to $204.20/month (July 2026–June 2027) for ages 18–64 with DTC approval, income-tested. The 2026–27 income thresholds are not confirmed yet, so this is shown as varies and left out of the total. Separate application to Service Canada; both spouses must file.","Jusqu'à 204,20 $/mois (juillet 2026 à juin 2027) pour les 18 à 64 ans avec CIPH approuvé, selon le revenu. Les seuils de revenu 2026-2027 ne sont pas encore confirmés; le montant est donc affiché comme variable et exclu du total. Demande distincte à Service Canada; les deux conjoints doivent produire."),1),
+   it(L("Spouse / common-law partner amount","Montant pour époux ou conjoint de fait"),
+      inp.couple?(ca.spouseAmt>0?"yes":"no"):"no",
+      inp.couple?Math.round(ca.spouseAmt*0.14*(inp.prov==="QC"?0.835:1)+ca.spouseProv*low):0,
+      L("Up to $16,452 federally, reduced dollar-for-dollar by your spouse's net income — worth the most with an unemployed or low-income spouse. The $16,452 maximum itself phases down to $14,829 at high income. Automatic on your return; enter spouse income in Family & benefits.","Jusqu'à 16 452 $ au fédéral, réduit dollar pour dollar par le revenu net de votre conjoint — vaut le plus avec un conjoint sans emploi ou à faible revenu. Le maximum de 16 452 $ diminue lui-même à 14 829 $ à revenu élevé. Automatique dans votre déclaration; entrez le revenu du conjoint dans Famille et prestations.")),
+   it(L("Amount for an eligible dependant","Montant pour une personne à charge admissible"),
+      inp.eligibleDep&&!inp.couple?"yes":"maybe",
+      inp.eligibleDep&&!inp.couple?Math.round(ca.depAmt*0.14*(inp.prov==="QC"?0.835:1)+ca.depProv*low):0,
+      L("Up to $16,452 for a single person supporting a child/relative who lives with them — often missed by single parents; the maximum phases down to $14,829 at high income. Estimate assumes the dependant has no income.","Jusqu'à 16 452 $ pour une personne célibataire qui subvient aux besoins d'un enfant/proche vivant avec elle — souvent manqué par les parents seuls; le maximum diminue à 14 829 $ à revenu élevé. Estimation supposant aucun revenu pour la personne à charge.")),
+   it(L("Canada caregiver amount (incl. for an infirm spouse)","Montant canadien pour aidant naturel (incl. conjoint infirme)"),
+      inp.caregiver?"yes":"maybe",inp.caregiver?Math.round(ca.caregiverAmt*0.14*(inp.prov==="QC"?0.835:1)+6000*low):0,
+      L("For supporting an infirm spouse/dependant: federal amount up to $8,773, reduced dollar-for-dollar by the dependant's net income over $20,601 (nil at $29,374); provincial part estimated. Claim on your return.","Pour le soutien d'un conjoint/d'une personne à charge infirme : montant fédéral jusqu'à 8 773 $, réduit dollar pour dollar par le revenu net de la personne à charge au-delà de 20 601 $ (nul à 29 374 $); part provinciale estimée. Demandez-le dans votre déclaration.")),
+   it(L("Age amount (65+)","Montant en raison de l'âge (65 ans et plus)"),inp.age65?(ca.ageAmt>0?"yes":"no"):"no",
+      inp.age65?Math.round(ca.ageAmt*0.14*(inp.prov==="QC"?0.835:1)+ca.ageProv*low):0,
+      L("Federal $9,208, reduced 15% of net income over $46,432, plus a provincial amount (estimated). Automatic.","9 208 $ au fédéral, réduit de 15 % du revenu net au-delà de 46 432 $, plus un montant provincial (estimé). Automatique.")),
+   it(L("Pension income amount + pension splitting","Montant pour revenu de pension + fractionnement de pension"),
+      (inp.pensionInc>0)?"yes":"maybe",inp.pensionInc>0?Math.round(ca.pensionAmt*0.14+Math.min(1500,inp.pensionInc)*low):0,
+      L("Credit on up to $2,000 of eligible pension income (provincial part estimated). Couples can also split up to 50% of eligible pension income on Form T1032 — the saving varies with both incomes, so it is not in the total. A spousal RRSP can equalize retirement income later; contributions use the contributor's room.","Crédit sur jusqu'à 2 000 $ de revenu de pension admissible (part provinciale estimée). Les couples peuvent aussi fractionner jusqu'à 50 % du revenu de pension admissible (formulaire T1032) — l'économie varie selon les deux revenus, donc elle n'est pas dans le total. Un REER de conjoint peut égaliser les revenus de retraite plus tard; les cotisations utilisent les droits du cotisant.")),
+   it(L("Tuition credit (+ Canada training credit)","Crédit pour frais de scolarité (+ crédit canadien pour la formation)"),
+      inp.tuition>0?"yes":"maybe",inp.tuition>0?Math.round(inp.tuition*(0.14+tRate)):0,
+      L((tRate===0?"14% federal only — Ontario, Alberta and Saskatchewan have no provincial tuition credit on new tuition. "
+         :inp.prov==="QC"?"14% federal + 8% Quebec on tuition. "
+         :"14% federal + provincial rate on tuition. ")+"Form T2202; unused amounts carry forward or transfer. The Canada training credit can refund up to $250/yr of course fees — varies, not in total.",
+        (tRate===0?"14 % au fédéral seulement — l'Ontario, l'Alberta et la Saskatchewan n'ont pas de crédit provincial pour frais de scolarité sur les nouveaux frais. "
+         :inp.prov==="QC"?"14 % au fédéral + 8 % au Québec sur les frais de scolarité. "
+         :"14 % au fédéral + taux provincial sur les frais de scolarité. ")+"Formulaire T2202; les montants inutilisés se reportent ou se transfèrent. Le crédit canadien pour la formation peut rembourser jusqu'à 250 $/an de frais de cours — varie, pas dans le total.")),
+   it(L("Charitable donation credit","Crédit pour dons de bienfaisance"),inp.donations>0?"yes":"maybe",
+      inp.donations>0?Math.round(ca.donFed+ca.donProv):0,
+      L("14% on the first $200, 29% federally above that (provincial rate varies — estimate). Keep receipts; you can carry donations forward 5 years and pool spouses' donations.","14 % sur les premiers 200 $, 29 % au fédéral au-delà (taux provincial variable — estimation). Gardez les reçus; report possible sur 5 ans et mise en commun entre conjoints.")),
+   it(L("Medical expense credit","Crédit pour frais médicaux"),inp.medical>0?(ca.medicalAmt>0?"yes":"maybe"):"maybe",
+      inp.medical>0?Math.round(ca.medicalAmt*(0.14+low)):0,
+      L("On eligible expenses above the lesser of 3% of net income and $2,890. Claim the 12-month period ending in the tax year that gives the biggest claim; either spouse can claim for the family.","Sur les frais admissibles au-delà du moindre de 3 % du revenu net et de 2 890 $. Choisissez la période de 12 mois se terminant dans l'année qui donne la plus grosse demande; un conjoint peut demander pour la famille.")),
+   it(L("First-time home buyers' amount","Montant pour l'achat d'une première habitation"),inp.boughtHome?"yes":"maybe",
+      inp.boughtHome?Math.round(10000*0.14+(inp.prov==="QC"?5000*low:0)):0,
+      L("$10,000 amount = $1,400 federal credit in the year you buy (Quebec adds its own). Claim on your return.","Montant de 10 000 $ = 1 400 $ de crédit fédéral l'année de l'achat (le Québec ajoute le sien). Demandez-le dans votre déclaration.")),
+   it(L("Home accessibility credit","Crédit pour l'accessibilité domiciliaire"),inp.homeAccess>0?"yes":"maybe",
+      inp.homeAccess>0?Math.round(Math.min(20000,inp.homeAccess)*(0.14+low)):0,
+      L("On up to $20,000 of accessibility renovations for a senior or person with a disability (provincial part estimated).","Sur jusqu'à 20 000 $ de rénovations d'accessibilité pour un aîné ou une personne handicapée (part provinciale estimée).")),
+   it(L("Child care deduction","Déduction pour frais de garde d'enfants"),inp.childcare>0?"yes":"maybe",
+      inp.childcare>0?Math.round(childcareDed(inp)*marg):0,
+      L("Deduction (not a credit) for child care so you can work/study, capped at $8,000 per child under 7, $5,000 age 7–16, $11,000 for a child with the DTC — value shown is the estimated tax saving. Form T778; Quebec instead has a refundable childcare credit (see Quebec list).","Déduction (pas un crédit) pour la garde d'enfants afin de travailler/étudier, plafonnée à 8 000 $ par enfant de moins de 7 ans, 5 000 $ de 7 à 16 ans, 11 000 $ pour un enfant avec CIPH — la valeur affichée est l'économie d'impôt estimée. Formulaire T778; le Québec a plutôt un crédit remboursable pour frais de garde (voir liste du Québec).")),
+   it(L("Employment expenses, union dues & Canada employment amount","Dépenses d'emploi, cotisations syndicales et montant canadien pour emploi"),
+      "yes",0,L("The Canada employment amount ($1,501 in 2026) is already in your take-home pay above. Union/professional dues and eligible employment expenses (Form T777, employer-signed T2200) are deductions — enter them under “Other deductions”.","Le montant canadien pour emploi (1 501 $ en 2026) est déjà dans votre salaire net ci-dessus. Les cotisations syndicales/professionnelles et dépenses d'emploi admissibles (formulaire T777, T2200 signé par l'employeur) sont des déductions — entrez-les sous « Autres déductions »."),0,1),
+   it(L("Moving expenses deduction","Déduction pour frais de déménagement"),inp.moving>0?"yes":"maybe",
+      inp.moving>0?Math.round(inp.moving*marg):0,
+      L("If you moved 40 km+ closer to a new job or school. Value shown is the estimated tax saving.","Si vous avez déménagé de 40 km et plus près d'un nouvel emploi ou d'études. Valeur affichée : économie d'impôt estimée.")),
+   it(L("Student loan interest credit","Crédit pour intérêts sur prêt étudiant"),inp.studentLoan>0?"yes":"maybe",
+      inp.studentLoan>0?Math.round(inp.studentLoan*(0.14+low)):0,
+      L("On interest paid on government student loans (provincial part estimated); carry forward up to 5 years.","Sur les intérêts payés sur les prêts étudiants gouvernementaux (part provinciale estimée); report jusqu'à 5 ans.")),
+   it(L("Northern residents deduction","Déduction pour résidents du Nord"),inp.northern?"yes":"maybe",
+      inp.northern?Math.round(4015*marg):0,
+      L("Residency amount for prescribed northern zones (estimate: basic amount only; travel benefits vary). Form T2222.","Montant de résidence pour les zones nordiques prescrites (estimation : montant de base seulement; les avantages de voyage varient). Formulaire T2222.")),
+   it(L("Volunteer firefighter / search & rescue amount","Montant pour pompiers volontaires / recherche et sauvetage"),
+      inp.volunteer?"yes":"maybe",inp.volunteer?Math.round(6000*0.14*(inp.prov==="QC"?0.835:1)):0,
+      L("$6,000 federal amount for 200+ hours of eligible volunteer service.","Montant fédéral de 6 000 $ pour 200 heures et plus de service bénévole admissible.")),
+   it(L("Canada Carbon Rebate / consumer carbon (fuel) tax","Remise canadienne sur le carbone / taxe carbone (carburant) pour les consommateurs"),
+      "ended",0,L("Ended: the federal fuel charge was set to zero April 1, 2025 and the final Canada Carbon Rebate was paid in April 2025. There is no 2026 carbon/fuel credit to claim — beware anyone promising one. Quebec's cap-and-trade and industrial carbon pricing remain, with no household rebate.","Terminé : la redevance fédérale sur les combustibles est passée à zéro le 1er avril 2025 et la dernière Remise canadienne sur le carbone a été versée en avril 2025. Il n'y a aucun crédit carbone/carburant 2026 à demander — méfiez-vous de quiconque en promet un. Le marché du carbone du Québec et la tarification industrielle demeurent, sans remise aux ménages.")),
+   it(L("Public transit credit (federal)","Crédit pour le transport en commun (fédéral)"),"ended",0,
+      L("Ended in 2017 federally. Some provinces still have their own (e.g. Ontario seniors' transit credit — see Ontario list).","Terminé en 2017 au fédéral. Certaines provinces ont encore le leur (ex. crédit ontarien pour le transport des aînés — voir liste de l'Ontario)."))
+  ];
+  return items;
+}
+
+function provItems(inp,r,afni){
+  var kids=inp.u6+inp.k617, fam=inp.couple||kids>0, items=[];
+  var file=L("Claim on your provincial schedule when you file.","Demandez-le dans votre annexe provinciale en produisant votre déclaration.");
+  var varies=L("If this applies to your situation, check the official link in Sources below — the amount varies and is not in the total.","Si cela s'applique à votre situation, vérifiez le lien officiel dans les Sources ci-dessous — le montant varie et n'est pas dans le total.");
+  function V(n,how){items.push(it(n,"maybe",null,how||varies));}
+  function A(n,amt,how,ref){items.push(it(n,amt>0?"yes":"no",Math.max(0,Math.round(amt)),how,ref));}
+  switch(inp.prov){
+  case "QC":{
+    var solQst=363+(inp.couple?363:172);
+    var solHouse=(inp.rent>0||inp.proptax>0)?(inp.couple?906:746)+158*kids:0;
+    var solNorth=inp.northern?2134*(inp.couple?2:1)+461*kids:0;
+    var solComps=1+(solHouse>0?1:0)+(solNorth>0?1:0);
+    var solBase=solQst+solHouse+solNorth;
+    var solRate=solComps>=2?0.06:0.03;
+    var solRed=solRate*Math.max(0,afni-43195);
+    var sol=Math.max(0,solBase-solRed);
+    A(L("Solidarity tax credit (QST + housing + northern village)","Crédit d'impôt pour solidarité (TVQ + logement + village nordique)"),sol,
+      L("Refundable, paid monthly/quarterly. Your components: QST "+fmt(solQst)
+        +(solHouse>0?" + housing "+fmt(solHouse):"")
+        +(solNorth>0?" + northern village "+fmt(solNorth):"")
+        +" = "+fmt(solBase)+", reduced "+(solRate===0.06?"6%":"3%")+" of family income over $43,195 (3% with one component, 6% with two or three). At family net income "+fmt(afni)+" the reduction is "+fmt(solRed)+", leaving "+fmt(sol)+"."
+        +(solHouse>0?"":" Enter rent paid (RL-31 slip from your landlord) or property tax if you own your home — the housing component adds "+fmt((inp.couple?906:746)+158*kids)+" before the reduction.")
+        +" Schedule D of the TP-1.",
+        "Remboursable, versé mensuellement/trimestriellement. Vos composantes : TVQ "+fmt(solQst)
+        +(solHouse>0?" + logement "+fmt(solHouse):"")
+        +(solNorth>0?" + village nordique "+fmt(solNorth):"")
+        +" = "+fmt(solBase)+", réduit de "+(solRate===0.06?"6 %":"3 %")+" du revenu familial au-delà de 43 195 $ (3 % avec une composante, 6 % avec deux ou trois). À un revenu familial net de "+fmt(afni)+", la réduction est de "+fmt(solRed)+", ce qui laisse "+fmt(sol)+"."
+        +(solHouse>0?"":" Entrez le loyer payé (relevé RL-31 de votre propriétaire) ou les taxes foncières si vous êtes propriétaire — la composante logement ajoute "+fmt((inp.couple?906:746)+158*kids)+" avant la réduction.")
+        +" Annexe D du TP-1."),1);
+    var wpMax=kids?(inp.couple?4057:3122):(inp.couple?1882:1207);
+    var wpRate=kids?(inp.couple?0.25:0.30):0.116;
+    var wp=Math.min(wpMax,wpRate*Math.max(0,inp.gross+(inp.couple?inp.spouse:0)-(inp.couple?3600:2400)));
+    wp=Math.max(0,wp-0.10*Math.max(0,afni-(inp.couple?19828:12808)));
+    A(L("Work premium (prime au travail)","Prime au travail"),wp,
+      L("Refundable credit for low-income workers, up to $4,057 for a couple with children. Schedule P; advance payments possible. Adapted work premium (severely limited capacity) pays more — varies.","Crédit remboursable pour travailleurs à faible revenu, jusqu'à 4 057 $ pour un couple avec enfants. Annexe P; versements anticipés possibles. La prime au travail adaptée (capacité très limitée) paie plus — varie."),1);
+    var fa=0;
+    if(kids){var per=Math.max(1221,3068-0.04*Math.max(0,afni-(inp.couple?60398:44032))/kids);
+      fa=per*kids+(!inp.couple?Math.max(430,1077-0.04*Math.max(0,afni-44032)):0);}
+    A(L("Family allowance (Allocation famille)","Allocation famille"),fa,
+      L("Retraite Québec, up to $3,068/child (minimum $1,221) + single-parent supplement. Automatic from your returns; newcomers apply. Plus $127 school-supplies supplement per child 4–16 each July.","Retraite Québec, jusqu'à 3 068 $/enfant (minimum 1 221 $) + supplément monoparental. Automatique à partir de vos déclarations; les nouveaux arrivants font une demande. Plus 127 $ pour fournitures scolaires par enfant de 4 à 16 ans chaque juillet."),1);
+    A(L("Refundable childcare expenses credit","Crédit d'impôt remboursable pour frais de garde"),
+      qcChildcareAmt(inp,afni),
+      L("Quebec's refundable credit on childcare (RL-24 slip required): 78% of eligible expenses at family income up to $25,305, stepping down to 70% between $51,225 and $122,290, then 67%. Expenses capped at $12,525 per child under 7, $6,305 other eligible child, $17,145 child with a severe impairment. Schedule C.","Crédit remboursable du Québec sur les frais de garde (relevé RL-24 exigé) : 78 % des frais admissibles jusqu'à 25 305 $ de revenu familial, descendant par paliers à 70 % entre 51 225 $ et 122 290 $, puis 67 %. Frais plafonnés à 12 525 $ par enfant de moins de 7 ans, 6 305 $ autre enfant admissible, 17 145 $ enfant avec déficience grave. Annexe C."),1);
+    items.push(it(L("Age / living-alone / retirement-income amounts","Montants en raison de l'âge / pour personne vivant seule / pour revenu de retraite"),
+      inp.age65?"yes":"maybe",0,
+      L("Quebec amounts ($3,986 age, $2,172 living alone, $3,541 retirement income in 2026), income-tested together — estimate at 14%, already included in the age row above. Schedule B.","Montants du Québec (3 986 $ âge, 2 172 $ personne vivant seule, 3 541 $ revenu de retraite en 2026), testés ensemble selon le revenu — estimation à 14 %, déjà incluse dans la ligne d'âge ci-dessus. Annexe B."),0,1));
+    items.push(it(L("Severe & prolonged impairment amount (Quebec DTC)","Montant pour déficience grave et prolongée (CIPH du Québec)"),
+      (inp.dtc||inp.dtcChild)?"yes":"maybe",0,
+      L("$4,208 amount in 2026 at 14%, on the TP-1. Needs Revenu Québec certification (Form TP-752.0.14) — separate from federal T2201; value already included in the DTC row above.","Montant de 4 208 $ en 2026 à 14 %, sur le TP-1. Exige l'attestation de Revenu Québec (formulaire TP-752.0.14) — distinct du T2201 fédéral; valeur déjà incluse dans la ligne CIPH ci-dessus."),0,1));
+    V(L("Senior assistance credit (70+)","Crédit d'impôt pour soutien aux aînés (70 ans et plus)"),
+      L("Up to $2,000 per person 70+ (2025 amount; 2026 maximum to confirm), income-tested. TP-1 line 463. Varies — not in total.","Jusqu'à 2 000 $ par personne de 70 ans et plus (montant 2025; maximum 2026 à confirmer), selon le revenu. Ligne 463 du TP-1. Varie — pas dans le total."));
+    V(L("Home-support services for seniors credit","Crédit d'impôt pour maintien à domicile des aînés"));
+    V(L("Caregiver credit (Quebec)","Crédit d'impôt pour personne aidante"));
+    V(L("Children's activities credit","Crédit d'impôt pour activités des enfants"));
+    V(L("Career extension credit (65+ workers)","Crédit d'impôt pour prolongation de carrière (65 ans et plus)"),
+      L("For workers 65 and over: maximum credit $1,785.70 in 2026, reduced 7% of income over $57,660. Varies — not in total.","Pour les travailleurs de 65 ans et plus : crédit maximal de 1 785,70 $ en 2026, réduit de 7 % du revenu au-delà de 57 660 $. Varie — pas dans le total."));
+    V(L("Volunteer firefighter / search & rescue (Quebec)","Pompiers volontaires / recherche et sauvetage (Québec)"),
+      L("Quebec amount $5,515 in 2026 for 200+ hours, at 14%. Varies — not in total unless ticked federally.","Montant du Québec de 5 515 $ en 2026 pour 200 heures et plus, à 14 %. Varie — pas dans le total sauf si coché au fédéral."));
+    V(L("QPP disability pension & prescription drug insurance","Rente d'invalidité du RRQ et assurance médicaments"),
+      L("QPP disability is a pension you apply for via Retraite Québec, not a tax credit. Quebec's public drug plan premium is income-based and appears on your TP-1 — varies.","La rente d'invalidité du RRQ est une pension demandée à Retraite Québec, pas un crédit d'impôt. La prime du régime public d'assurance médicaments dépend du revenu et figure sur votre TP-1 — varie."));
+    V(L("Tuition, donations, medical, first-home (Quebec)","Frais de scolarité, dons, frais médicaux, première habitation (Québec)"),
+      L("Quebec has its own amounts/rates for these; the estimate in the federal list already includes the Quebec part (tuition at 8%). First-home: $5,000 amount at 14%.","Le Québec a ses propres montants/taux; l'estimation de la liste fédérale inclut déjà la part du Québec (scolarité à 8 %). Première habitation : montant de 5 000 $ à 14 %."));
+    break;}
+  case "ON":{
+    var occ=0.20*inp.rent+inp.proptax;
+    var ostc=Math.max(0,378*(1+(inp.couple?1:0)+kids)-0.04*Math.max(0,afni-(fam?36309:29047)));
+    var oeptc=(inp.rent>0||inp.proptax>0)?Math.max(0,Math.min(inp.age65?1488:1307,290+Math.min(inp.age65?1198:1017,occ))-0.02*Math.max(0,afni-(inp.age65?(fam?43571:36309):(fam?36309:29047)))):0;
+    A("Ontario sales tax credit (Trillium)",ostc,"$378 per adult/child, reduced 4% over "+(fam?"$36,309":"$29,047")+". Paid monthly with the Trillium Benefit; file Form ON-BEN.",1);
+    A("Ontario energy & property tax credit (Trillium)",oeptc,"Up to $1,307 ($1,488 at 65+) based on rent/property tax paid — enter them in the form. Form ON-BEN.",1);
+    A("Northern Ontario energy credit (Trillium)",inp.northern?Math.max(0,(fam?290:189)-0.01*Math.max(0,afni-(fam?65356:50833))):0,"Up to $189 single / $290 family in northern districts. Tick northern/rural in the form; Form ON-BEN.",1);
+    A("Ontario Child Benefit",kids?Math.max(0,1760*kids-0.08*Math.max(0,afni-26865)):0,"Up to $1,760/child/yr, paid monthly with the CCB.",1);
+    var lift=Math.max(0,Math.min(875,inp.gross*0.0505)-0.05*Math.max(Math.max(0,r.netIncome-32500),Math.max(0,afni-65000)));
+    items.push(it("LIFT low-income workers credit + Ontario tax reduction",lift>0?"yes":"no",0,
+      "Already reflected in your Ontario tax and take-home pay above (LIFT up to $875 on your numbers: "+fmt(lift)+"), so it is shown for information and not added again in the totals or refund. Automatic on Form ON428.",0,1));
+    A("Ontario child care tax credit (CARE)",inp.childcare>0?Math.min(6000*Math.max(1,kids),inp.childcare*0.75*Math.max(0,1-Math.max(0,afni-20000)/130000)):0,"Refundable, up to 75% of child care costs (caps per child), phasing out by $150,000 family income — estimate.",1);
+    A("Senior homeowners' property tax grant",inp.age65&&inp.proptax>0?Math.min(500,inp.proptax)*Math.max(0,1-Math.max(0,afni-(inp.couple?45000:35000))/30000):0,"Up to $500 for senior homeowners. Form ON-BEN.",1);
+    V("Ontario seniors' public transit credit","15% of transit costs up to $3,000 (max $450) at 65+. Varies — not in total.");
+    V("Ontario seniors care at home credit","25% of medical expenses up to $6,000 (max $1,500) at 70+, income-tested. Varies.");
+    V("Ontario fertility treatment credit","25% of up to $20,000 of fertility/surrogacy costs (max $5,000). Varies.");
+    V("Ontario donations, caregiver, disability, age amounts","Ontario's own non-refundable amounts (disability $10,494, age $6,342 in 2026) — provincial part already estimated in the federal list. Ontario has no provincial tuition credit on new tuition. "+file);
+    break;}
+  case "BC":{
+    A("B.C. renter's tax credit",inp.rent>0?Math.max(0,400-0.02*Math.max(0,r.netIncome-66189)):0,"Up to $400 if you rent in BC 6+ months; reduced 2% of income over $66,189 (2026). Claim on Form BC479.",1);
+    var bcfb=kids?Math.max(0,(145.83+ (kids>1?91.66:0)+Math.max(0,kids-2)*75)*12-0.04*Math.max(0,afni-30176)):0;
+    A("B.C. family benefit",bcfb,"Paid monthly with the CCB; estimate — income reduction over $30,176 is approximated and the single-parent supplement (up to $500) is not included.",1);
+    items.push(it("B.C. climate action tax credit","ended",0,"Ended: BC eliminated its consumer carbon tax April 1, 2025; April 2025 was the final payment."));
+    V("B.C. senior's supplement","Monthly top-up for low-income seniors on OAS/GIS. Varies — apply via the province.");
+    V("Home owner grant (property tax)","Reduces property tax on a principal residence; amount varies by region/age. Apply to your municipality/province.");
+    V("B.C. training tax credit, donations, caregiver, disability amounts","BC's own amounts (disability $9,913 in 2026) — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "AB":{
+    var base=[0,1529,2293,3057,3821][Math.min(kids,4)], work=[0,782,1494,1920,2061][Math.min(kids,4)];
+    var acfb=kids?Math.max(0,base-0.10*Math.max(0,afni-28116))+Math.max(0,(inp.gross>2760?work:0)-0.10*Math.max(0,afni-47115)):0;
+    A("Alberta child and family benefit",acfb,"Base + working components, paid quarterly; estimate with income reductions.",1);
+    items.push(it("Alberta carbon rebate","ended",0,"Ended with the federal Canada Carbon Rebate in April 2025. Alberta has no renter or sales-tax credit."));
+    V("Alberta seniors benefit","Monthly benefit for low-income seniors 65+ on OAS. Varies — apply via Alberta Seniors.");
+    V("Rent Assistance Benefit","For low-income renters, via local housing providers. Varies — apply directly.");
+    V("Alberta donations, caregiver, disability amounts","Alberta's own amounts are among Canada's highest (disability $17,563 in 2026) — provincial part already estimated in the federal list. Alberta has no provincial tuition credit on new tuition. "+file);
+    break;}
+  case "MB":{
+    A("Renters Affordability Tax Credit",inp.rent>0?625+(inp.age65?357:0):0,"Up to $625 in 2026 for Manitoba renters, +$357 seniors' top-up (income-tested — estimate). Claim on your return.",1);
+    A("Homeowners Affordability Tax Credit",inp.proptax>0?Math.min(1600,inp.proptax):0,"Up to $1,600 in 2026 toward school taxes on your principal residence — estimate.",1);
+    V("Manitoba child benefit / Rent Assist","Income-tested family and rent supports. Vary — apply via the province.");
+    V("Seniors' school tax rebate & 55 PLUS","For senior homeowners / low-income seniors. Vary.");
+    V("Manitoba tuition, donations, caregiver, disability amounts","Manitoba's own amounts (disability $6,180 in 2026) — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "SK":{
+    var sk=Math.min(1282,460*(1+(fam?1:0))+181*Math.min(kids,2));
+    A("Saskatchewan low-income tax credit",Math.max(0,sk-0.05*Math.max(0,afni-39345)),"$460/adult + $181/child (max $1,282/family), reduced over $39,345 family income — reduction approximated (partial credit can continue to about $81,668). Paid quarterly with the groceries benefit.",1);
+    V("Saskatchewan child benefit / seniors income plan","Income-tested supports. Vary.");
+    V("Graduate retention program","Tuition rebate for graduates who stay in Saskatchewan. Varies.");
+    V("Saskatchewan donations, caregiver, disability amounts","Saskatchewan's own amounts (disability $14,266 in 2026) — provincial part already estimated in the federal list. Saskatchewan has no provincial tuition credit on new tuition. "+file);
+    break;}
+  case "NS":{
+    A("Nova Scotia affordable living tax credit",Math.max(0,255+60*kids-0.05*Math.max(0,afni-30000)),"$255 + $60/child, reduced 5% over $30,000. Paid quarterly with the groceries benefit.",1);
+    A("Nova Scotia child benefit",childBen(127.08,kids,afni,25000,0.05),"Up to $127.08/month per child with the CCB — estimate.",1);
+    V("Poverty reduction credit & seniors' pharmacare / property tax rebate","Income-tested provincial supports. Vary.");
+    V("Nova Scotia tuition, donations, caregiver, disability amounts","Nova Scotia's own amounts (disability $7,341 in 2026) — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "NB":{
+    A("New Brunswick HST credit",Math.max(0,300*(1+(inp.couple?1:0))+(!inp.couple&&kids?300+100*(kids-1):100*kids)-0.02*Math.max(0,afni-35000)),"Up to $300/adult + $100/child (first child $300 for a single parent), paid quarterly with the groceries benefit — estimate; working-income supplement not included.",1);
+    A("New Brunswick child tax benefit",childBen(20.83,kids,afni,20000,0.03),"Up to $20.83/month per child with the CCB, plus a July school supplement — estimate.",1);
+    V("NB seniors' benefit & home energy assistance","Income-tested supports for seniors / heating costs. Vary.");
+    V("New Brunswick tuition, donations, caregiver, disability amounts","New Brunswick's own amounts (disability $10,210 in 2026) — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "PE":{
+    A("PEI child benefit",afni<45000?34.16*12*kids:childBen(34.16,kids,afni,45000,0.05),"Up to $34.16/month per child with the CCB — estimate.",1);
+    var peiMax=fam?365:310;
+    A("PEI Essentials Benefit",Math.max(175,peiMax-0.01*Math.max(0,afni-95000)),
+      "$310 single / $365 couple or single parent up to $95,000 family net income, phasing down to a $175 minimum (July 2026–June 2027; replaces the PEI sales tax credit). Paid quarterly with the groceries benefit.",1);
+    V("Seniors housing / home heating programs","Income-tested provincial supports. Vary.");
+    V("PEI tuition, donations, caregiver, disability amounts","PEI's own amounts (disability $6,890 in 2026) — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "NL":{
+    A("Newfoundland & Labrador income supplement",Math.max(0,(inp.couple?589:520)+231*kids-0.05*Math.max(0,afni-30000)),"Up to $520 single / $589 couple + $231/child, paid quarterly with the groceries benefit — estimate.",1);
+    A("NL seniors' benefit",inp.age65?Math.max(0,1882-0.10*Math.max(0,afni-30000)):0,"Up to $1,882/yr at 65+, income-tested — estimate.",1);
+    A("NL child benefit",childBen(157.33,kids,afni,25000,0.05),"Up to $157.33/month for the first child with the CCB; amounts vary by child order and income — estimate.",1);
+    V("NL disability benefit & home heating rebate","Disability benefit up to $400/month for eligible recipients; heating rebate varies. Apply via the province.");
+    V("NL tuition, donations, caregiver, disability amounts","NL's own amounts (disability $7,549 in 2026) — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "YT":{
+    A("Yukon child benefit",childBen(80.50,kids,afni,35000,0.05),"Up to $80.50/month per child with the CCB, reduced over $35,000 — estimate.",1);
+    V("Yukon government carbon price rebate","Territorial rebate program — status/amount varies; check the official Yukon link. Not the ended federal rebate.");
+    V("Yukon seniors income supplement & pioneer utility grant","Income-tested seniors' supports. Vary.");
+    V("Yukon tuition, donations, caregiver, disability amounts","Yukon's own amounts mirror federal figures in several cases — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "NT":{
+    A("Northwest Territories child benefit",childBen(inp.u6>=inp.k617?67.91:54.33,kids,afni,30000,0.05),"Up to $67.91/month (under 6) / $54.33 (6–17) for one child with the CCB; the family grid is approximated — estimate.",1);
+    V("NWT cost of living offset","Territorial offset paid with the groceries benefit. Amount varies — check official link.");
+    V("NWT seniors benefit & home heating subsidy","Income-tested territorial supports. Vary.");
+    V("NWT tuition, donations, caregiver, disability amounts","NWT's own amounts (disability $14,758 in 2026) — provincial part already estimated in the federal list. "+file);
+    break;}
+  case "NU":{
+    A("Nunavut child benefit",childBen(58,kids,afni,22065,0.05),"Up to about $58/month per child, reduced over $22,065 family net income — estimate.",1);
+    V("Nunavut carbon credit","Territorial credit paid with the groceries benefit. Amount varies — check official link.");
+    V("Seniors fuel subsidy & Elders benefit","Territorial supports for seniors. Vary — apply via Nunavut Housing / Family Services.");
+    V("Nunavut tuition, donations, caregiver, disability amounts","Nunavut's own amounts (disability $16,733 in 2026) — territorial part already estimated in the federal list. "+file);
+    break;}
+  }
+  if(inp.prov!=="QC"&&inp.prov!=="ON"){
+    V("Volunteer firefighter / search & rescue (provincial)","Most provinces have their own amount (often $3,000) at the provincial rate; the federal amount is $6,000. Varies — not in total.");
+    V("Adoption expenses, political contributions & other provincial amounts","Province-specific non-refundable amounts. Vary — check your provincial schedule.");
+    V("Property tax / energy / heating assistance","Municipal and provincial homeowner/heating programs vary by income and region. Check official provincial link.");
+  }
+  return items;
+}
+function creditsSummary(inp,r,afni){
+  var fed=fedItems(inp,r,afni), prov=provItems(inp,r,afni), total=0, refundable=0;
+  fed.concat(prov).forEach(function(x){
+    if(x.amt&&x.amt>0&&(x.st==="yes"||x.st==="maybe")){total+=x.amt; if(x.ref)refundable+=x.amt;}
+  });
+  return {fed:fed,prov:prov,total:total,refundable:refundable};
+}
+/* Expected refund / money back. The refund-at-filing part assumes the
+   employer withheld tax as if only basic credits applied and no RRSP/FHSA
+   deduction was claimed at source, so it is capped at that estimated tax
+   withheld; the actual refund depends on tax actually withheld/paid.
+   Only eligible/maybe ledger items count; "varies" rows never do. */
+function refundSummary(inp,r,sum){
+  var noRegOther=Object.assign({},inp,{rrsp:0,fhsa:0,other:0});
+  var noReg=Object.assign({},inp,{rrsp:0,fhsa:0});
+  var taxNoRegOther=compute(noRegOther).incomeTax;
+  var taxNoReg=compute(noReg).incomeTax;
+  var otherSaved=Math.max(0,taxNoRegOther-taxNoReg);
+  var regSaved=Math.max(0,taxNoReg-r.incomeTax);
+  var baseline=Object.assign({},inp,{rrsp:0,fhsa:0,other:0,couple:false,spouse:0,
+    age65:false,dtc:false,dtcChild:false,caregiver:false,eligibleDep:false,
+    boughtHome:false,northern:false,volunteer:false,tuition:0,donations:0,
+    medical:0,childcare:0,pensionInc:0,studentLoan:0,moving:0,homeAccess:0});
+  var withheldEst=compute(baseline).incomeTax;
+  var ledgerNonRef=Math.max(0,sum.total-sum.refundable);
+  var creditValue=ledgerNonRef+otherSaved;
+  var capped=false;
+  var capRoom=Math.max(0,withheldEst-regSaved);
+  if(creditValue>capRoom){creditValue=capRoom;capped=true;}
+  var refundAtFiling=regSaved+creditValue;
+  return {regSaved:regSaved,creditValue:creditValue,refundAtFiling:refundAtFiling,
+    refundable:sum.refundable,total:refundAtFiling+sum.refundable,capped:capped};
+}
+function renderRefund(inp,r){
+  var fr=lang==="fr", sum=creditsSummary(inp,r,afniOf(inp,r)), rf=refundSummary(inp,r,sum);
+  $("refundTotal").textContent="≈ "+fmt(rf.total)+(fr?" / an":" / yr");
+  $("refundMonthly").innerHTML=rf.total>0
+    ?(fr?("Soit environ <b>"+fmt(rf.total/12)+"/mois</b> en équivalent — une partie en prestations pendant l'année, le reste en remboursement à la production.")
+        :("That's about <b>"+fmt(rf.total/12)+"/month</b> in equivalent terms — part as benefits through the year, the rest as a refund when you file."))
+    :(fr?"Entrez une cotisation REER/CELIAPP ou cochez des crédits dans le formulaire pour voir votre remboursement estimé grandir."
+        :"Enter an RRSP/FHSA contribution or tick credits in the form to see your estimated money back grow.");
+  function row(lbl,hint,val,cls){
+    return "<div class='refund-row"+(cls?" "+cls:"")+"'><span class='lbl'>"+lbl+
+      (hint?"<span class='hint2'>"+hint+"</span>":"")+"</span><span class='val'>"+fmt(val)+"</span></div>";
+  }
+  $("refundRows").innerHTML=
+    row(fr?"Impôt économisé par vos cotisations REER / CELIAPP":"Tax saved by your RRSP / FHSA contributions",
+        (inp.rrsp+inp.fhsa)>0
+          ?(fr?"Sur "+fmt(inp.rrsp+inp.fhsa)+" de cotisations déduites cette année.":"On "+fmt(inp.rrsp+inp.fhsa)+" of contributions deducted this year.")
+          :(fr?"Aucune cotisation saisie pour l'instant — les stratégies ci-dessous montrent ce qu'elle vaudrait.":"None entered yet — the moves below show what one would be worth."),
+        rf.regSaved)+
+    row(fr?"Crédits non remboursables et autres déductions":"Non-refundable credits & other deductions",
+        fr?"Valeur des crédits admissibles / peut-être ci-dessous qui réduisent l'impôt à payer.":"Value of the eligible / maybe credits below that cut tax owing.",
+        rf.creditValue)+
+    row(fr?"Remboursement estimé à la production":"Estimated refund when you file",
+        fr?"Si votre employeur a retenu l'impôt sans ces déductions ni crédits.":"If your employer withheld tax without these deductions and credits.",
+        rf.refundAtFiling,"subtotal")+
+    row(fr?"Crédits remboursables et prestations":"Refundable credits & benefits",
+        fr?"Versés mensuellement ou trimestriellement pendant l'année (épicerie, enfants, travailleurs, provinciaux…).":"Paid monthly or quarterly through the year (groceries, child, workers, provincial…).",
+        rf.refundable)+
+    row(fr?"Total récupéré attendu":"Expected total money back","",rf.total,"total");
+  $("refundNote").innerHTML=fr
+    ?("<strong>Comment lire ceci :</strong> le remboursement estimé suppose que votre employeur a retenu l'impôt comme si vous n'aviez que les crédits de base et aucune déduction REER/CELIAPP. Votre remboursement réel dépend de l'impôt réellement retenu ou payé (case 22 du T4; RL-1 au Québec), des acomptes provisionnels et de ce que vous avez déjà demandé sur un TD1 / TP-1015.3 — si vous l'y avez demandé, l'argent est déjà dans votre paie et le remboursement sera plus petit. Les crédits non remboursables ne peuvent que réduire l'impôt à payer jusqu'à zéro; les montants inutilisés peuvent se reporter ou se transférer."+(rf.capped?" Ici, leur valeur est plafonnée à l'impôt estimé retenu.":"")+" Les programmes « varie » ne sont pas comptés.")
+    :("<strong>How to read this:</strong> the refund estimate assumes your employer withheld tax as if you had only the basic credits and no RRSP/FHSA deduction. Your actual refund depends on the tax actually withheld or paid (T4 box 22; RL-1 in Quebec), instalments, and anything you already claimed on a TD1 / TP-1015.3 — if you claimed it there, the money is already in your paycheque and the refund will be smaller. Non-refundable credits can only cut tax owing to zero; unused amounts may carry forward or transfer."+(rf.capped?" Here their value is capped at the estimated tax withheld.":"")+" “Varies” programs are not counted.");
+}
+function renderCredits(inp,r){
+  var fr=lang==="fr", afni=afniOf(inp,r), sum=creditsSummary(inp,r,afni);
+  $("credTotal").textContent="≈ "+fmt(sum.total)+(fr?" / an":" / yr");
+  $("credTotalText").innerHTML=fr
+    ?("En crédits et prestations estimés pour votre situation — dont ≈ <b>"+fmt(sum.refundable)+"/an</b> versés directement (prestations remboursables) et le reste en impôt réduit. C'est la partie crédits/prestations de votre remboursement total attendu ci-dessus, qui ajoute l'impôt économisé par vos cotisations REER/CELIAPP. Les lignes « varie », les programmes terminés et ceux auxquels vous n'êtes pas admissible ne sont pas dans ce total. Produire votre déclaration chaque année, même avec un faible revenu, est ce qui débloque la plupart de ces montants.")
+    :("In estimated credits and benefits for your situation — about <b>"+fmt(sum.refundable)+"/yr</b> paid directly to you (refundable benefits) and the rest as tax reduced. This is the credits/benefits part of your expected total money back above, which adds the tax saved by your RRSP/FHSA contributions. “Varies” rows, ended programs and ones you're not eligible for are not in this total. Filing your return every year, even with low income, is what unlocks most of it.");
+  var stLbl={yes:fr?"Admissible":"Eligible",maybe:fr?"Peut-être":"Maybe",no:fr?"Non":"Not now",ended:fr?"Terminé":"Ended"};
+  /* One row per credit. In the eligible / maybe sections the heading already
+     gives the status, so rows drop the status column; maybe rows lead with
+     "Check:" so the condition that would make you eligible is up front.
+     The not-eligible section keeps its status column (Not now vs Ended). */
+  function rows(list,kind){return list.map(function(x){
+    var amt=x.amt===null?(fr?"Varie":"Varies"):(x.amt>0?fmt(x.amt)+"<small>"+(fr?"/ an, estimé":"/ yr, estimate")+"</small>":"—");
+    var how=(kind==="maybe"?"<strong>"+(fr?"À vérifier : ":"Check: ")+"</strong>":"")+x.how;
+    if(kind==="no")return "<div class='cred-row'><span class='st "+x.st+"'>"+stLbl[x.st]+"</span><div><h4>"+x.n+"</h4><p>"+how+"</p></div><span class='amt'>"+amt+"</span></div>";
+    return "<div class='cred-row plain'><div><h4>"+x.n+"</h4><p>"+how+"</p></div><span class='amt'>"+amt+"</span></div>";
+  }).join("");}
+  /* Three dropdown sections. The <details> elements themselves are static
+     in the page — only their summary and contents are re-rendered here — so
+     a section the reader opened or closed stays that way while they type.
+     Eligible starts open; maybe and not eligible start closed. */
+  function byStatus(list,sts){
+    return list.filter(function(x){return sts.indexOf(x.st)>=0;})
+      .slice().sort(function(a,b){return (b.amt===null?-1:b.amt)-(a.amt===null?-1:a.amt);});
+  }
+  function subtotal(list){return list.reduce(function(s,x){return s+(x.amt>0?x.amt:0);},0);}
+  var sections={
+    yes:{fed:byStatus(sum.fed,["yes"]),prov:byStatus(sum.prov,["yes"])},
+    maybe:{fed:byStatus(sum.fed,["maybe"]),prov:byStatus(sum.prov,["maybe"])},
+    no:{fed:byStatus(sum.fed,["no","ended"]),prov:byStatus(sum.prov,["no","ended"])}
+  };
+  var provName=fr?PROV[inp.prov].fr:PROV[inp.prov].name;
+  function sectionHtml(sec,kind){
+    if(!sec.fed.length&&!sec.prov.length)
+      return "<p class='cred-empty'>"+(fr?"Rien ici pour votre situation actuelle.":"Nothing here for your current situation.")+"</p>";
+    return (sec.fed.length?"<h3 class='cred-group'>"+(fr?"Fédéral":"Federal")+"</h3>"+rows(sec.fed,kind):"")+
+           (sec.prov.length?"<h3 class='cred-group'>"+provName+"</h3>"+rows(sec.prov,kind):"");
+  }
+  function summaryHtml(title,sec,meta){
+    var n=sec.fed.concat(sec.prov).filter(function(x){return !x.info;}).length;
+    return "<span class='acc-title'>"+title+" <span class='acc-count'>("+n+")</span></span>"+
+      "<span class='acc-meta'>"+meta+"</span>"+
+      "<span class='acc-action'><span class='acc-show'>"+(fr?"Touchez pour voir":"Tap to view")+"</span>"+
+      "<span class='acc-hide'>"+(fr?"Touchez pour masquer":"Tap to hide")+"</span></span>";
+  }
+  var yesTotal=subtotal(sections.yes.fed)+subtotal(sections.yes.prov);
+  var maybeTotal=subtotal(sections.maybe.fed)+subtotal(sections.maybe.prov);
+  $("credShowing").innerHTML=fr
+    ?("Touchez un titre pour l'ouvrir ou le fermer. <b>Admissible</b> est ouvert; <b>peut-être</b> et <b>non admissible</b> restent fermés jusqu'à ce que vous les touchiez — rien n'est entassé sur la page.")
+    :("Tap a heading to open or close it. <b>Eligible</b> starts open; <b>maybe</b> and <b>not eligible</b> stay closed until you tap them — nothing is piled onto the page.");
+  $("eligibleSummary").innerHTML=summaryHtml(fr?"Admissible pour vous":"Eligible for you",sections.yes,
+    "≈ "+fmt(yesTotal)+(fr?" / an":" / yr"));
+  $("eligibleList").innerHTML=sectionHtml(sections.yes,"yes");
+  $("maybeSummary").innerHTML=summaryHtml(fr?"Peut-être admissible":"Maybe eligible",sections.maybe,
+    maybeTotal>0?("≈ "+fmt(maybeTotal)+(fr?" / an si vous y avez droit":" / yr if you qualify"))
+                :(fr?"à vérifier — montants variables":"check these — amounts vary"));
+  $("maybeList").innerHTML="<p class='cred-acc-intro'>"+(fr
+    ?"Ceux-ci pourraient s'appliquer s'il manque un fait à votre dossier. Chaque ligne commence par ce qu'il faut vérifier; cochez ou entrez le détail sous <b>« Vérification des crédits »</b> dans le formulaire et le crédit passera dans <b>Admissible pour vous</b> avec son montant."
+    :"These could apply if one more fact fits your situation. Each row starts with what to check; tick or enter the detail under <b>“Credits check”</b> in the form and the credit moves up into <b>Eligible for you</b> with its amount.")+"</p>"+
+    sectionHtml(sections.maybe,"maybe");
+  $("notEligibleSummary").innerHTML=summaryHtml(fr?"Non admissible / terminé":"Not eligible / ended",sections.no,
+    fr?"0 $ avec vos chiffres actuels":"$0 on your current numbers");
+  $("notEligibleList").innerHTML=sectionHtml(sections.no,"no");
+}
+
+function renderRecs(inp,r){
+  var fr=lang==="fr", recs=[], afni=afniOf(inp,r), kids=inp.u6+inp.k617;
+  var applyLbl=function(amt){return (fr?"Appliquer +":"Apply +")+fmt(amt);};
+  var credSum=creditsSummary(inp,r,afni);
+  if(credSum.total>50)recs.push({tag:fr?"Vérification des crédits":"Credits check",
+    title:fr?("Vous pourriez demander ≈ <span class='impact'>"+fmt(credSum.total)+"/an</span> en crédits et prestations")
+            :("You may be able to claim ≈ <span class='impact'>"+fmt(credSum.total)+"/yr</span> in credits & benefits"),
+    body:fr?("Le registre complet ci-dessous vérifie chaque programme fédéral et de votre province — épicerie, enfants, travailleurs, handicap, conjoint, âge, scolarité, dons, frais médicaux, logement et plus — trié en trois menus déroulants : admissible pour vous, peut-être admissible, et non admissible / terminé. La remise carbone fédérale a pris fin en 2025; aucun crédit carburant 2026 n'existe. Cochez « Vérification des crédits » dans le formulaire pour affiner l'estimation.")
+           :("The full ledger below checks every federal and provincial program — groceries, child, workers, disability, spouse, age, tuition, donations, medical, housing and more — sorted into three dropdowns: eligible for you, maybe eligible, and not eligible / ended. The federal carbon rebate ended in 2025; there is no 2026 fuel credit. Tick items under “Credits check” in the form to sharpen the estimate.")});
+
+  /* 1. FHSA top-up */
+  if(inp.firstHome&&inp.fhsa<8000&&r.taxable>1000){
+    var extra=Math.min(8000-inp.fhsa,Math.floor(r.taxable/100)*100);
+    if(extra>=500){
+      var save=taxSavedBy(inp,extra,"fhsa");
+      recs.push({best:true,tag:fr?"Meilleur premier pas":"Best first move",
+        title:fr?("Versez "+fmt(extra)+" de plus à votre CELIAPP → économisez ≈ <span class='impact'>"+fmt(save)+"</span> d'impôt")
+                :("Put "+fmt(extra)+" more in your FHSA → save ≈ <span class='impact'>"+fmt(save)+"</span> in tax"),
+        body:fr?("Le CELIAPP donne une déduction comme un REER, mais le retrait pour une première maison est libre d'impôt et ne se rembourse jamais. Vous êtes à "+fmt(inp.fhsa)+" sur le maximum annuel de 8 000 $ (40 000 $ à vie; les droits inutilisés se reportent jusqu'à 8 000 $). Chaque 1 000 $ versé vous rend environ "+fmt(save/extra*1000)+" à votre taux actuel.")
+               :("An FHSA gives an RRSP-style deduction, but a qualifying first-home withdrawal is tax-free and never repaid. You're at "+fmt(inp.fhsa)+" of the $8,000 annual max ($40,000 lifetime; unused room carries forward up to $8,000). Every $1,000 you add returns about "+fmt(save/extra*1000)+" at your current rate."),
+        deadline:fr?"Date limite CELIAPP : 31 décembre 2026 pour déduire en 2026":"FHSA deadline: December 31, 2026 to deduct it on your 2026 return",
+        apply:{field:"fhsa",amt:extra,label:applyLbl(extra)}});
+    }
+  }
+
+  /* 2. Drop to next lower bracket with RRSP */
+  var thresholds=[];
+  FED.brackets.forEach(function(b){if(b[0]!==Infinity)thresholds.push(b[0]);});
+  PROV[inp.prov].br.forEach(function(b){if(b[0]!==Infinity)thresholds.push(b[0]);});
+  thresholds=thresholds.filter(function(x){return x<r.taxable-100;}).sort(function(a,b){return b-a;});
+  if(thresholds.length){
+    var need=Math.ceil(r.taxable-thresholds[0]);
+    if(need>=300&&need<=40000){
+      var save2=taxSavedBy(inp,need,"rrsp");
+      recs.push({tag:fr?"Changement de palier":"Bracket drop",
+        title:fr?("Un REER de "+fmt(need)+" vous fait descendre sous "+fmt(thresholds[0])+" → ≈ <span class='impact'>"+fmt(save2)+"</span> d'impôt en moins")
+                :("A "+fmt(need)+" RRSP contribution drops you under "+fmt(thresholds[0])+" → ≈ <span class='impact'>"+fmt(save2)+"</span> less tax"),
+        body:fr?("Votre revenu imposable de "+fmt(r.taxable)+" dépasse un seuil de palier : les dollars au-dessus sont taxés à votre taux le plus élevé. Une cotisation REER de ce montant les soustrait entièrement — environ "+fmt(save2/need*1000)+" de remboursement par 1 000 $ versé. Vérifiez vos droits REER (18 % du revenu gagné de l'an dernier, max 33 810 $ de nouveaux droits en 2026, plus les droits inutilisés).")
+               :("Your taxable income of "+fmt(r.taxable)+" sits above a bracket threshold, so the dollars above it are taxed at your highest rate. An RRSP contribution of this size shelters them entirely — about "+fmt(save2/need*1000)+" back per $1,000 contributed. Check your RRSP room first (18% of last year's earned income, up to $33,810 of new 2026 room, plus carry-forward)."),
+        deadline:fr?"Date limite REER pour 2026 : 1er mars 2027":"RRSP deadline for the 2026 tax year: March 1, 2027",
+        apply:{field:"rrsp",amt:need,label:applyLbl(need)}});
+    }
+  }
+
+  /* 3. Groceries & Essentials Benefit */
+  var gbNow=groceryBenefit(afni,inp.couple,kids);
+  var cutoff=inp.couple?(kids?0:64232):(kids?0:60012);
+  if(kids)cutoff=[0,68912,73592,78272,82952][Math.min(kids,4)];
+  if(afni>46432&&afni<cutoff+30000){
+    var target=afni>cutoff?cutoff-100:46432;
+    var needG=Math.ceil(afni-target);
+    if(needG>=300&&needG<=30000){
+      var gbGain=groceryBenefit(afni-needG,inp.couple,kids)-gbNow;
+      var taxGain=taxSavedBy(inp,needG,"rrsp");
+      if(gbGain>20)recs.push({tag:fr?"Prestation épicerie":"Grocery benefit",
+        title:fr?("Cotisez "+fmt(needG)+" au REER/CELIAPP pour "+(gbNow>0?"maximiser":"débloquer")+" la Prestation pour l'épicerie et les essentiels → +<span class='impact'>"+fmt(gbGain)+"/an</span> en prestations, plus ≈ "+fmt(taxGain)+" d'impôt en moins")
+                :("Contribute "+fmt(needG)+" to RRSP/FHSA to "+(gbNow>0?"max out":"unlock")+" the Canada Groceries and Essentials Benefit → +<span class='impact'>"+fmt(gbGain)+"/yr</span> in benefits, plus ≈ "+fmt(taxGain)+" less tax"),
+        body:fr?("Cette prestation (anciennement le crédit pour la TPS/TVH, bonifiée de 25 % depuis juillet 2026) diminue de 5 ¢ par dollar de revenu familial net au-dessus de 46 432 $ et disparaît à "+fmt(cutoff)+" pour votre situation. Votre revenu familial net estimé est de "+fmt(afni)+", donc chaque dollar de déduction vous rend 5 ¢ de prestation en plus de l'économie d'impôt.")
+               :("This benefit (formerly the GST/HST credit, boosted 25% since July 2026) shrinks by 5¢ per dollar of family net income above $46,432 and ends at "+fmt(cutoff)+" for your household. Your estimated family net income is "+fmt(afni)+", so every dollar you deduct also buys back 5¢ of benefit on top of the tax saving."),
+        apply:{field:"rrsp",amt:needG,label:applyLbl(needG)}});
+    }
+  } else if(gbNow>0){
+    recs.push({tag:fr?"Prestation épicerie":"Grocery benefit",
+      title:fr?("Vous semblez admissible à ≈ <span class='impact'>"+fmt(gbNow)+"/an</span> de Prestation pour l'épicerie et les essentiels")
+              :("You look eligible for ≈ <span class='impact'>"+fmt(gbNow)+"/yr</span> from the Canada Groceries and Essentials Benefit"),
+      body:fr?"Versée trimestriellement, libre d'impôt, automatiquement quand vous produisez votre déclaration — même avec un faible revenu. Aucune demande séparée.":"Paid quarterly, tax-free, automatically when you file your tax return — even with low income. No separate application."});
+  }
+
+  /* 4. Canada Child Benefit */
+  if(kids>0&&afni>38237){
+    var test=Math.min(10000,Math.max(1000,Math.round((afni-38237)/500)*500));
+    var gain=ccb(afni-test,inp.u6,inp.k617)-ccb(afni,inp.u6,inp.k617);
+    var taxGain2=taxSavedBy(inp,test,"rrsp");
+    if(gain>50)recs.push({tag:fr?"Allocation canadienne pour enfants":"Canada Child Benefit",
+      title:fr?("Un REER de "+fmt(test)+" augmente votre ACE de ≈ <span class='impact'>"+fmt(gain)+"/an</span> (+ ≈ "+fmt(taxGain2)+" d'impôt en moins)")
+              :("A "+fmt(test)+" RRSP contribution raises your Canada Child Benefit by ≈ <span class='impact'>"+fmt(gain)+"/yr</span> (+ ≈ "+fmt(taxGain2)+" less tax)"),
+      body:fr?("L'ACE diminue dès que le revenu familial net dépasse 38 237 $ ("+(kids===1?"7 %":kids===2?"13,5 %":kids===3?"19 %":"23 %")+" de l'excédent pour "+kids+" enfant(s), jusqu'à 82 847 $). Réduire votre revenu net avec un REER/CELIAPP rapporte donc deux fois : moins d'impôt et plus d'ACE l'année suivante.")
+             :("The CCB shrinks once family net income passes $38,237 ("+(kids===1?"7%":kids===2?"13.5%":kids===3?"19%":"23%")+" of the excess for "+kids+" child(ren), up to $82,847). Lowering net income with an RRSP/FHSA pays twice: less tax now and more CCB next benefit year."),
+      apply:{field:"rrsp",amt:test,label:applyLbl(test)}});
+  }
+
+  /* 5. Low marginal rate → TFSA first / carry the deduction */
+  var marg=Math.max(0,taxSavedBy(inp,1000,"rrsp"))/1000;
+  if(inp.gross>0&&marg<0.26&&r.taxable>0){
+    recs.push({tag:fr?"CELI d'abord?":"TFSA first?",
+      title:fr?("À un taux marginal de "+pct(marg)+", le CELI bat souvent le REER")
+              :("At a "+pct(marg)+" marginal rate, a TFSA often beats an RRSP"),
+      body:fr?("Une déduction REER ne vous rend que ≈ "+fmt(marg*1000)+" par 1 000 $ aujourd'hui, et les retraits seront imposés plus tard — possiblement à un taux plus élevé. Le CELI (7 000 $ de nouveaux droits en 2026) croît et se retire libre d'impôt. Astuce : vous pouvez cotiser au REER maintenant et reporter la déduction à une année de revenu plus élevé.")
+             :("An RRSP deduction only returns ≈ "+fmt(marg*1000)+" per $1,000 today, and withdrawals get taxed later — possibly at a higher rate. A TFSA ($7,000 of new 2026 room) grows and withdraws tax-free. Tip: you can contribute to an RRSP now and carry the deduction forward to a higher-income year.")});
+  }
+
+  /* 6. Already maxed FHSA / high income RRSP value */
+  if(inp.firstHome&&inp.fhsa>=8000){
+    recs.push({tag:"FHSA / CELIAPP",
+      title:fr?"CELIAPP au maximum annuel":"FHSA maxed for the year",
+      body:fr?"Vous avez atteint 8 000 $ cette année. Prochaine étape habituelle : REER (surtout si vous visez le Régime d'accession à la propriété, jusqu'à 60 000 $) ou CELI.":"You've hit the $8,000 annual FHSA max. Next usual step: RRSP (especially if you'll use the Home Buyers' Plan, up to $60,000) or TFSA."});
+  }
+  if(!recs.length){
+    recs.push({tag:fr?"Bon départ":"Good starting point",
+      title:fr?"Entrez un revenu pour voir vos stratégies personnalisées":"Enter an income to see your personalized moves",
+      body:fr?"Les recommandations se calculent à partir de votre province, votre revenu et vos cotisations.":"Recommendations are computed from your province, income and contributions."});
+  }
+  $("recList").innerHTML=recs.map(recCard).join("");
+  Array.prototype.forEach.call(document.querySelectorAll(".apply"),function(btn){
+    btn.addEventListener("click",function(){
+      var field=btn.getAttribute("data-field"), amt=+$(""+field).value+ +btn.getAttribute("data-amt");
+      $(field).value=Math.round(amt); render();
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+  });
+}
+
+function renderWhatIf(inp,r){
+  var fr=lang==="fr", extra=+$("extra").value||0;
+  var save=taxSavedBy(inp,extra,"rrsp");
+  var afni=afniOf(inp,r), kids=inp.u6+inp.k617;
+  var benGain=creditsSummary(inp,r,afni-extra).refundable-creditsSummary(inp,r,afni).refundable;
+  $("extraOut").textContent="+"+fmt(extra);
+  $("extraText").innerHTML=extra===0
+    ?(fr?"Glissez pour voir l'effet d'une cotisation supplémentaire.":"Slide to see what an extra contribution would do.")
+    :(fr?("≈ <b>"+fmt(save)+"</b> d'impôt en moins ("+fmt(save/extra*1000)+" par 1 000 $)"+
+        (benGain>5?(" et ≈ <b>"+fmt(benGain)+"/an</b> de prestations supplémentaires (épicerie, ACE, travailleurs, crédits provinciaux…)."):".")+
+        " Votre remboursement estimé grimpe, mais votre argent est immobilisé dans le compte — gardez un fonds d'urgence liquide.")
+      :("≈ <b>"+fmt(save)+"</b> less tax ("+fmt(save/extra*1000)+" per $1,000 contributed)"+
+        (benGain>5?(" and ≈ <b>"+fmt(benGain)+"/yr</b> more in benefits (Groceries, CCB, Workers, provincial credits…)."):".")+
+        " Your refund grows, but the money is locked in the account — keep an emergency fund liquid."));
+}
+
+/* ---------- wiring ---------- */
+function buildProvinces(){
+  var sel=$("province"), cur=sel.value||"QC";
+  sel.innerHTML=ORDER.map(function(c){return '<option value="'+c+'">'+(lang==="fr"?PROV[c].fr:PROV[c].name)+"</option>";}).join("");
+  sel.value=cur;
+}
+function setLang(l){
+  lang=l; document.documentElement.lang=l==="fr"?"fr-CA":"en-CA";
+  $("langEn").classList.toggle("on",l==="en"); $("langFr").classList.toggle("on",l==="fr");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.innerHTML=t(el.getAttribute("data-i"));});
+  buildProvinces(); render();
+}
+$("langEn").addEventListener("click",function(){setLang("en");});
+/* affiliate slots: apply config links; placeholders show a note instead of navigating */
+Array.prototype.forEach.call(document.querySelectorAll("[data-aff]"),function(a){
+  var url=AFFILIATE_LINKS[a.getAttribute("data-aff")]||"";
+  if(url && url.indexOf("#REPLACE")!==0){ a.href=url; }
+  a.addEventListener("click",function(e){
+    if(!url || url.indexOf("#REPLACE")===0){
+      e.preventDefault();
+      var box=a.closest(".aff,.aff-slim"), note=box?box.querySelector(".aff-soon"):null;
+      if(note){ note.textContent=t("affSoon"); note.hidden=false; }
+    }
+  });
+});
+/* donate / buy me a coffee: apply config link (plain outbound link, new tab) */
+(function(){ var a=$("donateBtn"); if(a && DONATE_LINK){ a.href=DONATE_LINK; } })();
+$("langFr").addEventListener("click",function(){setLang("fr");});
+Array.prototype.forEach.call(document.querySelectorAll("#incomeSeg button"),function(b){
+  b.addEventListener("click",function(){
+    mode=b.getAttribute("data-mode");
+    Array.prototype.forEach.call(document.querySelectorAll("#incomeSeg button"),function(x){x.classList.toggle("on",x===b);});
+    $("annualBox").hidden=mode!=="annual"; $("hourlyBox").hidden=mode!=="hourly"; render();
+  });
+});
+$("income").addEventListener("input",function(){$("incomeRange").value=Math.min(250000,+$("income").value||0);render();});
+$("incomeRange").addEventListener("input",function(){$("income").value=$("incomeRange").value;render();});
+$("marital").addEventListener("change",function(){$("spouseBox").hidden=$("marital").value!=="couple";render();});
+["province","wage","hours","fhsa","rrsp","other","spouse","kidsU6","kids617","firstHome","extra","age65","dtc","dtcChild","caregiver","eligibleDep","boughtHome","northern","volunteer","rent","proptax","tuition","donations","medical","childcare","pensionInc","studentLoan","moving","homeAccess"].forEach(function(id){
+  $(id).addEventListener("input",render); $(id).addEventListener("change",render);
+});
+/* privacy: no autofill retention, one-tap erase of everything entered */
+Array.prototype.forEach.call(document.querySelectorAll("input,select"),function(el){
+  el.setAttribute("autocomplete","off"); el.setAttribute("spellcheck","false");
+});
+$("eraseBtn").addEventListener("click",function(){
+  ["income","wage","fhsa","rrsp","other","spouse","kidsU6","kids617","rent","proptax","tuition","donations","medical","childcare","pensionInc","studentLoan","moving","homeAccess"].forEach(function(id){$(id).value=0;});
+  $("hours").value=37.5; $("incomeRange").value=0; $("extra").value=0;
+  $("province").value="QC"; $("marital").value="single"; $("spouseBox").hidden=true;
+  $("firstHome").checked=false;
+  ["age65","dtc","dtcChild","caregiver","eligibleDep","boughtHome","northern","volunteer"].forEach(function(id){$(id).checked=false;});
+  render();
+  var msg=$("erasedMsg"); msg.textContent=t("erased"); msg.hidden=false;
+});
+document.addEventListener("input",function(e){
+  if(e.target.id!=="eraseBtn")$("erasedMsg").hidden=true;
+});
+setLang("en");
+</script>
+</body>
+</html>
