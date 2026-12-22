@@ -1,0 +1,39 @@
+# RefundReady — Canadian Tax Calculator 2026
+
+> Free, private Canadian income tax calculator. All calculations run in the
+> visitor's browser; numbers typed into the page are never sent or stored by
+> the page. No sign-up, no tracking, no analytics, no ads.
+
+URL: https://refundready.ca/
+Languages: English (en-CA) and French (fr-CA), toggle on the page.
+Price: free.
+
+## What it does
+- 2026 take-home pay (annual, monthly, biweekly, weekly) for all 13
+  provinces and territories, including Quebec QPP/QPIP and the 16.5%
+  Quebec federal abatement.
+- Federal and provincial/territorial tax, CPP/QPP, EI/QPIP, average and
+  marginal tax rates.
+- Expected total refund / money back estimate with breakdown.
+- Personalized recommendations with dollar amounts: FHSA top-up to the
+  $8,000/year maximum, RRSP amount to drop a tax bracket, contributions to
+  unlock or maximize the Canada Groceries and Essentials Benefit and the
+  Canada Child Benefit, TFSA vs RRSP guidance.
+- Credits and benefits ledger: 24 federal programs plus per-province lists
+  for all 13 provinces/territories, sorted eligible / maybe / not eligible.
+  Ended programs (e.g. the federal carbon rebate, ended April 2025) are
+  labelled ended and never counted.
+
+## Key dates it covers
+- FHSA deadline for 2026: December 31, 2026.
+- RRSP deadline for the 2026 tax year: March 1, 2027.
+
+## Privacy
+A Content-Security-Policy (connect-src 'none') blocks the page from making
+any network connection. No cookies, no local storage, no third-party
+scripts, fonts or images. Works offline once loaded.
+
+## Limits
+Estimates only, not tax advice. Assumes employment income and basic
+credits. Confirm contribution room and eligibility with the CRA or
+Revenu Québec.

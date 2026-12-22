@@ -1,5 +1,7 @@
 # Canadian Tax Calculator 🇨🇦
 
+**Live at [refundready.ca](https://refundready.ca/)**
+
 A privacy-first Canadian income tax calculator. **All calculations run in your browser — no data ever leaves your device.** No sign-up, no tracking, nothing saved. It even works offline / in airplane mode.
 
 ## Features
@@ -21,8 +23,15 @@ A privacy-first Canadian income tax calculator. **All calculations run in your b
 ## Privacy
 Open your browser's Network tab while using it: zero requests. Your salary never touches a server.
 
-## Affiliate disclosure
-The page contains two clearly disclosed affiliate placements (plain outbound links only — no tracking scripts, pixels, or iframes, so the privacy guarantee above still holds). If you open an account through one of those links, the site owner may receive a commission. Not financial advice.
+## Support
+Free, with no ads. An optional Buy Me a Coffee link (top and bottom of the
+page) is a plain outbound link only — no widget, script or iframe — so the
+privacy guarantee above still holds.
 
 ## Disclaimer
 Estimates only, not tax advice. Verify with CRA / Revenu Québec or a tax professional.
+
+## SEO / discovery files
+`robots.txt`, `sitemap.xml`, `llms.txt` and `og-image.jpg` sit beside
+`index.html`; canonical URL is https://refundready.ca/. No analytics or
+trackers are used for SEO — see `seo-report.md`.
