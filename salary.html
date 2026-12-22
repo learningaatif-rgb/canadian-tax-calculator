@@ -1,0 +1,811 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Salary Converter Canada 2026 — Hourly to Annual &amp; Take-Home Pay</title>
+<meta name="description" content="Free, private Canadian salary converter 2026: hourly to annual, monthly, biweekly and weekly pay, plus estimated take-home pay in every province. No ads, no sign-up.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f7f5f0">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#161411">
+<script>document.documentElement.setAttribute("data-theme",window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
+<link rel="canonical" href="https://refundready.ca/salary.html">
+<link rel="alternate" hreflang="en-CA" href="https://refundready.ca/salary.html">
+<link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/salary.html">
+<link rel="alternate" hreflang="x-default" href="https://refundready.ca/salary.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RefundReady">
+<meta property="og:title" content="Salary Converter Canada 2026 — Hourly to Annual &amp; Take-Home Pay">
+<meta property="og:description" content="Convert hourly pay to annual, monthly, biweekly and weekly salary, and see estimated 2026 take-home pay by province. Free and private — no ads, no sign-up.">
+<meta property="og:url" content="https://refundready.ca/salary.html">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://refundready.ca/og-image.svg">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="RefundReady — free, private Canadian salary converter for 2026">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salary Converter Canada 2026 — Hourly to Annual &amp; Take-Home Pay">
+<meta name="twitter:description" content="Hourly to annual salary and estimated take-home pay for every Canadian province and territory. Free, private, no sign-up.">
+<meta name="twitter:image" content="https://refundready.ca/og-image.svg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","@id":"https://refundready.ca/salary.html#app","name":"RefundReady — Salary Converter Canada 2026","url":"https://refundready.ca/salary.html","applicationCategory":"FinanceApplication","operatingSystem":"Any (web browser)","browserRequirements":"Requires JavaScript","inLanguage":["en-CA","fr-CA"],"description":"Free, private Canadian salary converter: hourly to annual, monthly, biweekly, weekly and daily pay, with estimated 2026 take-home pay for all 13 provinces and territories.","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"featureList":["Hourly to annual salary conversion","Monthly, biweekly, weekly and daily pay","Estimated 2026 take-home pay by province","English and French","Private: calculations run in the browser, no sign-up, no tracking, no ads"]},
+ {"@type":"FAQPage","@id":"https://refundready.ca/salary.html#faq","inLanguage":"en-CA","mainEntity":[
+  {"@type":"Question","name":"How do I convert hourly pay to an annual salary in Canada?","acceptedAnswer":{"@type":"Answer","text":"Multiply your hourly wage by your hours per week, then by the weeks you work per year. At $25 an hour, 37.5 hours a week for 52 weeks, that is $25 x 37.5 x 52 = $48,750 a year before tax. This converter does that math and also shows monthly, biweekly, weekly and daily amounts."}},
+  {"@type":"Question","name":"Is 37.5 or 40 hours a week standard in Canada?","acceptedAnswer":{"@type":"Answer","text":"Both are common. Many office and public-sector jobs use 37.5 hours a week (7.5 hours a day with an unpaid lunch), while trades, retail and many full-time roles use 40. The difference matters: at $25 an hour, 37.5 hours a week is $48,750 a year and 40 hours is $52,000. Check your offer letter, then set the hours field to match."}},
+  {"@type":"Question","name":"How accurate is the take-home pay estimate?","acceptedAnswer":{"@type":"Answer","text":"It is an estimate using 2026 federal and provincial brackets, basic personal amounts, the Canada employment amount, CPP or QPP, EI and QPIP in Quebec, Ontario surtax and health premium, and the 16.5% Quebec federal abatement. It assumes employment income with basic credits only and no RRSP or FHSA deduction. Your actual paycheque depends on your TD1 claims, deductions, benefits and employer withholding."}},
+  {"@type":"Question","name":"Is my salary sent anywhere or stored?","acceptedAnswer":{"@type":"Answer","text":"No. Every calculation runs in your browser, and a Content-Security-Policy blocks the page from making any network connection at all. No sign-up, no tracking, no analytics, no ads. The numbers you type are never sent or stored by this page."}}
+ ]}
+]}
+</script>
+<style>
+:root{
+  --paper:#f7f5f0; --sheet:#fffdf8; --ink:#191713; --ink2:#4c473e; --muted:#716a5e;
+  --line:#d8d2c4; --line-strong:#191713; --red:#d80621; --red-ink:#b0051a;
+  --field:#fffdf8; --wash:#efeadf; --focus:#d80621;
+  --radius:3px;
+  --serif:Georgia,"Iowan Old Style","Times New Roman",Times,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root{color-scheme:light}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]){color-scheme:dark;--paper:#161411;--sheet:#1d1a16;--ink:#f0eadd;--ink2:#c9c2b2;--muted:#a39a89;--line:#3b362d;--line-strong:#f0eadd;--red:#ff5142;--red-ink:#ff7a6e;--field:#161411;--wash:#26221c;--focus:#ff5142;}
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);transition:background-color .25s ease,color .25s ease;font-family:var(--sans);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+::selection{background:var(--red);color:#fff}
+button,select,input{min-height:42px;font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+.num,td:last-child,.paygrid b,.rate b,.brow .tax,.brow .rng{font-variant-numeric:tabular-nums lining-nums}
+
+/* ---------- masthead: newspaper nameplate, not a hero card ---------- */
+.masthead{border-top:6px solid var(--line-strong);margin-top:18px;padding-top:10px}
+.mast-rule{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  border-bottom:1px solid var(--line-strong);padding-bottom:8px}
+.badge{font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.badge::before{content:"";display:inline-block;width:9px;height:9px;background:var(--red);margin-right:9px}
+.lang{display:flex;gap:2px;flex:none}
+.lang button{border:1px solid transparent;background:none;cursor:pointer;padding:6px 10px;min-height:38px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--muted);border-radius:var(--radius)}
+.lang button:hover{color:var(--ink)}
+.lang button.on{color:var(--ink);border-color:var(--line-strong);box-shadow:inset 0 -3px 0 var(--red)}
+.mast-tools{display:flex;align-items:center;gap:10px;flex:none}
+.theme-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);
+  background:transparent;color:var(--ink);cursor:pointer;padding:6px 12px;min-height:38px;
+  font-size:13px;font-weight:700;letter-spacing:.08em;border-radius:var(--radius)}
+.theme-btn:hover{background:var(--wash)}
+.theme-btn svg{flex:none;color:var(--red)}
+.theme-btn .icon-sun{display:none}
+:root[data-theme="dark"] .theme-btn .icon-sun{display:block}
+:root[data-theme="dark"] .theme-btn .icon-moon{display:none}
+.theme-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media(max-width:560px){.badge{font-size:10.5px;letter-spacing:.1em}.theme-btn{padding:6px 9px}.mast-tools{gap:6px}.lang button{padding:6px 7px}}
+.mast-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(240px,1fr);gap:28px;
+  padding:26px 0 24px;border-bottom:3px double var(--line-strong)}
+@media(max-width:760px){.mast-grid{grid-template-columns:1fr;gap:18px;padding:20px 0}}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(32px,5.2vw,54px);line-height:1.04;
+  letter-spacing:-.015em;margin:0 0 14px;max-width:15ch;text-wrap:balance}
+.lede{margin:0;font-size:17px;line-height:1.55;color:var(--ink2);max-width:56ch}
+.privacy-note{border-left:1px solid var(--line-strong);padding-left:20px;align-self:start}
+@media(max-width:760px){.privacy-note{border-left:0;border-top:1px solid var(--line);padding:16px 0 0}}
+.privacy-pill{display:flex;gap:9px;align-items:flex-start;font-weight:700;font-size:15px;line-height:1.4}
+.privacy-pill svg{flex:none;margin-top:2px;color:var(--red)}
+.trust{list-style:none;margin:12px 0 0;padding:0;font-size:13.5px;color:var(--ink2)}
+.trust li{padding:5px 0;border-top:1px dotted var(--line);display:flex;justify-content:space-between;gap:10px}
+.trust li::after{content:"—";color:var(--red);font-weight:700}
+
+/* ---------- layout ---------- */
+.grid{display:grid;grid-template-columns:372px minmax(0,1fr);gap:0;margin-top:0;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;padding:26px 0}
+.form-card{padding-right:32px;border-right:1px solid var(--line)}
+.results-col{padding-left:32px;min-width:0}
+@media(max-width:900px){
+  .form-card{padding-right:0;border-right:0;border-bottom:1px solid var(--line-strong)}
+  .results-col{padding-left:0}
+}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.eyebrow .no{color:var(--red);font-family:var(--mono);letter-spacing:0;margin-right:8px}
+.card h2{font-family:var(--serif);font-size:24px;font-weight:700;letter-spacing:-.01em;margin:0 0 6px;line-height:1.15}
+.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 8px;line-height:1.55;max-width:62ch}
+
+/* ---------- form: government-form fields ---------- */
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin:20px 0 7px}
+.hint{font-weight:400;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12.5px}
+select,input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--ink2);border-radius:var(--radius);
+  background:var(--field);font-size:16px;font-variant-numeric:tabular-nums;transition:border-color .12s,box-shadow .12s}
+select:hover,input[type=number]:hover{border-color:var(--ink)}
+select:focus,input:focus{outline:none;border-color:var(--focus);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--focus)}
+input:invalid{border-color:var(--red);border-style:dashed}
+.money{position:relative}
+.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:700;pointer-events:none}
+.money input{padding-left:28px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:42px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-9px;
+  background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius)}
+input[type=range]::-webkit-slider-thumb:hover{border-color:var(--red);background:var(--red)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink2)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--sheet);border:2px solid var(--ink);border-radius:var(--radius)}
+input[type=range]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.seg{display:flex;border:1px solid var(--ink2);border-radius:var(--radius);overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;padding:9px 6px;cursor:pointer;font-weight:600;font-size:14px;min-height:42px}
+.seg button+button{border-left:1px solid var(--ink2)}
+.seg button:hover{background:var(--wash)}
+.seg button.on{background:var(--ink);color:var(--paper)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+details{margin-top:24px;border-top:1px solid var(--line-strong)}
+summary{cursor:pointer;font-weight:700;font-size:13px;letter-spacing:.09em;text-transform:uppercase;
+  padding:14px 0 4px;min-height:44px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;font-family:var(--mono);color:var(--red);font-size:16px}
+details[open ] summary::after{content:"–"}
+.check{display:flex;gap:11px;align-items:flex-start;font-weight:600;font-size:14.5px;letter-spacing:0;
+  text-transform:none;margin:20px 0 0;cursor:pointer;line-height:1.4}
+.check input{width:21px;height:21px;flex:none;margin:1px 0 0;accent-color:var(--red);cursor:pointer}
+
+/* ---------- results: the pay stub ---------- */
+.stub{background:var(--sheet);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:24px 26px 26px;margin-top:26px;position:relative}
+.stub::before{content:"";position:absolute;left:0;right:0;top:5px;border-top:1px dotted var(--line)}
+@media(max-width:560px){.stub{padding:20px 16px 22px}}
+.stub-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;
+  border-bottom:1px solid var(--line-strong);padding-bottom:10px;margin-bottom:18px}
+.stub-head .eyebrow{margin:0}
+.stub-head .boxno{font-family:var(--mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.takehome .amt{font-family:var(--serif);font-size:clamp(52px,8.5vw,84px);font-weight:700;
+  letter-spacing:-.03em;line-height:.98;font-variant-numeric:tabular-nums lining-nums}
+.takehome .per{color:var(--ink2);font-size:14.5px;margin-top:8px}
+.zero-note{border:1px dashed var(--red);color:var(--red-ink);padding:10px 12px;font-size:14px;
+  margin:14px 0 0;border-radius:var(--radius);max-width:52ch}
+.paygrid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line)}
+.paygrid div{padding:12px 14px 12px 0}
+.paygrid div+div{border-left:1px solid var(--line);padding-left:14px}
+.paygrid span{display:block;font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.13em}
+.paygrid b{display:block;font-family:var(--serif);font-size:clamp(19px,3vw,26px);font-weight:700;margin-top:2px}
+.stack{display:flex;height:14px;border:1px solid var(--line-strong);border-radius:0;overflow:hidden;margin:22px 0 9px;background:var(--wash)}
+.stack i{display:block;height:100%;transition:width .35s ease}
+.legend{display:flex;flex-wrap:wrap;gap:5px 18px;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.legend i{display:inline-block;width:9px;height:9px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+td{padding:9px 2px;border-bottom:1px dotted var(--line)}
+td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+tr.total td{border-bottom:0;border-top:2px solid var(--line-strong);font-weight:800;padding-top:11px}
+tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
+.rates{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:22px;border-top:1px solid var(--line-strong)}
+.rate{padding:14px 18px 2px 0}
+.rate+.rate{border-left:1px solid var(--line);padding-left:18px}
+.rate b{font-family:var(--serif);font-size:34px;font-weight:700;display:block;line-height:1.05}
+.rate span{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:4px;max-width:30ch}
+@media(max-width:480px){.rates{grid-template-columns:1fr 1fr}.rate b{font-size:27px}}
+
+/* brackets as ledger rows */
+.brackets{margin-top:26px;border-top:1px solid var(--line-strong);padding-top:16px}
+.brackets h2{font-size:19px}
+.brow{display:grid;grid-template-columns:150px 1fr 92px;gap:14px;align-items:center;font-size:13px;
+  padding:7px 0;border-bottom:1px dotted var(--line)}
+.brow:last-child{border-bottom:0}
+.brow .bar{height:9px;background:var(--wash);border:1px solid var(--line);overflow:hidden}
+.brow .bar i{display:block;height:100%;background:var(--ink);transition:width .35s ease}
+.brow .tax{text-align:right;font-weight:700}
+.brow.dim{opacity:.42}
+.brow .rng{color:var(--muted);font-size:12px}
+@media(max-width:560px){.brow{grid-template-columns:112px 1fr 76px;gap:9px}}
+
+/* ---------- recommendations: ledger / margin entries ---------- */
+.recs{padding-top:30px}
+.rec-list{counter-reset:rec;border-top:2px solid var(--line-strong);margin-top:14px}
+.rec{counter-increment:rec;position:relative;padding:20px 0 20px 56px;border-bottom:1px solid var(--line)}
+.rec::before{content:counter(rec,decimal-leading-zero);position:absolute;left:0;top:22px;
+  font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
+.rec.best::before{color:var(--red)}
+@media(max-width:560px){.rec{padding-left:42px}}
+.rec .tag{display:block;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:6px}
+.rec.best .tag{color:var(--red-ink)}
+.rec h3{font-family:var(--serif);margin:0 0 7px;font-size:clamp(19px,2.6vw,23px);line-height:1.28;
+  font-weight:700;letter-spacing:-.01em;max-width:34ch;text-wrap:balance}
+.rec p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.6;max-width:64ch}
+.rec .impact{color:var(--red-ink);white-space:nowrap}
+.rec .apply{margin-top:14px;border:1px solid var(--line-strong);background:var(--ink);color:var(--paper);
+  font-weight:700;font-size:14px;padding:10px 18px;border-radius:var(--radius);cursor:pointer;min-height:44px;
+  transition:background .12s,transform .06s}
+.rec .apply:hover{background:var(--red);border-color:var(--red);color:#fff}
+.rec .apply:active{transform:translateY(1px)}
+.rec .apply:focus-visible,.erase:focus-visible,.lang button:focus-visible,.seg button:focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px}
+.rec .deadline{font-family:var(--mono);font-size:12px;color:var(--ink2);margin-top:12px}
+.rec .deadline::before{content:"▸ ";color:var(--red)}
+
+.whatif{margin-top:26px;border:1px solid var(--line-strong);border-radius:var(--radius);
+  background:var(--sheet);padding:18px 20px 20px}
+.whatif label{margin-top:0}
+.whatif output{font-family:var(--serif);font-weight:700;font-size:30px;display:block;line-height:1.1;
+  font-variant-numeric:tabular-nums}
+.whatif p{margin:7px 0 0;font-size:14.5px;color:var(--ink2);line-height:1.6;max-width:62ch}
+.whatif p b{color:var(--red-ink)}
+
+
+/* ---------- support / buy me a coffee: slim bar under the masthead + quiet ledger row near the footer ---------- */
+.donate-top{display:flex;justify-content:space-between;align-items:center;gap:20px;
+  padding:12px 0;border-bottom:1px solid var(--line)}
+.donate-top p{margin:0;font-size:14px;line-height:1.55;color:var(--ink2);max-width:68ch}
+.donate-top p::before{content:"";display:inline-block;width:8px;height:8px;background:var(--red);margin-right:9px}
+.donate-top .donate-btn{padding:8px 16px;font-size:14px;min-height:42px;flex:none}
+.donate{border-top:3px double var(--line-strong);margin-top:14px;padding:26px 0 8px}
+.donate-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.donate-body{margin:0;color:var(--ink2);font-size:15.5px;line-height:1.65;max-width:62ch}
+.donate-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line-strong);
+  background:transparent;color:var(--ink);font-weight:700;font-size:15px;padding:12px 20px;
+  border-radius:var(--radius);text-decoration:none;white-space:nowrap;min-height:48px}
+.donate-btn svg{flex:none;color:var(--red)}
+.donate-btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.donate-btn:hover svg{color:#fff}
+.donate-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.donate-note{font-size:12.5px;color:var(--muted);line-height:1.6;margin:16px 0 0;
+  border-top:1px dotted var(--line);padding-top:10px;max-width:92ch}
+@media(max-width:560px){.donate-row{grid-template-columns:1fr;gap:16px}.donate-btn{justify-content:center;width:100%}.donate-top{flex-direction:column;align-items:stretch;gap:10px;padding:14px 0}}
+
+/* ---------- credits ledger ---------- */
+.credits{border-top:3px double var(--line-strong);margin-top:14px;padding-top:26px}
+.cred-total{border:1px solid var(--line-strong);background:var(--sheet);border-radius:var(--radius);padding:18px 20px;margin:16px 0 8px}
+.cred-total .big{font-family:var(--serif);font-size:clamp(34px,6vw,52px);font-weight:700;line-height:1.02;font-variant-numeric:tabular-nums}
+.cred-total p{margin:8px 0 0;color:var(--ink2);font-size:14.5px;line-height:1.6;max-width:72ch}
+.cred-total p b{color:var(--red-ink)}
+.cred-group{font-family:var(--serif);font-size:20px;margin:26px 0 4px}
+.cred-row{display:grid;grid-template-columns:104px minmax(0,1fr) 118px;gap:14px;padding:11px 0;border-bottom:1px dotted var(--line);align-items:start}
+.cred-row .st{font-size:10.5px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;padding-top:3px}
+.cred-row .st.yes{color:var(--red-ink)} .cred-row .st.maybe{color:var(--ink2)} .cred-row .st.no,.cred-row .st.ended{color:var(--muted)}
+.cred-row h4{margin:0;font-size:15.5px;line-height:1.35}
+.cred-row p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.55;max-width:68ch}
+.cred-row .amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cred-row .amt small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+@media(max-width:560px){.cred-row{grid-template-columns:78px minmax(0,1fr) 92px;gap:9px}.cred-row h4{font-size:14.5px}}
+.cred-showing{font-size:13.5px;color:var(--ink2);margin:16px 0 4px;line-height:1.6}
+.cred-showing b{color:var(--red-ink)}
+.cred-empty{color:var(--muted);font-size:14px;padding:10px 0;border-bottom:1px dotted var(--line)}
+/* three dropdown sections: eligible (open) / maybe / not eligible (closed).
+   The <details> elements are static in the page and only their contents are
+   re-rendered, so a section the reader opened stays open while they type. */
+.cred-acc{margin-top:14px;border:1px solid var(--line-strong);background:var(--sheet);
+  border-radius:var(--radius);padding:0 18px 10px}
+.cred-acc-yes{border-top:4px solid var(--red)}
+.cred-acc-maybe{background:transparent}
+.cred-acc-no{background:var(--wash)}
+.cred-acc summary{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;
+  padding:16px 0 12px;text-transform:none;letter-spacing:0;font-size:16px}
+.cred-acc summary:hover .acc-title{color:var(--red-ink)}
+.cred-acc summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.cred-acc summary::after{float:none;margin-left:auto;font-size:20px;line-height:1}
+.acc-title{font-family:var(--serif);font-size:21px;font-weight:700;line-height:1.2}
+.acc-count{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--muted)}
+.acc-meta{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cred-acc-yes .acc-meta{color:var(--red-ink)}
+.cred-acc-maybe .acc-meta{color:var(--ink2);font-weight:700;font-size:14px}
+.cred-acc-no .acc-meta,.cred-acc-no .acc-title{color:var(--ink2)}
+.acc-action{font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.cred-acc .acc-hide{display:none}
+.cred-acc[open ] .acc-hide{display:inline}
+.cred-acc[open ] .acc-show{display:none}
+.cred-acc .cred-group{font-size:16px;margin:14px 0 2px}
+.cred-acc-intro{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:2px 0 6px;max-width:72ch}
+.cred-acc-intro b{color:var(--red-ink)}
+/* inside the eligible / maybe sections the heading already gives the status,
+   so rows drop the status column and read as a clean two-column ledger */
+.cred-row.plain{grid-template-columns:minmax(0,1fr) 118px}
+.cred-row p strong{color:var(--ink2)}
+@media(max-width:560px){
+  .cred-acc{padding:0 12px 8px}
+  .acc-title{font-size:19px}
+  .acc-action{display:none}
+  .cred-row.plain{grid-template-columns:minmax(0,1fr) 92px}
+}
+
+/* ---------- expected refund / money back ---------- */
+.refund-sec{padding-top:30px}
+.refund-box{border:1px solid var(--line-strong);border-top:6px solid var(--red);background:var(--sheet);
+  border-radius:var(--radius);padding:22px 24px 20px;margin-top:14px}
+@media(max-width:560px){.refund-box{padding:18px 16px 16px}}
+.refund-box .big{font-family:var(--serif);font-size:clamp(44px,7vw,68px);font-weight:700;line-height:1.02;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
+.refund-monthly{color:var(--ink2);font-size:14.5px;margin:8px 0 0}
+.refund-monthly b{color:var(--red-ink)}
+.refund-rows{margin-top:18px;border-top:1px solid var(--line-strong)}
+.refund-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:10px 0;
+  border-bottom:1px dotted var(--line);align-items:baseline}
+.refund-row .lbl{font-weight:600;font-size:14.5px;line-height:1.45}
+.refund-row .hint2{display:block;font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.5;margin-top:2px}
+.refund-row .val{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.refund-row.subtotal{border-bottom:1px solid var(--line-strong)}
+.refund-row.total{border-bottom:0;border-top:2px solid var(--line-strong);font-size:16.5px;padding-top:12px}
+.refund-row.total .val{color:var(--red-ink);font-size:19px}
+.refund-note{font-size:13px;color:var(--muted);line-height:1.65;margin:14px 0 0;max-width:72ch}
+.refund-note strong{color:var(--ink2)}
+/* ---------- privacy: numbered clauses ---------- */
+.priv{border-top:3px double var(--line-strong);margin-top:14px;padding-top:26px}
+.privlist{list-style:none;counter-reset:priv;margin:16px 0 0;padding:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+@media(max-width:680px){.privlist{grid-template-columns:1fr}}
+.privlist li{counter-increment:priv;position:relative;padding:13px 0 13px 44px;
+  border-top:1px dotted var(--line);font-size:14.5px;line-height:1.6;color:var(--ink2)}
+.privlist li::before{content:counter(priv,decimal-leading-zero);position:absolute;left:0;top:15px;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--red)}
+.privlist strong{color:var(--ink)}
+.verify{margin-top:20px;border-left:3px solid var(--red);padding:4px 0 4px 16px;
+  font-size:14.5px;line-height:1.65;color:var(--ink2);max-width:78ch}
+.verify strong{color:var(--ink)}
+.erase-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:22px}
+.erase{border:1px solid var(--red);background:transparent;color:var(--red-ink);font-weight:700;
+  padding:11px 20px;border-radius:var(--radius);cursor:pointer;min-height:46px;transition:background .12s,color .12s}
+.erase:hover{background:var(--red);color:#fff}
+.erase:active{transform:translateY(1px)}
+.erased-msg{font-weight:700;font-size:14px}
+.erased-msg::before{content:"✓ ";color:var(--red)}
+
+/* ---------- footer small print ---------- */
+.foot{margin-top:34px;border-top:1px solid var(--line-strong);padding-top:18px;
+  color:var(--muted);font-size:13px;line-height:1.65}
+.disc{columns:2;column-gap:40px}
+@media(max-width:680px){.disc{columns:1}}
+.disc strong{color:var(--ink)}
+.foot h3{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink);margin:22px 0 8px}
+.foot a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);
+  text-underline-offset:3px;padding:5px 0;display:inline-block}
+.foot a:hover{color:var(--red-ink)}
+.foot p{max-width:92ch;font-variant-numeric:tabular-nums}
+
+@media print{
+  body{background:#fff;color:#191713}.lang,.theme-btn,.erase-row,input[type=range],.donate-top,.donate{display:none!important}
+  .wrap{max-width:none}.stub{border-color:#000}
+}
+
+.faq details{border-top:1px solid var(--line);padding:14px 0}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35}
+.faq summary:hover{color:var(--red-ink)}
+.faq details p{margin:10px 0 2px;color:var(--ink2);max-width:72ch}
+
+.navlink{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink);
+ text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:4px;padding:8px 0}
+.navlink:hover{color:var(--red-ink)}
+.conv td:first-child{color:var(--ink2)}
+.conv tr.hl td{background:var(--wash)}
+.assump{font-size:13px;color:var(--muted);line-height:1.6;margin-top:12px;max-width:64ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead">
+  <div class="mast-rule">
+    <span class="badge" data-i="badge">2026 · All provinces &amp; territories</span>
+    <div class="mast-tools">
+      <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg class="icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        <svg class="icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="themeLabel">Dark</span>
+      </button>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button id="langEn" class="on" type="button">EN</button>
+        <button id="langFr" type="button">FR</button>
+      </div>
+    </div>
+  </div>
+  <div class="mast-grid">
+    <div>
+      <h1 data-i="title">Salary converter — hourly to annual, and what you keep</h1>
+      <p class="lede" data-i="subtitle">Turn an hourly wage into annual, monthly, biweekly and weekly pay — then see your estimated 2026 take-home pay in your province.</p>
+      <a class="navlink" href="/" data-i="backLink">← Canadian Tax Calculator: refund, FHSA/RRSP moves &amp; credits</a>
+    </div>
+    <aside class="privacy-note">
+      <span class="privacy-pill">
+        <svg width="15" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>
+        <span data-i="privacyPill">Private — your numbers are never sent or stored by this page</span>
+      </span>
+      <ul class="trust">
+        <li data-i="trust1">No sign-up</li><li data-i="trust2">No tracking</li>
+        <li data-i="trust3">Not stored by this page</li><li data-i="trust4">Works offline once loaded</li>
+      </ul>
+    </aside>
+  </div>
+</header>
+
+<aside class="donate-top" aria-label="Support this free tool">
+  <p data-i="donateTopText">Free, private, no ads — if this converter helps you, you can keep it running with a coffee.</p>
+  <a class="donate-btn" href="https://buymeacoffee.com/incometax" target="_blank" rel="noopener noreferrer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5c0 1-1 1.2-1 2.2M11.5 3.5c0 1-1 1.2-1 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    <span data-i="donateBtn">Buy me a coffee →</span>
+  </a>
+</aside>
+
+<div class="grid">
+  <section class="card form-card" aria-label="Inputs">
+    <p class="eyebrow"><span class="no">01</span><span data-i="formEyebrow">Your pay</span></p>
+    <h2 data-i="formTitle">What are you paid?</h2>
+    <p class="sub" data-i="formSub">Enter any one amount — hourly, annual, monthly, biweekly, weekly or daily. Everything else converts instantly, in your browser only.</p>
+
+    <label for="amount" data-i="amountLabel">Pay amount</label>
+    <div class="money"><span>$</span><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="25" autocomplete="off"></div>
+
+    <label for="period" data-i="periodLabel">Paid</label>
+    <select id="period" autocomplete="off">
+      <option value="hourly" selected data-i="perHourly">Per hour</option>
+      <option value="annual" data-i="perAnnual">Per year (annual salary)</option>
+      <option value="monthly" data-i="perMonthly">Per month</option>
+      <option value="biweekly" data-i="perBiweekly">Every 2 weeks (biweekly)</option>
+      <option value="weekly" data-i="perWeekly">Per week</option>
+      <option value="daily" data-i="perDaily">Per day</option>
+    </select>
+
+    <div class="row2">
+      <div>
+        <label for="hours" data-i="hoursLabel">Hours / week</label>
+        <input id="hours" type="number" inputmode="decimal" min="0" max="100" step="any" value="37.5" autocomplete="off">
+      </div>
+      <div>
+        <label for="weeks" data-i="weeksLabel">Weeks / year</label>
+        <input id="weeks" type="number" inputmode="decimal" min="0" max="53" step="any" value="52" autocomplete="off">
+      </div>
+    </div>
+
+    <label for="province" data-i="provLabel">Province / territory of residence</label>
+    <select id="province" autocomplete="off"></select>
+    <p class="assump" data-i="assump">Daily pay assumes a 5-day work week. Take-home assumes employment income, basic credits only, no RRSP/FHSA deduction — the same engine as the main tax calculator.</p>
+
+    <div class="erase-row">
+      <button type="button" class="erase" id="eraseBtn" data-i="erase">Erase everything I entered</button>
+      <span class="erased-msg" id="erasedMsg" role="status" hidden></span>
+    </div>
+  </section>
+
+  <section class="card results-col" aria-label="Results">
+    <p class="eyebrow"><span class="no">02</span><span data-i="stubEyebrow">Statement of pay</span></p>
+    <h2 data-i="resultsTitle">Gross pay, every way you slice it</h2>
+    <div class="stub">
+      <div class="stub-head"><p class="eyebrow" data-i="grossEyebrow">Gross conversions</p><span class="boxno" id="formula"></span></div>
+      <table class="conv"><tbody id="convBody"></tbody></table>
+    </div>
+    <div class="stub">
+      <div class="stub-head"><p class="eyebrow" data-i="netEyebrow">Estimated take-home pay · 2026</p><span class="boxno" id="provName"></span></div>
+      <div class="takehome"><div class="amt" id="netAnnual">$0</div><div class="per" data-i="netPer">take-home per year, after tax, CPP/QPP, EI and QPIP</div></div>
+      <div class="paygrid">
+        <div><span data-i="monthly">Monthly</span><b id="netMonthly">$0</b></div>
+        <div><span data-i="biweekly">Biweekly</span><b id="netBiweekly">$0</b></div>
+        <div><span data-i="weekly">Weekly</span><b id="netWeekly">$0</b></div>
+      </div>
+      <table><tbody id="taxBody"></tbody></table>
+      <div class="rates">
+        <div class="rate"><b id="effRate">0%</b><span data-i="effLabel">Effective rate — tax and payroll deductions as a share of gross pay</span></div>
+        <div class="rate"><b id="keepRate">0%</b><span data-i="keepLabel">Share of every dollar you keep</span></div>
+      </div>
+      <p class="assump"><span data-i="netNote">Want the refund picture, FHSA/RRSP moves and credits too?</span> <a class="navlink" href="/" data-i="netLink">Open the full tax calculator →</a></p>
+    </div>
+  </section>
+</div>
+
+<section class="card faq" aria-label="About this converter">
+  <p class="eyebrow"><span class="no">03</span><span data-i="faqEyebrow">Questions, answered</span></p>
+  <h2 data-i="faqTitle">Salary converter Canada 2026 — common questions</h2>
+  <p class="sub" data-i="faqSub">Hourly to annual math, 37.5 vs 40 hours, and how the take-home estimate works.</p>
+  <details><summary data-i="faqQ1">How do I convert hourly pay to an annual salary?</summary><p data-i="faqA1">Multiply your hourly wage by your hours per week, then by the weeks you work per year. At $25 an hour, 37.5 hours a week for 52 weeks: $25 × 37.5 × 52 = $48,750 a year before tax. Monthly is annual ÷ 12, biweekly is annual ÷ 26, weekly is annual ÷ 52.</p></details>
+  <details><summary data-i="faqQ2">Is 37.5 or 40 hours a week standard in Canada?</summary><p data-i="faqA2">Both are common. Many office and public-sector jobs use 37.5 hours a week (7.5 hours a day, unpaid lunch); trades, retail and many full-time roles use 40. At $25 an hour that is $48,750 vs $52,000 a year — check your offer letter and set the hours field to match.</p></details>
+  <details><summary data-i="faqQ3">How accurate is the take-home estimate?</summary><p data-i="faqA3">It uses 2026 federal and provincial brackets, basic personal amounts, the Canada employment amount, CPP/QPP, EI, QPIP in Quebec, Ontario surtax and health premium, and the 16.5% Quebec federal abatement — the same engine as the main calculator. It assumes employment income with basic credits only. Your real paycheque depends on TD1 claims, deductions, benefits and employer withholding. Estimate only, not tax advice.</p></details>
+  <details><summary data-i="faqQ4">Is my salary sent anywhere or stored?</summary><p data-i="faqA4">No. All calculations run in your browser and a Content-Security-Policy blocks this page from making any network connection. No sign-up, no tracking, no analytics, no ads. The numbers you type are never sent or stored by this page; like any website, the host sees a normal page visit and your browser may keep it in history.</p></details>
+</section>
+
+<section class="card donate" aria-label="Support this free tool">
+  <p class="eyebrow"><span class="no">04</span><span data-i="donateEyebrow">Support this free tool</span></p>
+  <div class="donate-row">
+    <div>
+      <h2 data-i="donateTitle">Buy me a coffee</h2>
+      <p class="donate-body" data-i="donateBody">This converter is free, does not track you, and never sends or stores the numbers you type. If it helped you compare a job offer or plan a budget, you can buy me a coffee. No pressure: it stays free either way.</p>
+    </div>
+    <a class="donate-btn" href="https://buymeacoffee.com/incometax" target="_blank" rel="noopener noreferrer">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5h-3a5 5 0 0 1-5-5V9Z" stroke="currentColor" stroke-width="1.8"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 3.5c0 1-1 1.2-1 2.2M11.5 3.5c0 1-1 1.2-1 2.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span data-i="donateBtn">Buy me a coffee →</span>
+    </a>
+  </div>
+  <p class="donate-note" data-i="donateNote">Optional, one-time support via Buy Me a Coffee (opens in a new tab). A personal tip, not a charitable donation — not tax-deductible, no tax receipt. Buy Me a Coffee sees a normal visit when you tap it, but none of your numbers.</p>
+</section>
+
+<footer class="foot">
+  <div class="disc">
+    <strong data-i="discTitle">Estimate only — not tax advice.</strong>
+    <span data-i="disc">Conversions assume the hours and weeks you enter and a 5-day week for daily pay. Take-home uses 2026 federal and provincial/territorial brackets, basic personal amounts, the Canada employment amount, CPP/QPP, EI and QPIP rates, Ontario surtax &amp; health premium, and the 16.5% Quebec federal abatement, with basic credits only and no RRSP/FHSA deduction. It does not include pension adjustments, capital gains, dividends, self-employment, benefits or employer deductions. Confirm with the CRA, Revenu Québec or a tax professional.</span>
+  </div>
+  <h3 data-i="moreTitle">More free tools</h3>
+  <div><a href="/" data-i="moreLink">Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves &amp; credits</a></div>
+</footer>
+</div>
+
+<script>
+"use strict";
+/* Tax engine copied verbatim from index.html (2026 parameters) so
+   take-home numbers match the main calculator exactly. */
+var FED = { brackets:[[58523,.14],[117045,.205],[181440,.26],[258482,.29],[Infinity,.33]],
+            bpa:16452, bpaMin:14829, bpaLo:181440, bpaHi:258482, employment:1501 };
+var PROV = {
+ QC:{name:"Quebec", fr:"Québec", bpa:18952, br:[[54345,.14],[108680,.19],[132245,.24],[Infinity,.2575]]},
+ ON:{name:"Ontario", fr:"Ontario", bpa:12989, br:[[53891,.0505],[107785,.0915],[150000,.1116],[220000,.1216],[Infinity,.1316]]},
+ BC:{name:"British Columbia", fr:"Colombie-Britannique", bpa:13216, br:[[50363,.056],[100728,.077],[115648,.105],[140430,.1229],[190405,.147],[265545,.168],[Infinity,.205]]},
+ AB:{name:"Alberta", fr:"Alberta", bpa:22769, br:[[61200,.08],[154259,.10],[185111,.12],[246813,.13],[370220,.14],[Infinity,.15]]},
+ MB:{name:"Manitoba", fr:"Manitoba", bpa:15780, br:[[47000,.108],[100000,.1275],[Infinity,.174]]},
+ SK:{name:"Saskatchewan", fr:"Saskatchewan", bpa:20381, br:[[54532,.105],[155805,.125],[Infinity,.145]]},
+ NS:{name:"Nova Scotia", fr:"Nouvelle-Écosse", bpa:11932, br:[[30995,.0879],[61991,.1495],[97417,.1667],[157124,.175],[Infinity,.21]]},
+ NB:{name:"New Brunswick", fr:"Nouveau-Brunswick", bpa:13664, br:[[52333,.094],[104666,.14],[193861,.16],[Infinity,.195]]},
+ NL:{name:"Newfoundland and Labrador", fr:"Terre-Neuve-et-Labrador", bpa:13094, br:[[44678,.087],[89354,.145],[159528,.158],[223340,.178],[285319,.198],[570638,.208],[1141275,.213],[Infinity,.218]]},
+ PE:{name:"Prince Edward Island", fr:"Île-du-Prince-Édouard", bpa:15000, br:[[33928,.095],[65820,.1347],[106890,.166],[142520,.1762],[200000,.19],[Infinity,.20]]},
+ YT:{name:"Yukon", fr:"Yukon", bpa:16452, br:[[58523,.064],[117045,.09],[181440,.109],[500000,.128],[Infinity,.15]]},
+ NT:{name:"Northwest Territories", fr:"Territoires du Nord-Ouest", bpa:18198, br:[[53003,.059],[106009,.086],[172346,.122],[Infinity,.1405]]},
+ NU:{name:"Nunavut", fr:"Nunavut", bpa:19659, br:[[55801,.04],[111602,.07],[181439,.09],[Infinity,.115]]}
+};
+var ORDER=["QC","ON","BC","AB","MB","SK","NS","NB","NL","PE","YT","NT","NU"];
+
+/* ---------- tax engine ---------- */
+function bracketTax(income,br){var tax=0,prev=0;for(var i=0;i<br.length;i++){var cap=br[i][0],rate=br[i][1];
+  if(income>prev){tax+=(Math.min(income,cap)-prev)*rate;prev=cap;}else break;}return tax;}
+function payroll(gross,prov){
+  var qc=prov==="QC";
+  var pensionable=Math.max(0,Math.min(gross,74600)-3500);
+  var cpp=pensionable*(qc?0.063:0.0595);
+  var cpp2=Math.max(0,Math.min(gross,85000)-74600)*0.04;
+  var base=pensionable*(qc?0.053:0.0495);            /* credit portion */
+  var enhanced=pensionable*0.01+cpp2;                 /* deductible portion */
+  var ei=Math.min(gross,68900)*(qc?0.0130:0.0163);
+  var qpip=qc?Math.min(gross,103000)*0.0043:0;
+  return {cpp:cpp,cpp2:cpp2,base:base,enhanced:enhanced,ei:ei,qpip:qpip,qc:qc};
+}
+function ontarioHealth(taxable){
+  if(taxable<=20000)return 0;
+  if(taxable<=36000)return Math.min(300,(taxable-20000)*0.06);
+  if(taxable<=48000)return Math.min(450,300+(taxable-36000)*0.06);
+  if(taxable<=72000)return Math.min(600,450+(taxable-48000)*0.25);
+  if(taxable<=200000)return Math.min(750,600+(taxable-72000)*0.25);
+  return Math.min(900,750+(taxable-200000)*0.25);
+}
+var DTC_PROV={QC:4208,ON:10494,BC:9913,AB:17563,MB:6180,SK:14266,NS:7341,NB:10210,NL:7549,PE:6890,YT:10341,NT:14758,NU:16733};
+function tuitionRate(prov){ /* provincial tuition credit rate on new tuition */
+  if(prov==="ON"||prov==="AB"||prov==="SK")return 0;
+  if(prov==="QC")return 0.08;
+  return PROV[prov].br[0][1];
+}
+function childcareDed(inp){ /* federal deduction caps: $8,000 under 7, $5,000 age 7-16, $11,000 DTC child */
+  var paid=Math.max(0,inp.childcare||0), kids=(inp.u6||0)+(inp.k617||0);
+  if(!kids)return paid;
+  var cap=8000*(inp.u6||0)+5000*(inp.k617||0);
+  if(inp.dtcChild)cap=Math.max(cap,11000);
+  return Math.min(paid,cap);
+}
+function qcChildcareAmt(inp,afni){ /* Revenu Quebec Schedule C: rate table + expense caps */
+  var paid=Math.max(0,inp.childcare||0); if(!paid)return 0;
+  var kids=(inp.u6||0)+(inp.k617||0), cap=paid;
+  if(kids){cap=12525*(inp.u6||0)+6305*(inp.k617||0);
+    if(inp.dtcChild)cap=Math.max(cap,17145);
+    cap=Math.min(paid,cap);}
+  var rate=afni<=25305?0.78:afni<=44620?0.75:afni<=46270?0.74:afni<=47935?0.73:
+           afni<=49565?0.72:afni<=51225?0.71:afni<=122290?0.70:0.67;
+  return cap*rate;
+}
+function creditAmounts(inp,netIncome){
+  var kids=(inp.u6||0)+(inp.k617||0);
+  /* spouse/eligible-dependant maximum phases $16,452 -> $14,829 with the BPA */
+  var maxAmt=FED.bpa;
+  if(netIncome>FED.bpaLo){var mf=Math.min(1,(netIncome-FED.bpaLo)/(FED.bpaHi-FED.bpaLo));maxAmt=FED.bpa-(FED.bpa-FED.bpaMin)*mf;}
+  var spouseAmt=inp.couple?Math.max(0,maxAmt-(inp.spouse||0))+(inp.caregiver?2740:0):0;
+  var depAmt=(!inp.couple&&inp.eligibleDep)?maxAmt:0;
+  var ageAmt=inp.age65?Math.max(0,9208-0.15*Math.max(0,netIncome-46432)):0;
+  var pensionAmt=Math.min(2000,inp.pensionInc||0);
+  var dtcAmt=(inp.dtc?10341:0)+(inp.dtcChild?10341+6032:0);
+  var caregiverAmt=inp.caregiver?Math.max(0,8773-Math.max(0,(inp.couple?(inp.spouse||0):0)-20601)):0; /* nil at dependant income $29,374 */
+  var medicalAmt=Math.max(0,(inp.medical||0)-Math.min(netIncome*0.03,2890));
+  var fedAmt=spouseAmt+depAmt+ageAmt+pensionAmt+dtcAmt+caregiverAmt+(inp.tuition||0)+medicalAmt
+    +(inp.boughtHome?10000:0)+Math.min(20000,inp.homeAccess||0)+(inp.studentLoan||0)+(inp.volunteer?6000:0);
+  var P=PROV[inp.prov];
+  var spouseProv=inp.couple?Math.max(0,P.bpa-(inp.spouse||0)):0;
+  var depProv=(!inp.couple&&inp.eligibleDep)?P.bpa:0;
+  var ageProv=inp.age65?(inp.prov==="QC"?3986:Math.max(0,6300-0.15*Math.max(0,netIncome-46432))):0;
+  var dtcProv=((inp.dtc||inp.dtcChild)?DTC_PROV[inp.prov]:0);
+  var provAmt=spouseProv+depProv+ageProv+Math.min(1500,inp.pensionInc||0)+dtcProv+(inp.caregiver?6000:0)
+    +(inp.tuition||0)*tuitionRate(inp.prov)/P.br[0][1]+medicalAmt+(inp.boughtHome&&inp.prov==="QC"?5000:0)+Math.min(20000,inp.homeAccess||0)+(inp.studentLoan||0);
+  var don=inp.donations||0;
+  return {spouseAmt:spouseAmt,depAmt:depAmt,ageAmt:ageAmt,pensionAmt:pensionAmt,dtcAmt:dtcAmt,
+    caregiverAmt:caregiverAmt,medicalAmt:medicalAmt,fedAmt:fedAmt,provAmt:provAmt,spouseProv:spouseProv,
+    depProv:depProv,ageProv:ageProv,dtcProv:dtcProv,kids:kids,
+    donFed:0.14*Math.min(200,don)+0.29*Math.max(0,don-200),
+    donProv:P.br[0][1]*Math.min(200,don)+(P.br[0][1]+0.06)*Math.max(0,don-200)};
+}
+function compute(inp){
+  var gross=Math.max(0,inp.gross), pay=payroll(gross,inp.prov);
+  var fhsaDed=Math.min(Math.max(0,inp.fhsa),16000); /* $8,000/yr + up to $8,000 carryforward */
+  var contrib=Math.max(0,inp.rrsp)+fhsaDed;
+  var ded=contrib+Math.max(0,inp.other)
+    +childcareDed(inp)+Math.max(0,inp.moving||0)+(inp.northern?4015:0);
+  var taxable=Math.max(0,gross-ded-pay.enhanced);
+  var netIncome=Math.max(0,gross-ded-pay.enhanced); /* approx line 23600 */
+  /* federal */
+  var bpa=FED.bpa;
+  if(netIncome>FED.bpaLo){var f=Math.min(1,(netIncome-FED.bpaLo)/(FED.bpaHi-FED.bpaLo));bpa=FED.bpa-(FED.bpa-FED.bpaMin)*f;}
+  var ca=creditAmounts(inp,netIncome);
+  var fedCredits=(bpa+Math.min(FED.employment,gross)+pay.base+pay.ei+pay.qpip+ca.fedAmt)*0.14+ca.donFed;
+  var fed=Math.max(0,bracketTax(taxable,FED.brackets)-fedCredits);
+  if(inp.prov==="QC")fed*=0.835; /* 16.5% abatement */
+  /* provincial */
+  var P=PROV[inp.prov], pbpa=P.bpa;
+  if(inp.prov==="MB"&&netIncome>200000)pbpa=Math.max(0,P.bpa*(1-(netIncome-200000)/200000));
+  if(inp.prov==="YT"&&netIncome>FED.bpaLo){var g=Math.min(1,(netIncome-FED.bpaLo)/(FED.bpaHi-FED.bpaLo));pbpa=P.bpa-(P.bpa-FED.bpaMin)*g;}
+  var lowRate=P.br[0][1];
+  /* Quebec: no provincial credit for QPP/EI/QPIP; instead the deduction for
+     workers (6% of employment income, max $1,450 in 2026) cuts QC taxable income. */
+  var provTaxable=inp.prov==="QC"?Math.max(0,taxable-Math.min(1450,gross*0.06)):taxable;
+  var payrollCredit=inp.prov==="QC"?0:(pay.base+pay.ei);
+  var provCredits=(pbpa+payrollCredit+(inp.prov==="YT"?Math.min(FED.employment,gross):0)+ca.provAmt)*lowRate+ca.donProv;
+  var prov=Math.max(0,bracketTax(provTaxable,P.br)-provCredits);
+  if(inp.prov==="BC"){ /* BC tax reduction: up to $690, gone by $44,952 net income */
+    prov=Math.max(0,prov-Math.max(0,Math.min(prov,690-0.0356*Math.max(0,netIncome-25570))));
+  }
+  if(inp.prov==="ON"){ /* return-style: LIFT credit + Ontario tax reduction, then health premium */
+    var surtax=0.20*Math.max(0,prov-5818)+0.36*Math.max(0,prov-7446);
+    prov=prov+surtax;
+    var famNet=netIncome+(inp.couple?(inp.spouse||0):0);
+    var lift=Math.max(0,Math.min(875,gross*0.0505)-0.05*Math.max(Math.max(0,netIncome-32500),Math.max(0,famNet-65000)));
+    prov=Math.max(0,prov-lift);
+    var basicRed=300+554*ca.kids;
+    prov=Math.max(0,prov-Math.max(0,2*basicRed-prov));
+    prov=prov+ontarioHealth(taxable);
+  }
+  var payrollTotal=pay.cpp+pay.cpp2+pay.ei+pay.qpip;
+  var total=fed+prov+payrollTotal;
+  return {gross:gross,taxable:taxable,netIncome:netIncome,fed:fed,prov:prov,pay:pay,
+          payroll:payrollTotal,total:total,net:gross-total-contrib,ded:ded,contrib:contrib,ca:ca,
+          incomeTax:fed+prov};
+}
+
+var lang="en";
+var T={
+ en:{badge:"2026 · All provinces & territories",title:"Salary converter — hourly to annual, and what you keep",
+  subtitle:"Turn an hourly wage into annual, monthly, biweekly and weekly pay — then see your estimated 2026 take-home pay in your province.",
+  backLink:"← Canadian Tax Calculator: refund, FHSA/RRSP moves & credits",
+  privacyPill:"Private — your numbers are never sent or stored by this page",
+  trust1:"No sign-up",trust2:"No tracking",trust3:"Not stored by this page",trust4:"Works offline once loaded",
+  themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark theme",themeToLight:"Switch to light theme",
+  donateTopText:"Free, private, no ads — if this converter helps you, you can keep it running with a coffee.",donateBtn:"Buy me a coffee →",
+  formEyebrow:"Your pay",formTitle:"What are you paid?",formSub:"Enter any one amount — hourly, annual, monthly, biweekly, weekly or daily. Everything else converts instantly, in your browser only.",
+  amountLabel:"Pay amount",periodLabel:"Paid",perHourly:"Per hour",perAnnual:"Per year (annual salary)",perMonthly:"Per month",
+  perBiweekly:"Every 2 weeks (biweekly)",perWeekly:"Per week",perDaily:"Per day",
+  hoursLabel:"Hours / week",weeksLabel:"Weeks / year",provLabel:"Province / territory of residence",
+  assump:"Daily pay assumes a 5-day work week. Take-home assumes employment income, basic credits only, no RRSP/FHSA deduction — the same engine as the main tax calculator.",
+  erase:"Erase everything I entered",erased:"Erased from this page. What you typed was never sent or stored by the converter.",
+  stubEyebrow:"Statement of pay",resultsTitle:"Gross pay, every way you slice it",grossEyebrow:"Gross conversions",
+  netEyebrow:"Estimated take-home pay · 2026",netPer:"take-home per year, after tax, CPP/QPP, EI and QPIP",
+  monthly:"Monthly",biweekly:"Biweekly",weekly:"Weekly",
+  effLabel:"Effective rate — tax and payroll deductions as a share of gross pay",keepLabel:"Share of every dollar you keep",
+  netNote:"Want the refund picture, FHSA/RRSP moves and credits too?",netLink:"Open the full tax calculator →",
+  faqEyebrow:"Questions, answered",faqTitle:"Salary converter Canada 2026 — common questions",
+  faqSub:"Hourly to annual math, 37.5 vs 40 hours, and how the take-home estimate works.",
+  faqQ1:"How do I convert hourly pay to an annual salary?",faqA1:"Multiply your hourly wage by your hours per week, then by the weeks you work per year. At $25 an hour, 37.5 hours a week for 52 weeks: $25 × 37.5 × 52 = $48,750 a year before tax. Monthly is annual ÷ 12, biweekly is annual ÷ 26, weekly is annual ÷ 52.",
+  faqQ2:"Is 37.5 or 40 hours a week standard in Canada?",faqA2:"Both are common. Many office and public-sector jobs use 37.5 hours a week (7.5 hours a day, unpaid lunch); trades, retail and many full-time roles use 40. At $25 an hour that is $48,750 vs $52,000 a year — check your offer letter and set the hours field to match.",
+  faqQ3:"How accurate is the take-home estimate?",faqA3:"It uses 2026 federal and provincial brackets, basic personal amounts, the Canada employment amount, CPP/QPP, EI, QPIP in Quebec, Ontario surtax and health premium, and the 16.5% Quebec federal abatement — the same engine as the main calculator. It assumes employment income with basic credits only. Your real paycheque depends on TD1 claims, deductions, benefits and employer withholding. Estimate only, not tax advice.",
+  faqQ4:"Is my salary sent anywhere or stored?",faqA4:"No. All calculations run in your browser and a Content-Security-Policy blocks this page from making any network connection. No sign-up, no tracking, no analytics, no ads. The numbers you type are never sent or stored by this page; like any website, the host sees a normal page visit and your browser may keep it in history.",
+  donateEyebrow:"Support this free tool",donateTitle:"Buy me a coffee",
+  donateBody:"This converter is free, does not track you, and never sends or stores the numbers you type. If it helped you compare a job offer or plan a budget, you can buy me a coffee. No pressure: it stays free either way.",
+  donateNote:"Optional, one-time support via Buy Me a Coffee (opens in a new tab). A personal tip, not a charitable donation — not tax-deductible, no tax receipt. Buy Me a Coffee sees a normal visit when you tap it, but none of your numbers.",
+  discTitle:"Estimate only — not tax advice.",
+  disc:"Conversions assume the hours and weeks you enter and a 5-day week for daily pay. Take-home uses 2026 federal and provincial/territorial brackets, basic personal amounts, the Canada employment amount, CPP/QPP, EI and QPIP rates, Ontario surtax & health premium, and the 16.5% Quebec federal abatement, with basic credits only and no RRSP/FHSA deduction. It does not include pension adjustments, capital gains, dividends, self-employment, benefits or employer deductions. Confirm with the CRA, Revenu Québec or a tax professional.",
+  moreTitle:"More free tools",moreLink:"Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves & credits",
+  rAnnual:"Annual salary",rMonthly:"Monthly",rBiweekly:"Biweekly (every 2 weeks)",rWeekly:"Weekly",rDaily:"Daily (5-day week)",rHourly:"Hourly",
+  rGross:"Gross pay",rFed:"Federal tax",rProv:"Provincial / territorial tax",rPayroll:"CPP/QPP + EI + QPIP",rTotal:"Total deductions",rNet:"Take-home pay"},
+ fr:{badge:"2026 · Toutes les provinces et territoires",title:"Convertisseur de salaire — de l'heure à l'année, et ce qu'il vous reste",
+  subtitle:"Convertissez un salaire horaire en paie annuelle, mensuelle, aux deux semaines et hebdomadaire — puis voyez votre salaire net estimé pour 2026 dans votre province.",
+  backLink:"← Calculateur d'impôt canadien : remboursement, CELIAPP/REER et crédits",
+  privacyPill:"Privé — vos chiffres ne sont jamais transmis ni enregistrés par cette page",
+  trust1:"Aucune inscription",trust2:"Aucun suivi",trust3:"Non enregistré par cette page",trust4:"Fonctionne hors ligne une fois chargé",
+  themeDark:"Sombre",themeLight:"Clair",themeToDark:"Passer au thème sombre",themeToLight:"Passer au thème clair",
+  donateTopText:"Gratuit, privé, sans publicité — si ce convertisseur vous aide, vous pouvez le soutenir avec un café.",donateBtn:"M'offrir un café →",
+  formEyebrow:"Votre paie",formTitle:"Combien gagnez-vous?",formSub:"Entrez un seul montant — horaire, annuel, mensuel, aux deux semaines, hebdomadaire ou quotidien. Tout le reste se convertit instantanément, dans votre navigateur seulement.",
+  amountLabel:"Montant de paie",periodLabel:"Payé",perHourly:"Par heure",perAnnual:"Par année (salaire annuel)",perMonthly:"Par mois",
+  perBiweekly:"Aux 2 semaines",perWeekly:"Par semaine",perDaily:"Par jour",
+  hoursLabel:"Heures / semaine",weeksLabel:"Semaines / année",provLabel:"Province / territoire de résidence",
+  assump:"La paie quotidienne suppose une semaine de 5 jours. Le salaire net suppose un revenu d'emploi, les crédits de base seulement, aucune déduction REER/CELIAPP — le même moteur que le calculateur principal.",
+  erase:"Effacer tout ce que j'ai saisi",erased:"Effacé de cette page. Ce que vous aviez tapé n'a jamais été transmis ni enregistré par le convertisseur.",
+  stubEyebrow:"Relevé de paie",resultsTitle:"La paie brute, sous tous les angles",grossEyebrow:"Conversions brutes",
+  netEyebrow:"Salaire net estimé · 2026",netPer:"salaire net par année, après impôt, RPC/RRQ, AE et RQAP",
+  monthly:"Par mois",biweekly:"Aux 2 semaines",weekly:"Par semaine",
+  effLabel:"Taux effectif — impôt et retenues sur la paie brute",keepLabel:"Part de chaque dollar que vous gardez",
+  netNote:"Vous voulez aussi le remboursement, les CELIAPP/REER et les crédits?",netLink:"Ouvrir le calculateur complet →",
+  faqEyebrow:"Questions fréquentes",faqTitle:"Convertisseur de salaire Canada 2026 — questions fréquentes",
+  faqSub:"Le calcul horaire-annuel, 37,5 vs 40 heures, et comment l'estimation du salaire net fonctionne.",
+  faqQ1:"Comment convertir un salaire horaire en salaire annuel?",faqA1:"Multipliez votre salaire horaire par vos heures par semaine, puis par vos semaines de travail par année. À 25 $ l'heure, 37,5 heures par semaine pendant 52 semaines : 25 $ × 37,5 × 52 = 48 750 $ par année avant impôt. Le mensuel est l'annuel ÷ 12, aux deux semaines l'annuel ÷ 26, l'hebdomadaire l'annuel ÷ 52.",
+  faqQ2:"37,5 ou 40 heures par semaine, c'est quoi la norme au Canada?",faqA2:"Les deux sont courants. Beaucoup d'emplois de bureau et du secteur public sont à 37,5 heures par semaine (7,5 heures par jour, dîner non payé); les métiers, le commerce de détail et bien des postes à temps plein sont à 40. À 25 $ l'heure, c'est 48 750 $ contre 52 000 $ par année — vérifiez votre lettre d'offre et ajustez le champ des heures.",
+  faqQ3:"Quelle est la précision de l'estimation du salaire net?",faqA3:"Elle utilise les paliers fédéraux et provinciaux de 2026, les montants personnels de base, le montant canadien pour emploi, le RPC/RRQ, l'AE, le RQAP au Québec, la surtaxe et la prime santé de l'Ontario, et l'abattement fédéral de 16,5 % du Québec — le même moteur que le calculateur principal. Elle suppose un revenu d'emploi avec les crédits de base seulement. Votre paie réelle dépend de vos formulaires TD1, déductions, avantages et retenues de l'employeur. Estimation seulement, pas un avis fiscal.",
+  faqQ4:"Mon salaire est-il transmis ou enregistré quelque part?",faqA4:"Non. Tous les calculs se font dans votre navigateur et une politique de sécurité du contenu empêche la page d'établir la moindre connexion réseau. Aucune inscription, aucun suivi, aucune analytique, aucune publicité. Les chiffres que vous tapez ne sont jamais transmis ni enregistrés par cette page; comme tout site Web, l'hébergeur voit une visite normale et votre navigateur peut la garder dans son historique.",
+  donateEyebrow:"Soutenir cet outil gratuit",donateTitle:"M'offrir un café",
+  donateBody:"Ce convertisseur est gratuit, ne vous suit pas, et ne transmet ni n'enregistre jamais les chiffres que vous tapez. S'il vous a aidé à comparer une offre d'emploi ou à planifier un budget, vous pouvez m'offrir un café. Sans pression : il reste gratuit dans tous les cas.",
+  donateNote:"Soutien facultatif et unique via Buy Me a Coffee (s'ouvre dans un nouvel onglet). Un pourboire personnel, pas un don de bienfaisance — non déductible, aucun reçu fiscal. Buy Me a Coffee voit une visite normale quand vous cliquez, mais aucun de vos chiffres.",
+  discTitle:"Estimation seulement — pas un avis fiscal.",
+  disc:"Les conversions supposent les heures et semaines saisies et une semaine de 5 jours pour la paie quotidienne. Le salaire net utilise les paliers fédéraux et provinciaux/territoriaux de 2026, les montants personnels de base, le montant canadien pour emploi, les taux RPC/RRQ, AE et RQAP, la surtaxe et la prime santé de l'Ontario, et l'abattement fédéral de 16,5 % du Québec, avec les crédits de base seulement et aucune déduction REER/CELIAPP. Il exclut les facteurs d'équivalence, gains en capital, dividendes, travail autonome, avantages et déductions de l'employeur. Confirmez auprès de l'ARC, de Revenu Québec ou d'un professionnel en fiscalité.",
+  moreTitle:"Autres outils gratuits",moreLink:"Calculateur d'impôt canadien 2026 — salaire net, remboursement attendu, CELIAPP/REER et crédits",
+  rAnnual:"Salaire annuel",rMonthly:"Par mois",rBiweekly:"Aux 2 semaines",rWeekly:"Par semaine",rDaily:"Par jour (semaine de 5 jours)",rHourly:"Par heure",
+  rGross:"Paie brute",rFed:"Impôt fédéral",rProv:"Impôt provincial / territorial",rPayroll:"RPC/RRQ + AE + RQAP",rTotal:"Total des retenues",rNet:"Salaire net"}
+};
+function t(k){return T[lang][k]||k;}
+var fmt=function(n){return new Intl.NumberFormat(lang==="fr"?"fr-CA":"en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(Math.round(n));};
+var fmt2=function(n){return new Intl.NumberFormat(lang==="fr"?"fr-CA":"en-CA",{style:"currency",currency:"CAD",minimumFractionDigits:2,maximumFractionDigits:2}).format(n);};
+var pct=function(n){return (n*100).toFixed(1).replace(".",lang==="fr"?" ,":".")+"%";};
+var $=function(id){return document.getElementById(id);};
+function clamp(id,max){var v=+$ (id).value; if(!isFinite(v))v=0; return Math.min(max,Math.max(0,v));}
+function factors(){var h=clamp("hours",100),w=clamp("weeks",53);
+ return {hourly:h*w,annual:1,monthly:12,biweekly:26,weekly:52,daily:5*w,hours:h,weeks:w};}
+function annualGross(){var f=factors(),per=$("period").value;
+ var amt=clamp("amount",10000000);
+ return f[per]>0?amt*f[per]:0;}
+function buildProvinces(){var sel=$("province"),cur=sel.value||"QC";
+ sel.innerHTML=ORDER.map(function(c){return '<option value="'+c+'">'+(lang==="fr"?PROV[c].fr:PROV[c].name)+"</option>";}).join("");
+ sel.value=cur;}
+function render(){
+ var f=factors(),annual=annualGross(),per=$("period").value;
+ var rows=[["rAnnual",annual,"annual"],["rMonthly",annual/12,"monthly"],["rBiweekly",annual/26,"biweekly"],
+  ["rWeekly",annual/52,"weekly"],["rDaily",f.daily>0?annual/f.daily:0,"daily"],["rHourly",f.hourly>0?annual/f.hourly:0,"hourly"]];
+ $("convBody").innerHTML=rows.map(function(r){
+   var val=(r[2]==="hourly"||r[2]==="daily")?fmt2(r[1]):fmt(r[1]);
+   return '<tr'+(r[2]===per?' class="hl"':"")+'><td>'+t(r[0])+"</td><td>"+val+"</td></tr>";}).join("");
+ var hourly=f.hourly>0?annual/f.hourly:0;
+ $("formula").textContent=fmt2(hourly)+" × "+f.hours+" h × "+f.weeks+" wk";
+ var prov=$("province").value||"QC";
+ var r=compute({gross:annual,prov:prov,rrsp:0,fhsa:0,other:0,couple:false,spouse:0,u6:0,k617:0});
+ $("provName").textContent=lang==="fr"?PROV[prov].fr:PROV[prov].name;
+ $("netAnnual").textContent=fmt(r.net);
+ $("netMonthly").textContent=fmt(r.net/12);
+ $("netBiweekly").textContent=fmt(r.net/26);
+ $("netWeekly").textContent=fmt(r.net/52);
+ var taxRows=[[t("rGross"),r.gross],[t("rFed"),-r.fed],[t("rProv"),-r.prov],[t("rPayroll"),-r.payroll],[t("rTotal"),-r.total]];
+ $("taxBody").innerHTML=taxRows.map(function(x){return "<tr><td>"+x[0]+"</td><td>"+(x[1]<0?"−":"")+fmt(Math.abs(x[1]))+"</td></tr>";}).join("")
+  +'<tr class="total"><td>'+t("rNet")+"</td><td>"+fmt(r.net)+"</td></tr>";
+ var eff=annual>0?r.total/annual:0;
+ $("effRate").textContent=pct(eff);
+ $("keepRate").textContent=pct(annual>0?r.net/annual:0);
+}
+function currentTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
+function updateThemeBtn(){var dark=currentTheme()==="dark",btn=$("themeBtn");
+ btn.setAttribute("aria-pressed",dark?"true":"false");
+ btn.setAttribute("aria-label",t(dark?"themeToLight":"themeToDark"));
+ $("themeLabel").textContent=t(dark?"themeLight":"themeDark");}
+$("themeBtn").addEventListener("click",function(){
+ document.documentElement.setAttribute("data-theme",currentTheme()==="dark"?"light":"dark");updateThemeBtn();});
+function setLang(l){lang=l;document.documentElement.lang=l==="fr"?"fr-CA":"en-CA";
+ $("langEn").classList.toggle("on",l==="en");$("langFr").classList.toggle("on",l==="fr");
+ Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.innerHTML=t(el.getAttribute("data-i"));});
+ buildProvinces();updateThemeBtn();render();}
+$("langEn").addEventListener("click",function(){setLang("en");});
+$("langFr").addEventListener("click",function(){setLang("fr");});
+var lastPeriod="hourly";
+$("period").addEventListener("change",function(){
+ /* keep the same annual pay, just express it in the new period */
+ var f=factors(),annual=clamp("amount",10000000)*(f[lastPeriod]||0);
+ lastPeriod=$("period").value;
+ if(f[lastPeriod]>0)$("amount").value=Math.round(annual/f[lastPeriod]*100)/100;
+ render();});
+["amount","hours","weeks","province"].forEach(function(id){
+ $(id).addEventListener("input",render);$(id).addEventListener("change",render);});
+Array.prototype.forEach.call(document.querySelectorAll("input,select"),function(el){
+ el.setAttribute("autocomplete","off");el.setAttribute("spellcheck","false");});
+$("eraseBtn").addEventListener("click",function(){
+ $("amount").value=0;$("hours").value=37.5;$("weeks").value=52;$("province").value="QC";
+ render();var msg=$("erasedMsg");msg.textContent=t("erased");msg.hidden=false;});
+document.addEventListener("input",function(e){if(e.target.id!=="eraseBtn")$("erasedMsg").hidden=true;});
+setLang("en");
+</script>
+</body>
+</html>
