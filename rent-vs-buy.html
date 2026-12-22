@@ -442,7 +442,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     <div>
       <h1 data-i="title">Rent or buy — which leaves you ahead?</h1>
       <p class="lede" data-i="subtitle">A month-by-month Canadian comparison with the same monthly outlay on both sides: the renter invests the down payment and every dollar the buyer spends extra.</p>
-      <p class="toolsnav"><a href="/" data-i="navTax">Tax calculator</a> · <a href="/salary.html" data-i="navSalary">Salary converter</a> · <a href="/mortgage.html" data-i="navMortgage">Mortgage</a> · <a href="/rent-vs-buy.html" data-i="navRentBuy" aria-current="page">Rent vs buy</a></p>
+      <p class="toolsnav"><a href="/" data-i="navTax">Tax calculator</a> · <a href="/salary.html" data-i="navSalary">Salary converter</a> · <a href="/mortgage.html" data-i="navMortgage">Mortgage</a> · <a href="/rent-vs-buy.html" data-i="navRentBuy" aria-current="page">Rent vs buy</a> · <a href="/ccb.html" data-i="navCcb">Child benefit</a></p>
     </div>
     <aside class="privacy-note">
       <span class="privacy-pill">
@@ -648,6 +648,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
   <div><a href="/" data-i="moreTax">Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves and credits</a></div>
   <div><a href="/salary.html" data-i="moreSalary">Salary Converter Canada 2026 — hourly to annual and take-home pay</a></div>
   <div><a href="/mortgage.html" data-i="moreMortgage">Mortgage Calculator Canada 2026 — payment, CMHC insurance and amortization</a></div>
+  <div><a href="/ccb.html" data-i="moreCcb">Canada Child Benefit Calculator 2026 — monthly CCB amount</a></div>
 </footer>
 </div>
 
@@ -669,7 +670,7 @@ var lang="en";
 var T={
  en:{badge:"2026 · All provinces & territories",title:"Rent or buy — which leaves you ahead?",
   subtitle:"A month-by-month Canadian comparison with the same monthly outlay on both sides: the renter invests the down payment and every dollar the buyer spends extra.",
-  navTax:"Tax calculator",navSalary:"Salary converter",navMortgage:"Mortgage",navRentBuy:"Rent vs buy",
+  navTax:"Tax calculator",navSalary:"Salary converter",navMortgage:"Mortgage",navRentBuy:"Rent vs buy",navCcb:"Child benefit",
   privacyPill:"Private — your numbers are never sent or stored by this page",
   trust1:"No sign-up",trust2:"No tracking",trust3:"Not stored by this page",trust4:"Works offline once loaded",
   themeDark:"Dark",themeLight:"Light",themeToDark:"Switch to dark theme",themeToLight:"Switch to light theme",
@@ -740,10 +741,10 @@ var T={
   moreTitle:"More free tools",
   moreTax:"Canadian Tax Calculator 2026 — take-home pay, expected refund, FHSA/RRSP moves and credits",
   moreSalary:"Salary Converter Canada 2026 — hourly to annual and take-home pay",
-  moreMortgage:"Mortgage Calculator Canada 2026 — payment, CMHC insurance and amortization"},
+  moreMortgage:"Mortgage Calculator Canada 2026 — payment, CMHC insurance and amortization",moreCcb:"Canada Child Benefit Calculator 2026 — monthly CCB amount"},
  fr:{badge:"2026 · Toutes les provinces et territoires",title:"Louer ou acheter — qu'est-ce qui vous laisse devant?",
   subtitle:"Une comparaison canadienne mois par mois, avec la même dépense mensuelle des deux côtés : le locataire investit la mise de fonds et chaque dollar que l'acheteur dépense en plus.",
-  navTax:"Calculateur d'impôt",navSalary:"Convertisseur de salaire",navMortgage:"Hypothèque",navRentBuy:"Louer ou acheter",
+  navTax:"Calculateur d'impôt",navSalary:"Convertisseur de salaire",navMortgage:"Hypothèque",navRentBuy:"Louer ou acheter",navCcb:"Allocation pour enfants",
   privacyPill:"Privé — vos chiffres ne sont jamais transmis ni enregistrés par cette page",
   trust1:"Aucune inscription",trust2:"Aucun suivi",trust3:"Non enregistré par cette page",trust4:"Fonctionne hors ligne une fois chargé",
   themeDark:"Sombre",themeLight:"Clair",themeToDark:"Passer au thème sombre",themeToLight:"Passer au thème clair",
@@ -814,7 +815,7 @@ var T={
   moreTitle:"Autres outils gratuits",
   moreTax:"Calculateur d'impôt canadien 2026 — salaire net, remboursement attendu, gestes CELIAPP/REER et crédits",
   moreSalary:"Convertisseur de salaire Canada 2026 — de l'heure à l'année et salaire net",
-  moreMortgage:"Calculateur hypothécaire Canada 2026 — paiement, assurance SCHL et amortissement"}
+  moreMortgage:"Calculateur hypothécaire Canada 2026 — paiement, assurance SCHL et amortissement",moreCcb:"Calculateur de l’allocation canadienne pour enfants 2026 — montant mensuel"}
 };
 function t(k){return T[lang][k]||k;}
 function fill(s,vals){return s.replace(/\{(\w+)\}/g,function(m,k){return vals[k]!==undefined?vals[k]:m;});}
