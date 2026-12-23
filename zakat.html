@@ -624,7 +624,8 @@ basisSilverNote:"Nisab en argent",basisGoldNote:"Nisab en or",themeDark:"Sombre"
 var lang="en", basis="silver";
 function $(id){return document.getElementById(id)}
 function t(k){return STR[lang][k]||k}
-function num(id){var v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+var CAPS={cash:100000000,goldG:1000000,silverG:10000000,invest:100000000,business:100000000,owed:100000000,debts:100000000,goldPrice:100000,silverPrice:10000};
+function num(id){var v=parseFloat($(id).value);if(!isFinite(v)||v<=0)return 0;var cap=CAPS[id]||100000000;return Math.min(v,cap)}
 function fmt(v){return new Intl.NumberFormat(lang==="fr"?"fr-CA":"en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:v%1?2:0}).format(v)}
 function render(){
  var a={cash:num("cash"),goldG:num("goldG"),silverG:num("silverG"),invest:num("invest"),business:num("business"),owed:num("owed"),debts:num("debts"),goldPrice:num("goldPrice"),silverPrice:num("silverPrice"),basis:basis};

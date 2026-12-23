@@ -2,7 +2,7 @@
 
 **Live at [refundready.ca](https://refundready.ca/)**
 
-A privacy-first Canadian income tax calculator. **All calculations run in your browser — no data ever leaves your device.** No sign-up, no tracking, nothing saved. It even works offline / in airplane mode.
+A privacy-first Canadian income tax calculator. **All calculations run in your browser — the numbers you type are never sent anywhere or stored by the page.** No sign-up, no tracking, nothing saved. It even works offline / in airplane mode once loaded.
 
 **Open source: verify the privacy claim yourself.** No trackers, no analytics, calculations run in your browser. Read the code.
 
@@ -23,7 +23,7 @@ A privacy-first Canadian income tax calculator. **All calculations run in your b
 - Content-Security-Policy blocks all network connections from the page
 
 ## Privacy
-Open your browser's Network tab while using it: zero requests. Your salary never touches a server.
+Open your browser's Network tab while using it: after the page itself loads, it makes no requests. The numbers you type never touch a server. Like any website, the host sees your normal visit (IP address, page requested), your browser may keep history or restore form values, and outbound links (for example Buy Me a Coffee) see a normal visit if you tap them.
 
 ## Support
 Free, with no ads. An optional Buy Me a Coffee link (top and bottom of the
