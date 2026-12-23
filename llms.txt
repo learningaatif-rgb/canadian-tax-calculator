@@ -9,6 +9,7 @@ Salary converter: https://refundready.ca/salary.html — hourly to annual/monthl
 Mortgage calculator: https://refundready.ca/mortgage.html — Canadian mortgage payment (semi-annual compounding), CMHC insurance premium and stress-test qualifying rate.
 Rent vs buy: https://refundready.ca/rent-vs-buy.html — rent vs buy net-worth comparison over time with break-even year.
 Canada Child Benefit calculator: https://refundready.ca/ccb.html — monthly CCB estimate for July 2026 to June 2027 by family net income and children under 6 / 6 to 17, including child disability benefit and shared custody.
+Guide: https://refundready.ca/newcomer-first-tax-return.html — newcomer first tax return in Canada: residency, April 30 deadline, RC151/RC66 benefit applications, part-year credits, Quebec TP-1 and solidarity credit, TFSA/FHSA/RRSP newcomer traps. EN/FR.
 Languages: English (en-CA) and French (fr-CA), toggle on the page.
 Price: free.
 
