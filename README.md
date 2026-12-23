@@ -4,6 +4,8 @@
 
 A privacy-first Canadian income tax calculator. **All calculations run in your browser — no data ever leaves your device.** No sign-up, no tracking, nothing saved. It even works offline / in airplane mode.
 
+**Open source: verify the privacy claim yourself.** No trackers, no analytics, calculations run in your browser. Read the code.
+
 ## Features
 - All 13 provinces & territories, 2026 tax brackets (Quebec QPP/QPIP included)
 - Take-home pay: annual / monthly / biweekly / weekly
