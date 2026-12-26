@@ -554,10 +554,10 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
       <p class="sub" id="hourlyAnnual" style="margin:10px 0 0;font-variant-numeric:tabular-nums"></p>
     </div>
 
-    <label for="fhsa">FHSA <span class="hint" data-i="fhsaHint">cotisation cette année (max 8 000 $/an, 40 000 $ à vie)</span></label>
+    <label for="fhsa">CELIAPP <span class="hint" data-i="fhsaHint">cotisation cette année (max 8 000 $/an, 40 000 $ à vie)</span></label>
     <div class="money"><span>$</span><input type="number" id="fhsa" value="0" min="0" max="16000" step="100" inputmode="numeric" autocomplete="off"></div>
 
-    <label for="rrsp">RRSP <span class="hint" data-i="rrspHint">cotisation que vous déduirez cette année</span></label>
+    <label for="rrsp">REER <span class="hint" data-i="rrspHint">cotisation que vous déduirez cette année</span></label>
     <div class="money"><span>$</span><input type="number" id="rrsp" value="0" min="0" max="200000" step="100" inputmode="numeric" autocomplete="off"></div>
 
     <label class="check"><input type="checkbox" id="firstHome" checked autocomplete="off">
@@ -1696,7 +1696,7 @@ function renderRecs(inp,r){
 
   /* 6. Already maxed FHSA / high income RRSP value */
   if(inp.firstHome&&inp.fhsa>=8000){
-    recs.push({tag:"FHSA / CELIAPP",
+    recs.push({tag:"CELIAPP",
       title:fr?"CELIAPP au maximum annuel":"FHSA maxed for the year",
       body:fr?"Vous avez atteint 8 000 $ cette année. Prochaine étape habituelle : REER (surtout si vous visez le Régime d'accession à la propriété, jusqu'à 60 000 $) ou CELI.":"You've hit the $8,000 annual FHSA max. Next usual step: RRSP (especially if you'll use the Home Buyers' Plan, up to $60,000) or TFSA."});
   }
