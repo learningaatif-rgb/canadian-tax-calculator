@@ -15,7 +15,7 @@
 <script>document.documentElement.setAttribute("data-theme",window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
 <link rel="canonical" href="https://refundready.ca/rent-vs-buy.html">
 <link rel="alternate" hreflang="en-CA" href="https://refundready.ca/rent-vs-buy.html">
-<link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/rent-vs-buy.html">
+<link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/fr/location-ou-achat">
 <link rel="alternate" hreflang="x-default" href="https://refundready.ca/rent-vs-buy.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RefundReady">
@@ -932,7 +932,7 @@ function setLang(l){lang=l;document.documentElement.lang=l==="fr"?"fr-CA":"en-CA
  Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(el){el.innerHTML=t(el.getAttribute("data-i"));});
  buildProvinces();updateThemeBtn();render();}
 $("langEn").addEventListener("click",function(){setLang("en");});
-$("langFr").addEventListener("click",function(){setLang("fr");});
+$("langFr").addEventListener("click",function(){window.location.href="/fr/location-ou-achat";});
 Object.keys(DEFAULTS).concat(["amort","province"]).forEach(function(id){
  $(id).addEventListener("input",render);$(id).addEventListener("change",render);});
 Array.prototype.forEach.call(document.querySelectorAll("input,select"),function(el){

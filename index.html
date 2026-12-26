@@ -21,10 +21,9 @@
 document.documentElement.setAttribute("data-theme",
   window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");</script>
 <link rel="canonical" href="https://refundready.ca/">
-<!-- One URL serves both languages (EN/FR toggle in the page), so hreflang
-     variants all point to the same canonical URL. -->
+<!-- EN page; French mirror at https://refundready.ca/fr/ -->
 <link rel="alternate" hreflang="en-CA" href="https://refundready.ca/">
-<link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/">
+<link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/fr/">
 <link rel="alternate" hreflang="x-default" href="https://refundready.ca/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RefundReady">
@@ -1784,7 +1783,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".donate-btn"),function(a
     if(note)note.textContent=t("donateSoon");
   });
 });
-$("langFr").addEventListener("click",function(){setLang("fr");});
+$("langFr").addEventListener("click",function(){window.location.href="/fr/";});
 Array.prototype.forEach.call(document.querySelectorAll("#incomeSeg button"),function(b){
   b.addEventListener("click",function(){
     mode=b.getAttribute("data-mode");
