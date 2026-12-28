@@ -10,8 +10,10 @@ Mortgage calculator: https://refundready.ca/mortgage.html — Canadian mortgage 
 Rent vs buy: https://refundready.ca/rent-vs-buy.html — rent vs buy net-worth comparison over time with break-even year.
 Canada Child Benefit calculator: https://refundready.ca/ccb.html — monthly CCB estimate for July 2026 to June 2027 by family net income and children under 6 / 6 to 17, including child disability benefit and shared custody.
 Guide: https://refundready.ca/newcomer-first-tax-return.html — newcomer first tax return in Canada: residency, April 30 deadline, RC151/RC66 benefit applications, part-year credits, Quebec TP-1 and solidarity credit, TFSA/FHSA/RRSP newcomer traps. EN/FR.
+Guide: https://refundready.ca/tfsa-2027 — TFSA contribution room 2027: $7,500 new room January 1, 2027, $116,500 maximum if eligible since 2009, withdrawals restored January 1, 1% per month over-contribution tax, private room estimator. EN/FR.
+Tools hub: https://refundready.ca/tools — all calculators and guides in one place. French: https://refundready.ca/fr/outils.
 Languages: English (en-CA) and French (fr-CA), dedicated pages per language.
-French: https://refundready.ca/fr/ — calculateur d'impôt; https://refundready.ca/fr/salaire — convertisseur de salaire; https://refundready.ca/fr/hypotheque — calculateur hypothécaire; https://refundready.ca/fr/location-ou-achat — location ou achat; https://refundready.ca/fr/allocation-enfants — allocation canadienne pour enfants; https://refundready.ca/fr/nouvel-arrivant-premiere-declaration — guide nouvel arrivant.
+French: https://refundready.ca/fr/ — calculateur d'impôt; https://refundready.ca/fr/salaire — convertisseur de salaire; https://refundready.ca/fr/hypotheque — calculateur hypothécaire; https://refundready.ca/fr/location-ou-achat — location ou achat; https://refundready.ca/fr/allocation-enfants — allocation canadienne pour enfants; https://refundready.ca/fr/nouvel-arrivant-premiere-declaration — guide nouvel arrivant; https://refundready.ca/fr/celi-2027 — droits de cotisation CELI 2027; https://refundready.ca/fr/outils — tous les outils et guides.
 Price: free.
 
 ## What it does
@@ -33,6 +35,7 @@ Price: free.
 ## Key dates it covers
 - FHSA deadline for 2026: December 31, 2026.
 - RRSP deadline for the 2026 tax year: March 1, 2027.
+- TFSA new room January 1, 2027: $7,500 (cumulative maximum $116,500 if eligible since 2009).
 
 ## Privacy
 A Content-Security-Policy (connect-src 'none') blocks the page from making
