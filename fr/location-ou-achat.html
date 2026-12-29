@@ -477,6 +477,58 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .notes a,.srcline a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:3px;padding:5px 0;display:inline-block;font-weight:700;font-size:14px}
 .notes a:hover,.srcline a:hover{color:var(--red-ink)}
 @media(max-width:760px){.notes{grid-template-columns:1fr}}
+
+/* ---------- monthly money + charts ---------- */
+.moneygrid{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.moneycol{padding:2px 18px 2px 0;min-width:0}
+.moneycol+.moneycol{border-left:1px solid var(--line);padding-left:18px;padding-right:0}
+@media(max-width:560px){.moneygrid{grid-template-columns:1fr}
+ .moneycol{padding:2px 0 14px}.moneycol+.moneycol{border-left:0;border-top:1px solid var(--line);padding:14px 0 2px}}
+.money-title{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.13em;margin:0 0 4px}
+.money-total{font-family:var(--serif);font-size:clamp(26px,4.6vw,38px);font-weight:700;line-height:1.05;
+ font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+.money-total small{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted)}
+.mrow{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dotted var(--line);
+ font-size:14px;color:var(--ink2)}
+.mrow b{color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.mrow.hero{border-bottom:0;padding-top:10px;align-items:baseline}
+.mrow.hero span{font-weight:700;color:var(--ink)}
+.mrow.hero b{font-family:var(--serif);font-size:clamp(24px,4.4vw,34px);color:var(--red-ink);line-height:1.05}
+.money-note{font-size:13.5px;color:var(--ink2);line-height:1.6;margin:14px 0 0;max-width:64ch}
+.money-note b{color:var(--ink)}
+.chart-title{font-family:var(--serif);font-size:19px;font-weight:700;margin:18px 0 2px;line-height:1.25}
+.chart-title:first-of-type{margin-top:2px}
+.chartwrap{margin-top:8px}
+.chartwrap svg{display:block;width:100%;height:auto}
+.chartwrap .grid{stroke:var(--line);stroke-width:1}
+.chartwrap .axis{stroke:var(--line-strong);stroke-width:1}
+.chartwrap .zero{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.chartwrap .ln-rent{fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chartwrap .ln-buy{fill:none;stroke:var(--red);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.chartwrap .dot-rent{fill:var(--ink)}
+.chartwrap .dot-buy{fill:var(--red)}
+.chartwrap .be-line{stroke:var(--red-ink);stroke-width:1.4;stroke-dasharray:5 4}
+.chartwrap .be-dot{fill:var(--sheet);stroke:var(--red-ink);stroke-width:2.4}
+.chartwrap text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+.chartwrap .be-label{fill:var(--red-ink);font-weight:700;font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:8px;font-size:13.5px;font-weight:600;color:var(--ink2)}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:22px;height:4px;border-radius:2px;background:var(--ink);flex:none}
+.sw.buy{background:var(--red)}
+.sw.sq{width:13px;height:13px;border-radius:2px}
+.donut-flex{display:flex;gap:26px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.donut-box{flex:0 1 210px;min-width:170px}
+.donut-box svg{display:block;width:100%;height:auto}
+.donut-box .ring-bg{fill:none;stroke:var(--wash);stroke-width:30}
+.donut-box .seg-contrib{fill:none;stroke:var(--ink);stroke-width:30}
+.donut-box .seg-growth{fill:none;stroke:var(--red);stroke-width:30}
+.donut-box .seg-loss{fill:none;stroke:var(--red);stroke-width:30;stroke-dasharray:5 4}
+.donut-box .center-amt{font-family:var(--serif);font-size:25px;font-weight:700;fill:var(--ink)}
+.donut-box .center-lbl{font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.1em;fill:var(--muted);text-transform:uppercase}
+.donut-legend{flex:1 1 230px;min-width:0}
+.donut-legend .mrow{align-items:center}
+.donut-legend .mrow span{display:inline-flex;align-items:center;gap:9px}
+.ytable{min-width:560px}
 .srcline{font-size:13.5px;color:var(--muted);margin-top:16px;line-height:1.7}
 </style>
 </head>
@@ -635,10 +687,46 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
       <p class="assump" data-i="modelNote">Comment le calcul fonctionne : hypothèque canadienne à capitalisation semestrielle (taux mensuel = (1 + taux/2)^(2/12) − 1), paiements mensuels, taux maintenu toute la période (aucun changement au renouvellement). Dépense mensuelle de l'acheteur = paiement hypothécaire + taxes foncières/12 + assurance/12 + entretien (valeur actuelle de la maison × % ÷ 12) + frais de copropriété. Le loyer augmente une fois par année; les taxes, l'assurance et les frais de copropriété augmentent chaque année au taux de hausse du loyer; la valeur de la maison s'apprécie chaque mois. Le locataire commence avec la mise de fonds + les frais de clôture + la taxe sur la prime SCHL investis, les fait croître à rendement ÷ 12 chaque mois, et ajoute (dépense de l'acheteur − loyer) chaque mois — un montant négatif est un retrait, donc le portefeuille peut devenir négatif. Valeur nette de l'achat = valeur de la maison après frais de vente − solde hypothécaire. Exclut les différences de services publics, les frais de déménagement et les particularités du contrôle des loyers.</p>
     </div>
     <div class="stub">
+      <div class="stub-head"><p class="eyebrow" data-i="moneyEyebrow">Où va l’argent chaque mois</p><span class="boxno" data-i="moneyNote">premier mois</span></div>
+      <div class="moneygrid">
+        <div class="moneycol">
+          <p class="money-title" data-i="buyerPays">L’acheteur paie</p>
+          <div class="money-total"><span id="mBuyerTotal">$0</span> <small data-i="perMonth">/ mois</small></div>
+          <div class="mrow"><span data-i="mMortgage">Paiement hypothécaire</span><b id="mMortgageV">$0</b></div>
+          <div class="mrow"><span data-i="mTax">Taxes foncières</span><b id="mTaxV">$0</b></div>
+          <div class="mrow"><span data-i="mIns">Assurance habitation</span><b id="mInsV">$0</b></div>
+          <div class="mrow"><span data-i="mMaint">Entretien</span><b id="mMaintV">$0</b></div>
+          <div class="mrow"><span data-i="mCondo">Frais de copropriété</span><b id="mCondoV">$0</b></div>
+        </div>
+        <div class="moneycol">
+          <p class="money-title" data-i="renterPays">Le locataire paie + investit</p>
+          <div class="money-total"><span id="mRenterTotal">$0</span> <small data-i="perMonth">/ mois</small></div>
+          <div class="mrow"><span data-i="mRent">Loyer</span><b id="mRentV">$0</b></div>
+          <div class="mrow hero"><span id="mInvestLabel">Investit la différence</span><b id="mInvestV">$0</b></div>
+        </div>
+      </div>
+      <p class="money-note" id="moneyExplain"></p>
+    </div>
+    <div class="stub">
+      <div class="stub-head"><p class="eyebrow" data-i="chartEyebrow">L’histoire des placements</p><span class="boxno" data-i="chartNote">se met à jour avec vos chiffres</span></div>
+      <p class="chart-title" data-i="lineTitle">Valeur nette année par année</p>
+      <div class="chartwrap" id="lineChart"></div>
+      <div class="legend"><span><i class="sw"></i><span data-i="legendRent">Portefeuille du locataire</span></span><span><i class="sw buy"></i><span data-i="legendBuy">Valeur nette de l’acheteur</span></span></div>
+      <p class="chart-title" data-i="donutTitle">Portefeuille du locataire à la fin : vos dépôts vs la croissance du marché</p>
+      <div class="donut-flex">
+        <div class="donut-box" id="donutChart"></div>
+        <div class="donut-legend">
+          <div class="mrow"><span><i class="sw sq"></i><span data-i="dContrib">Vous avez déposé (initial + mensuel)</span></span><b id="dContribV">$0</b></div>
+          <div class="mrow"><span><i class="sw sq buy"></i><span data-i="dGrowth">Croissance du marché</span></span><b id="dGrowthV">$0</b></div>
+          <p class="money-note" id="donutNote"></p>
+        </div>
+      </div>
+    </div>
+    <div class="stub">
       <div class="stub-head"><p class="eyebrow" data-i="tableEyebrow">Année par année</p><span class="boxno" data-i="tableNote">différence = achat − location</span></div>
       <div class="tablewrap">
         <table class="ytable">
-          <thead><tr><th data-i="thYear">Année</th><th data-i="thRent">VN location</th><th data-i="thBuy">VN achat</th><th data-i="thDiff">Différence</th></tr></thead>
+          <thead><tr><th data-i="thYear">Année</th><th data-i="thInvested">Investi cette année-là</th><th data-i="thRent">Portefeuille du locataire</th><th data-i="thBuy">VN achat</th><th data-i="thDiff">Différence</th></tr></thead>
           <tbody id="yearBody"></tbody>
         </table>
       </div>
@@ -766,7 +854,25 @@ var T={
   rTotalRent:"Total rent paid",rTotalInterest:"Total mortgage interest paid",
   modelNote:"How the math works: Canadian mortgage with semi-annual compounding (monthly rate = (1 + rate/2)^(2/12) − 1), monthly payments, rate held for the whole period (no renewal change). Buyer monthly outlay = mortgage payment + property tax/12 + insurance/12 + maintenance (current home value × % ÷ 12) + condo fees. Rent rises once a year; tax, insurance and condo fees rise yearly at the rent-increase rate; home value appreciates monthly. The renter starts with the down payment + closing costs + CMHC premium tax invested, grows it at return ÷ 12 each month, and adds (buyer outlay − rent) monthly — negative means a withdrawal, so the portfolio can go negative. Buying net worth = home value after selling costs − mortgage balance. Excludes utilities differences, moving costs and rent-control specifics.",
   tableEyebrow:"Year by year",tableNote:"difference = buy − rent",
-  thYear:"Year",thRent:"Rent NW",thBuy:"Buy NW",thDiff:"Difference",
+  thYear:"Year",thInvested:"Invested that year",thRent:"Renter portfolio",thBuy:"Buy NW",thDiff:"Difference",
+  moneyEyebrow:"Where the money goes each month",moneyNote:"first month",buyerPays:"Buyer pays",perMonth:"/ month",
+  mMortgage:"Mortgage payment",mTax:"Property tax",mIns:"Home insurance",mMaint:"Maintenance",mCondo:"Condo fees",
+  renterPays:"Renter pays + invests",mRent:"Rent",investsLabel:"Invests the difference",withdrawsLabel:"Withdraws the shortfall",
+  moneyExplain:"Same <b>{amt}</b> leaves both pockets each month. The buyer spends it all on the home; the renter pays rent and <b>invests what is left</b> — that invested difference, plus the {upfront} the buyer spent upfront (down payment + closing + premium tax), is what grows at {ret} a year into the renter portfolio.",
+  moneyExplainNeg:"Same <b>{amt}</b> leaves both pockets each month, but rent alone is more than the buyer spends — so the renter <b>withdraws the shortfall</b> from the portfolio instead of investing. The portfolio still starts with the {upfront} the buyer spent upfront (down payment + closing + premium tax), growing at {ret} a year before those withdrawals.",
+  chartEyebrow:"The investment story",chartNote:"updates with your inputs",
+  lineTitle:"Net worth year by year",legendRent:"Renter portfolio",legendBuy:"Buyer net worth",
+  chartBreakeven:"Break-even · year {year}",chartYear:"Year {year}",
+  lineTitleA11y:"Line chart: renter portfolio versus buyer net worth by year",
+  lineDescA11y:"After {years} years the renter portfolio is {rent} and buyer net worth is {buy}. {be}",
+  lineBeYes:"Buying pulls ahead in year {year}.",lineBeNo:"Buying does not pull ahead within {years} years.",
+  donutTitle:"Renter portfolio at the end: you put in vs market growth",
+  dContrib:"You put in (upfront + monthly)",dGrowth:"Market growth",dCenter:"Portfolio",
+  donutTitleA11y:"Donut chart: renter portfolio split between contributions and market growth",
+  donutDescA11y:"Contributions {contrib}, market growth {growth}, portfolio {total}.",
+  donutNote:"Of the {total} portfolio, {contrib} is money the renter actually put in and {growth} is growth at {ret} a year, before tax. That growth is the investment return doing its work — it is not guaranteed.",
+  donutNoteLoss:"The renter put in {contrib}, but at {ret} a year the portfolio ends at {total} — a loss of {growth}. The hatched slice is the part of the contributions the market took back. Returns are not guaranteed.",
+  donutNoteNeg:"Net contributions are {contrib} after withdrawals, so a put-in-vs-growth split would mislead — the ring stays plain. The portfolio ends at {total}. Lower the rent or raise the return to see the investing side win.",
   warnIns:"Home price is $1.5 million or more with under 20% down: mortgage insurance is unavailable, so in reality you would need 20% down. No premium is added below — treat the result as hypothetical.",
   warnLowDown:"Down payment is under 5%: that is generally below the minimum for an insured mortgage in Canada. The premium shown uses the top band — treat the result as hypothetical.",
   warnDownCap:"Down payment is more than the home price, so it is capped at the price in the math.",
@@ -840,7 +946,25 @@ var T={
   rTotalRent:"Total des loyers payés",rTotalInterest:"Total des intérêts hypothécaires payés",
   modelNote:"Comment le calcul fonctionne : hypothèque canadienne à capitalisation semestrielle (taux mensuel = (1 + taux/2)^(2/12) − 1), paiements mensuels, taux maintenu toute la période (aucun changement au renouvellement). Dépense mensuelle de l'acheteur = paiement hypothécaire + taxes foncières/12 + assurance/12 + entretien (valeur actuelle de la maison × % ÷ 12) + frais de copropriété. Le loyer augmente une fois par année; les taxes, l'assurance et les frais de copropriété augmentent chaque année au taux de hausse du loyer; la valeur de la maison s'apprécie chaque mois. Le locataire commence avec la mise de fonds + les frais de clôture + la taxe sur la prime SCHL investis, les fait croître à rendement ÷ 12 chaque mois, et ajoute (dépense de l'acheteur − loyer) chaque mois — un montant négatif est un retrait, donc le portefeuille peut devenir négatif. Valeur nette de l'achat = valeur de la maison après frais de vente − solde hypothécaire. Exclut les différences de services publics, les frais de déménagement et les particularités du contrôle des loyers.",
   tableEyebrow:"Année par année",tableNote:"différence = achat − location",
-  thYear:"Année",thRent:"VN location",thBuy:"VN achat",thDiff:"Différence",
+  thYear:"Année",thInvested:"Investi cette année-là",thRent:"Portefeuille du locataire",thBuy:"VN achat",thDiff:"Différence",
+  moneyEyebrow:"Où va l’argent chaque mois",moneyNote:"premier mois",buyerPays:"L’acheteur paie",perMonth:"/ mois",
+  mMortgage:"Paiement hypothécaire",mTax:"Taxes foncières",mIns:"Assurance habitation",mMaint:"Entretien",mCondo:"Frais de copropriété",
+  renterPays:"Le locataire paie + investit",mRent:"Loyer",investsLabel:"Investit la différence",withdrawsLabel:"Retire le manque à gagner",
+  moneyExplain:"Le même <b>{amt}</b> sort des deux poches chaque mois. L’acheteur le dépense au complet pour la maison; le locataire paie son loyer et <b>investit ce qui reste</b> — cette différence investie, plus les {upfront} que l’acheteur a dépensés au départ (mise de fonds + clôture + taxe sur la prime SCHL), croît à {ret} par année pour former le portefeuille du locataire.",
+  moneyExplainNeg:"Le même <b>{amt}</b> sort des deux poches chaque mois, mais le loyer seul dépasse ce que l’acheteur dépense — le locataire <b>retire donc le manque à gagner</b> de son portefeuille au lieu d’investir. Le portefeuille commence quand même avec les {upfront} dépensés au départ par l’acheteur (mise de fonds + clôture + taxe sur la prime SCHL), qui croissent à {ret} par année avant ces retraits.",
+  chartEyebrow:"L’histoire des placements",chartNote:"se met à jour avec vos chiffres",
+  lineTitle:"Valeur nette année par année",legendRent:"Portefeuille du locataire",legendBuy:"Valeur nette de l’acheteur",
+  chartBreakeven:"Seuil · année {year}",chartYear:"Année {year}",
+  lineTitleA11y:"Graphique linéaire : portefeuille du locataire contre valeur nette de l’acheteur, année par année",
+  lineDescA11y:"Après {years} ans, le portefeuille du locataire vaut {rent} et la valeur nette de l’acheteur {buy}. {be}",
+  lineBeYes:"L’achat passe devant à l’année {year}.",lineBeNo:"L’achat ne passe pas devant en {years} ans.",
+  donutTitle:"Portefeuille du locataire à la fin : vos dépôts vs la croissance du marché",
+  dContrib:"Vous avez déposé (initial + mensuel)",dGrowth:"Croissance du marché",dCenter:"Portefeuille",
+  donutTitleA11y:"Graphique en anneau : portefeuille du locataire partagé entre dépôts et croissance du marché",
+  donutDescA11y:"Dépôts {contrib}, croissance du marché {growth}, portefeuille {total}.",
+  donutNote:"Sur le portefeuille de {total}, {contrib} est de l’argent réellement déposé par le locataire et {growth} est de la croissance à {ret} par année, avant impôt. Cette croissance, c’est le rendement des placements qui travaille — il n’est pas garanti.",
+  donutNoteLoss:"Le locataire a déposé {contrib}, mais à {ret} par année le portefeuille finit à {total} — une perte de {growth}. La tranche hachurée est la part des dépôts que le marché a reprise. Les rendements ne sont pas garantis.",
+  donutNoteNeg:"Les dépôts nets sont de {contrib} après les retraits, donc un partage dépôts-vs-croissance serait trompeur — l’anneau reste uni. Le portefeuille finit à {total}. Baissez le loyer ou haussez le rendement pour voir le côté investissement gagner.",
   warnIns:"Le prix est de 1,5 million $ ou plus avec moins de 20 % de mise de fonds : l'assurance hypothécaire n'est pas offerte, donc en réalité il faudrait 20 % de mise de fonds. Aucune prime n'est ajoutée ci-dessous — considérez le résultat comme hypothétique.",
   warnLowDown:"La mise de fonds est sous 5 % : c'est généralement sous le minimum pour une hypothèque assurée au Canada. La prime affichée utilise la tranche maximale — considérez le résultat comme hypothétique.",
   warnDownCap:"La mise de fonds dépasse le prix de la maison, elle est donc plafonnée au prix dans le calcul.",
@@ -905,6 +1029,7 @@ function simulate(inp){
  var upfront=downEff+Math.max(0,inp.closing)+premiumTax;
  var portfolio=upfront,balance=loan,home=price;
  var totalRent=0,totalInterest=0,firstOutlay=0,rows=[],breakeven=null,paidOff=false;
+ var first=null,contrib=upfront,investedYear=0;
  var months=Math.round(inp.years*12);
  for(var m=1;m<=months;m++){
    var yr=Math.floor((m-1)/12),grow=Math.pow(1+inp.rentInc,yr);
@@ -912,14 +1037,18 @@ function simulate(inp){
    var interest=balance*i,payM=0;
    if(balance>0.005){payM=Math.min(payment,balance+interest);balance=balance+interest-payM;if(balance<0.005){balance=0;if(m<months)paidOff=true;}}
    totalInterest+=interest;totalRent+=rentM;
-   var outlay=payM+Math.max(0,inp.propTax)/12*grow+Math.max(0,inp.insurance)/12*grow
-     +home*Math.max(0,inp.maint)/12+Math.max(0,inp.condo)*grow;
-   if(m===1)firstOutlay=outlay;
+   var taxM=Math.max(0,inp.propTax)/12*grow,insM=Math.max(0,inp.insurance)/12*grow;
+   var maintM=home*Math.max(0,inp.maint)/12,condoM=Math.max(0,inp.condo)*grow;
+   var outlay=payM+taxM+insM+maintM+condoM;
+   if(m===1){firstOutlay=outlay;
+     first={pay:payM,tax:taxM,ins:insM,maint:maintM,condo:condoM,rent:rentM,outlay:outlay};}
+   contrib+=(outlay-rentM);investedYear+=(outlay-rentM);
    portfolio=portfolio*(1+inp.ret/12)+(outlay-rentM);
    home=home*Math.pow(1+inp.apprec,1/12);
    if(m%12===0){
      var buyNW=home*(1-inp.selling)-balance;
-     rows.push({year:m/12,rentNW:portfolio,buyNW:buyNW,diff:buyNW-portfolio});
+     rows.push({year:m/12,rentNW:portfolio,buyNW:buyNW,diff:buyNW-portfolio,invested:investedYear});
+     investedYear=0;
      if(breakeven===null&&buyNW>=portfolio)breakeven=m/12;
    }
  }
@@ -928,7 +1057,8 @@ function simulate(inp){
   premium:premium,premiumTax:premiumTax,loan:loan,payment:payment,upfront:upfront,
   firstOutlay:firstOutlay,homeEnd:home,balanceEnd:balance,totalRent:totalRent,
   totalInterest:totalInterest,rows:rows,breakeven:breakeven,paidOff:paidOff,
-  rentNW:last.rentNW,buyNW:last.buyNW,diff:last.diff};
+  rentNW:last.rentNW,buyNW:last.buyNW,diff:last.diff,
+  first:first,contrib:contrib,growth:last.rentNW-contrib};
 }
 function readInputs(){
  return {rent:num("rent",0,1000000),price:num("price",0,100000000),down:num("down",0,100000000),
@@ -945,6 +1075,81 @@ function buildProvinces(){var sel=$("province"),cur=sel.value||"QC";
 function buildAmort(){var sel=$("amort"),cur=sel.value||"25",opts="";
  for(var y=5;y<=30;y++)opts+='<option value="'+y+'">'+y+"</option>";
  sel.innerHTML=opts;sel.value=cur;}
+
+function fmtShort(n){return new Intl.NumberFormat(lang==="fr"?"fr-CA":"en-CA",
+ {style:"currency",currency:"CAD",notation:"compact",maximumFractionDigits:1}).format(n);}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function lineChartSVG(inp,r){
+ var pts=[{year:0,rentNW:r.upfront,buyNW:Math.max(0,inp.price)*(1-inp.selling)-r.loan}].concat(r.rows);
+ var W=640,H=320,L=66,R=16,Tp=16,B=36,iw=W-L-R,ih=H-Tp-B;
+ var lo=Infinity,hi=-Infinity;
+ pts.forEach(function(p){lo=Math.min(lo,p.rentNW,p.buyNW);hi=Math.max(hi,p.rentNW,p.buyNW);});
+ if(lo>0)lo=Math.min(0,lo-(hi-lo)*0.15);
+ if(hi<0)hi=Math.max(0,hi+(hi-lo)*0.15);
+ var pad=(hi-lo)*0.08||1;lo-=pad;hi+=pad;
+ var maxY=Math.max(1,inp.years);
+ function X(y){return L+iw*y/maxY;}
+ function Y(v){return Tp+ih*(1-(v-lo)/(hi-lo));}
+ var s="";
+ for(var g=0;g<=4;g++){var v=lo+(hi-lo)*g/4,y=Y(v);
+   s+='<line class="grid" x1="'+L+'" y1="'+y.toFixed(1)+'" x2="'+(W-R)+'" y2="'+y.toFixed(1)+'"/>'
+     +'<text x="'+(L-8)+'" y="'+(y+4).toFixed(1)+'" text-anchor="end">'+esc(fmtShort(v))+"</text>";}
+ if(lo<0&&hi>0)s+='<line class="zero" x1="'+L+'" y1="'+Y(0).toFixed(1)+'" x2="'+(W-R)+'" y2="'+Y(0).toFixed(1)+'"/>';
+ s+='<line class="axis" x1="'+L+'" y1="'+(Tp+ih)+'" x2="'+(W-R)+'" y2="'+(Tp+ih)+'"/>';
+ var xt=[0];if(maxY>=4)xt.push(Math.round(maxY/2));if(maxY>1)xt.push(maxY);
+ xt.forEach(function(y){s+='<text x="'+X(y).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle">'
+   +esc(fill(t("chartYear"),{year:y}))+"</text>";});
+ if(r.breakeven!==null){var bx=X(r.breakeven),brow=r.rows[r.breakeven-1];
+   s+='<line class="be-line" x1="'+bx.toFixed(1)+'" y1="'+Tp+'" x2="'+bx.toFixed(1)+'" y2="'+(Tp+ih)+'"/>'
+     +'<circle class="be-dot" cx="'+bx.toFixed(1)+'" cy="'+Y(brow.buyNW).toFixed(1)+'" r="5"/>'
+     +'<text class="be-label" x="'+Math.min(Math.max(bx+8,L+2),W-R-150).toFixed(1)+'" y="'+(Tp+14)+'">'
+     +esc(fill(t("chartBreakeven"),{year:r.breakeven}))+"</text>";}
+ function line(key,cls){return '<polyline class="'+cls+'" points="'
+   +pts.map(function(p){return X(p.year).toFixed(1)+","+Y(p[key]).toFixed(1);}).join(" ")+'"/>';}
+ s+=line("rentNW","ln-rent")+line("buyNW","ln-buy");
+ var last=pts[pts.length-1];
+ s+='<circle class="dot-rent" cx="'+X(last.year).toFixed(1)+'" cy="'+Y(last.rentNW).toFixed(1)+'" r="4.5"/>'
+   +'<circle class="dot-buy" cx="'+X(last.year).toFixed(1)+'" cy="'+Y(last.buyNW).toFixed(1)+'" r="4.5"/>';
+ var be=r.breakeven!==null?fill(t("lineBeYes"),{year:r.breakeven}):fill(t("lineBeNo"),{years:inp.years});
+ var desc=fill(t("lineDescA11y"),{years:inp.years,rent:fmt(r.rentNW),buy:fmt(r.buyNW),be:be});
+ return '<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(t("lineTitleA11y"))+'">'
+   +"<title>"+esc(t("lineTitleA11y"))+"</title><desc>"+esc(desc)+"</desc>"+s+"</svg>";
+}
+function donutSVG(r){
+ var C=r.contrib,G=r.growth,P=r.rentNW,cx=110,cy=110,rad=78,circ=2*Math.PI*rad;
+ function seg(cls,frac,offset){if(frac<=0)return "";
+   return '<circle class="'+cls+'" cx="'+cx+'" cy="'+cy+'" r="'+rad+'" stroke-dasharray="'
+     +(frac*circ).toFixed(2)+" "+circ.toFixed(2)+'" stroke-dashoffset="'+(-offset*circ).toFixed(2)
+     +'" transform="rotate(-90 '+cx+" "+cy+')"/>';}
+ var s='<circle class="ring-bg" cx="'+cx+'" cy="'+cy+'" r="'+rad+'"/>';
+ if(P>0&&C>0&&G>=0){var fc=C/P;s+=seg("seg-contrib",fc,0)+seg("seg-growth",1-fc,fc);}
+ else if(P>0&&C>0&&G<0){var fp=P/C;s+=seg("seg-contrib",fp,0)+seg("seg-loss",1-fp,fp);}
+ var desc=fill(t("donutDescA11y"),{contrib:fmt(C),growth:fmt(G),total:fmt(P)});
+ s+='<text class="center-lbl" x="'+cx+'" y="'+(cy-8)+'" text-anchor="middle">'+esc(t("dCenter"))+"</text>"
+   +'<text class="center-amt" x="'+cx+'" y="'+(cy+22)+'" text-anchor="middle">'+esc(fmt(P))+"</text>";
+ return '<svg viewBox="0 0 220 220" role="img" aria-label="'+esc(t("donutTitleA11y"))+'">'
+   +"<title>"+esc(t("donutTitleA11y"))+"</title><desc>"+esc(desc)+"</desc>"+s+"</svg>";
+}
+function renderMoneyCharts(inp,r){
+ var f=r.first,diff=f.outlay-f.rent;
+ $("mBuyerTotal").textContent=fmt(f.outlay);
+ $("mRenterTotal").textContent=fmt(f.outlay);
+ $("mMortgageV").textContent=fmt(f.pay);$("mTaxV").textContent=fmt(f.tax);
+ $("mInsV").textContent=fmt(f.ins);$("mMaintV").textContent=fmt(f.maint);
+ $("mCondoV").textContent=fmt(f.condo);$("mRentV").textContent=fmt(f.rent);
+ $("mInvestLabel").textContent=t(diff>=0?"investsLabel":"withdrawsLabel");
+ $("mInvestV").textContent=fmt(Math.abs(diff));
+ $("moneyExplain").innerHTML=fill(t(diff>=0?"moneyExplain":"moneyExplainNeg"),
+   {amt:fmt(f.outlay),upfront:fmt(r.upfront),ret:pct1(inp.ret)});
+ $("lineChart").innerHTML=lineChartSVG(inp,r);
+ $("donutChart").innerHTML=donutSVG(r);
+ $("dContribV").textContent=fmt(r.contrib);
+ $("dGrowthV").textContent=fmt(r.growth);
+ var noteKey=(r.rentNW>0&&r.contrib>0&&r.growth>=0)?"donutNote"
+   :(r.rentNW>0&&r.contrib>0&&r.growth<0)?"donutNoteLoss":"donutNoteNeg";
+ $("donutNote").textContent=fill(t(noteKey),
+   {total:fmt(r.rentNW),contrib:fmt(r.contrib),growth:fmt(Math.abs(r.growth)),ret:pct1(inp.ret)});
+}
 function render(){
  var inp=readInputs(),r=simulate(inp);
  $("downPct").textContent=fill(t("downPct"),{pct:pct1(inp.price>0?inp.down/inp.price:0)});
@@ -976,8 +1181,10 @@ function render(){
  $("detailBody").innerHTML=rows.map(function(x){
    return "<tr><td>"+x[0]+"</td><td>"+fmt(x[1])+"</td></tr>";}).join("");
  $("yearBody").innerHTML=r.rows.map(function(x){
-   return '<tr'+(x.year===r.breakeven?' class="hl"':"")+'><td>'+x.year+"</td><td>"+fmt(x.rentNW)
-     +"</td><td>"+fmt(x.buyNW)+'</td><td class="'+(x.diff>=0?"pos":"")+'">'+fmt(x.diff)+"</td></tr>";}).join("");
+   return '<tr'+(x.year===r.breakeven?' class="hl"':"")+'><td>'+x.year+"</td><td>"+fmt(x.invested)
+     +"</td><td>"+fmt(x.rentNW)+"</td><td>"+fmt(x.buyNW)+'</td><td class="'+(x.diff>=0?"pos":"")+'">'
+     +fmt(x.diff)+"</td></tr>";}).join("");
+ renderMoneyCharts(inp,r);
 }
 function currentTheme(){return document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";}
 function updateThemeBtn(){var dark=currentTheme()==="dark",btn=$("themeBtn");
