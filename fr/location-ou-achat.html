@@ -530,6 +530,46 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
 .donut-legend .mrow span{display:inline-flex;align-items:center;gap:9px}
 .ytable{min-width:560px}
 .srcline{font-size:13.5px;color:var(--muted);margin-top:16px;line-height:1.7}
+
+/* ---------- A+B+C story ---------- */
+:root{--green:#147a4d;--navy:#2f6fbd}
+.verdict-reason{font-size:16px;line-height:1.55;color:var(--ink2);margin:10px 0 0;max-width:58ch}
+.verdict-reason b{color:var(--ink)}
+.eqbars{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:16px 0 6px}
+.eqcol{min-width:0}.eqtrack{height:240px;display:flex;flex-direction:column-reverse;border:1px solid var(--line);background:var(--wash);overflow:hidden}
+.eqseg{display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-size:12.5px;font-weight:700;line-height:1.25;padding:2px 6px;overflow:hidden;min-height:0}
+.eqseg small{display:block;font-weight:600;opacity:.92}
+.seg-mort{background:var(--navy)}.seg-tax{background:#5b8cc4}.seg-ins{background:#87aacd}.seg-maint{background:#b3c9e2;color:#102a4c}.seg-condo{background:#d3e0ef;color:#102a4c}
+.seg-rent{background:#7d7668}.seg-invest{background:var(--green);font-size:15px}
+.seg-withdraw{background:repeating-linear-gradient(45deg,#b0051a 0 7px,#7d0413 7px 14px)}
+.eqcap{text-align:center;font-weight:800;margin-top:8px}.eqcap span{display:block;font-size:12.5px;color:var(--muted);font-weight:600}
+.race-score{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+.race-card{border:1px solid var(--line);background:var(--wash);padding:12px 14px;min-width:0}
+.race-card span{display:block;font-size:11px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+.race-card b{display:block;font-family:var(--serif);font-size:clamp(24px,4.4vw,36px);line-height:1.1;overflow-wrap:anywhere}
+.race-card.rent b{color:var(--green)}.race-card.buy b{color:var(--navy)}
+.race-ahead{font-weight:700;margin:8px 0 0;color:var(--ink2)}
+.race-controls{display:flex;align-items:center;gap:14px;margin-top:4px}
+.race-controls input[type=range]{flex:1;min-width:0}
+.race-play{flex:none;border:1px solid var(--line-strong);background:var(--ink);color:var(--paper);font-weight:800;padding:9px 16px;cursor:pointer;border-radius:var(--radius)}
+.race-play:hover{background:var(--red);border-color:var(--red);color:#fff}
+.race-year{flex:none;font-weight:800;font-variant-numeric:tabular-nums}
+.chartwrap .ln-rent{stroke:var(--green)}.chartwrap .ln-buy{stroke:var(--navy)}
+.chartwrap .dot-rent{fill:var(--green)}.chartwrap .dot-buy{fill:var(--navy)}
+.chartwrap .ln-future{opacity:.16;stroke-dasharray:4 5}
+.chartwrap .cursor{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+.chartwrap .be-flash{animation:beflash .8s ease-in-out 3}
+@keyframes beflash{0%,100%{opacity:1}50%{opacity:.15}}
+.legend .sw{background:var(--green)}.legend .sw.buy{background:var(--navy)}
+.donut-box .seg-growth{stroke:var(--green)}
+.scen-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.scen-card{border:1px solid var(--line);background:var(--wash);padding:14px;min-width:0}
+.scen-card.mid{border-color:var(--line-strong);box-shadow:inset 0 -4px 0 var(--green)}
+.scen-ret{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1}
+.scen-card .mrow{font-size:13.5px}
+.scen-win{font-weight:850;margin:10px 0 0;line-height:1.35}
+.scen-win.rent{color:var(--green)}.scen-win.buy{color:var(--navy)}
+@media(max-width:640px){.scen-grid{grid-template-columns:1fr}.eqbars{gap:12px}.eqtrack{height:205px}.race-controls{gap:9px}.race-play{padding:9px 11px}}
 </style>
 </head>
 <body>
@@ -673,6 +713,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     <div class="stub">
       <div class="stub-head"><p class="eyebrow" data-i="verdictEyebrow">Louer et investir ou acheter</p><span class="boxno" id="horizon"></span></div>
       <div class="verdict" id="verdict"></div>
+      <p class="verdict-reason" id="verdictReason"></p>
       <p class="breakeven" id="breakeven"></p>
       <div id="warnBox"></div>
       <div class="nwgrid">
@@ -688,6 +729,7 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     </div>
     <div class="stub">
       <div class="stub-head"><p class="eyebrow" data-i="moneyEyebrow">Où va l’argent chaque mois</p><span class="boxno" data-i="moneyNote">premier mois</span></div>
+      <div class="eqbars" id="eqBars" role="img"></div>
       <div class="moneygrid">
         <div class="moneycol">
           <p class="money-title" data-i="buyerPays">L’acheteur paie</p>
@@ -709,9 +751,23 @@ tr:first-child td{border-top:1px solid var(--line-strong);font-weight:700}
     </div>
     <div class="stub">
       <div class="stub-head"><p class="eyebrow" data-i="chartEyebrow">L’histoire des placements</p><span class="boxno" data-i="chartNote">se met à jour avec vos chiffres</span></div>
-      <p class="chart-title" data-i="lineTitle">Valeur nette année par année</p>
+      <p class="chart-title" data-i="raceTitle">Valeur nette année par année</p>
+      <div class="race-score">
+        <div class="race-card rent"><span data-i="raceRentLabel">Portefeuille du locataire</span><b id="raceRentV">$0</b></div>
+        <div class="race-card buy"><span data-i="raceBuyLabel">Valeur nette de l’acheteur</span><b id="raceBuyV">$0</b></div>
+      </div>
+      <p class="race-ahead" id="raceAhead" aria-live="polite"></p>
       <div class="chartwrap" id="lineChart"></div>
       <div class="legend"><span><i class="sw"></i><span data-i="legendRent">Portefeuille du locataire</span></span><span><i class="sw buy"></i><span data-i="legendBuy">Valeur nette de l’acheteur</span></span></div>
+      <div class="race-controls">
+        <button type="button" class="race-play" id="racePlay">▶ Lancer la course</button>
+        <input type="range" id="raceYear" min="0" max="10" step="1" value="10" aria-label="Année de la course">
+        <span class="race-year" id="raceYearLabel"></span>
+      </div>
+            <p class="chart-title" data-i="scenTitle">Et si le marché fait pire — ou mieux?</p>
+      <p class="money-note" data-i="scenSub">Même maison, même loyer, tout est pareil — seul le rendement des placements change.</p>
+      <div class="scen-grid" id="scenGrid"></div>
+      <p class="money-note" data-i="scenNote">Les rendements ne sont pas garantis et sont avant impôt.</p>
       <p class="chart-title" data-i="donutTitle">Portefeuille du locataire à la fin : vos dépôts vs la croissance du marché</p>
       <div class="donut-flex">
         <div class="donut-box" id="donutChart"></div>
@@ -873,6 +929,21 @@ var T={
   donutNote:"Of the {total} portfolio, {contrib} is money the renter actually put in and {growth} is growth at {ret} a year, before tax. That growth is the investment return doing its work — it is not guaranteed.",
   donutNoteLoss:"The renter put in {contrib}, but at {ret} a year the portfolio ends at {total} — a loss of {growth}. The hatched slice is the part of the contributions the market took back. Returns are not guaranteed.",
   donutNoteNeg:"Net contributions are {contrib} after withdrawals, so a put-in-vs-growth split would mislead — the ring stays plain. The portfolio ends at {total}. Lower the rent or raise the return to see the investing side win.",
+  verdictReasonRent:"Mainly because the renter invests <b>{monthly} a month</b> — plus the {upfront} upfront — growing at {ret} a year, instead of spending it all on the home.",
+  verdictReasonRentNeg:"Even though rent runs ahead and the renter withdraws <b>{monthly} a month</b>, the {upfront} invested upfront at {ret} a year still leaves renting ahead.",
+  verdictReasonBuy:"Home equity wins this one: the buyer pulls ahead in <b>year {year}</b> and stays ahead, even though the renter invests {monthly} a month plus {upfront} upfront at {ret} a year.",
+  verdictReasonBuyNeg:"Home equity wins this one: rent runs ahead of the buyer outlay, so the renter withdraws <b>{monthly} a month</b> instead of investing, and buying pulls ahead in year {year}.",
+  verdictReasonTie:"The renter investing {monthly} a month and the buyer building home equity land in the same place — small assumption changes flip it.",
+  eqBuyer:"Buyer",eqRenter:"Renter",eqSame:"same {amt} / month",eqRentOnly:"rent {amt} / month",
+  eqAria:"Equal monthly bars: buyer spends {amt} on the home; renter pays {rent} rent and {verb} {diff}.",
+  raceTitle:"The race: net worth year by year",racePlay:"▶ Play the race",racePause:"❚❚ Pause",raceReplay:"↺ Replay",
+  raceRentLabel:"Renter portfolio",raceBuyLabel:"Buyer net worth",raceYear:"Year {year}",
+  raceAheadRent:"Renter ahead by {amt}",raceAheadBuy:"Buyer ahead by {amt}",raceAheadTie:"Dead heat",
+  raceSliderAria:"Race year",scenTitle:"What if the market does worse — or better?",
+  scenSub:"Same home, same rent, same everything — only the investment return changes.",
+  scenReturn:"{ret} return",scenRent:"Renter ends",scenBuy:"Buyer ends",
+  scenRentWins:"Renting wins by {amt}",scenBuyWins:"Buying wins by {amt}",scenTie:"Dead heat",
+  scenNote:"Returns are not guaranteed and are shown before tax. The middle card is your return input; the other two test 2 points lower and higher.",
   warnIns:"Home price is $1.5 million or more with under 20% down: mortgage insurance is unavailable, so in reality you would need 20% down. No premium is added below — treat the result as hypothetical.",
   warnLowDown:"Down payment is under 5%: that is generally below the minimum for an insured mortgage in Canada. The premium shown uses the top band — treat the result as hypothetical.",
   warnDownCap:"Down payment is more than the home price, so it is capped at the price in the math.",
@@ -965,6 +1036,21 @@ var T={
   donutNote:"Sur le portefeuille de {total}, {contrib} est de l’argent réellement déposé par le locataire et {growth} est de la croissance à {ret} par année, avant impôt. Cette croissance, c’est le rendement des placements qui travaille — il n’est pas garanti.",
   donutNoteLoss:"Le locataire a déposé {contrib}, mais à {ret} par année le portefeuille finit à {total} — une perte de {growth}. La tranche hachurée est la part des dépôts que le marché a reprise. Les rendements ne sont pas garantis.",
   donutNoteNeg:"Les dépôts nets sont de {contrib} après les retraits, donc un partage dépôts-vs-croissance serait trompeur — l’anneau reste uni. Le portefeuille finit à {total}. Baissez le loyer ou haussez le rendement pour voir le côté investissement gagner.",
+  verdictReasonRent:"Surtout parce que le locataire investit <b>{monthly} par mois</b> — plus les {upfront} au départ — qui croissent à {ret} par année, au lieu de tout dépenser pour la maison.",
+  verdictReasonRentNeg:"Même si le loyer dépasse la dépense de l’acheteur et que le locataire retire <b>{monthly} par mois</b>, les {upfront} investis au départ à {ret} par année laissent quand même la location devant.",
+  verdictReasonBuy:"L’équité dans la maison gagne : l’acheteur passe devant à <b>l’année {year}</b> et y reste, même si le locataire investit {monthly} par mois plus {upfront} au départ à {ret} par année.",
+  verdictReasonBuyNeg:"L’équité dans la maison gagne : le loyer dépasse la dépense de l’acheteur, donc le locataire retire <b>{monthly} par mois</b> au lieu d’investir, et l’achat passe devant à l’année {year}.",
+  verdictReasonTie:"Le locataire qui investit {monthly} par mois et l’acheteur qui bâtit son équité arrivent au même point — de petits changements d’hypothèses renversent le résultat.",
+  eqBuyer:"Acheteur",eqRenter:"Locataire",eqSame:"même {amt} / mois",eqRentOnly:"loyer {amt} / mois",
+  eqAria:"Barres mensuelles égales : l’acheteur dépense {amt} pour la maison; le locataire paie {rent} de loyer et {verb} {diff}.",
+  raceTitle:"La course : valeur nette année par année",racePlay:"▶ Lancer la course",racePause:"❚❚ Pause",raceReplay:"↺ Rejouer",
+  raceRentLabel:"Portefeuille du locataire",raceBuyLabel:"Valeur nette de l’acheteur",raceYear:"Année {year}",
+  raceAheadRent:"Locataire devant par {amt}",raceAheadBuy:"Acheteur devant par {amt}",raceAheadTie:"Égalité parfaite",
+  raceSliderAria:"Année de la course",scenTitle:"Et si le marché fait pire — ou mieux?",
+  scenSub:"Même maison, même loyer, tout est pareil — seul le rendement des placements change.",
+  scenReturn:"Rendement de {ret}",scenRent:"Locataire à la fin",scenBuy:"Acheteur à la fin",
+  scenRentWins:"Louer gagne par {amt}",scenBuyWins:"Acheter gagne par {amt}",scenTie:"Égalité parfaite",
+  scenNote:"Les rendements ne sont pas garantis et sont avant impôt. La carte du milieu est votre rendement saisi; les deux autres testent 2 points de moins et de plus.",
   warnIns:"Le prix est de 1,5 million $ ou plus avec moins de 20 % de mise de fonds : l'assurance hypothécaire n'est pas offerte, donc en réalité il faudrait 20 % de mise de fonds. Aucune prime n'est ajoutée ci-dessous — considérez le résultat comme hypothétique.",
   warnLowDown:"La mise de fonds est sous 5 % : c'est généralement sous le minimum pour une hypothèque assurée au Canada. La prime affichée utilise la tranche maximale — considérez le résultat comme hypothétique.",
   warnDownCap:"La mise de fonds dépasse le prix de la maison, elle est donc plafonnée au prix dans le calcul.",
@@ -1079,7 +1165,8 @@ function buildAmort(){var sel=$("amort"),cur=sel.value||"25",opts="";
 function fmtShort(n){return new Intl.NumberFormat(lang==="fr"?"fr-CA":"en-CA",
  {style:"currency",currency:"CAD",notation:"compact",maximumFractionDigits:1}).format(n);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
-function lineChartSVG(inp,r){
+var race={pts:[],year:0,timer:null,inp:null,r:null};
+function lineChartSVG(inp,r,selYear){
  var pts=[{year:0,rentNW:r.upfront,buyNW:Math.max(0,inp.price)*(1-inp.selling)-r.loan}].concat(r.rows);
  var W=640,H=320,L=66,R=16,Tp=16,B=36,iw=W-L-R,ih=H-Tp-B;
  var lo=Infinity,hi=-Infinity;
@@ -1100,16 +1187,22 @@ function lineChartSVG(inp,r){
  xt.forEach(function(y){s+='<text x="'+X(y).toFixed(1)+'" y="'+(H-12)+'" text-anchor="middle">'
    +esc(fill(t("chartYear"),{year:y}))+"</text>";});
  if(r.breakeven!==null){var bx=X(r.breakeven),brow=r.rows[r.breakeven-1];
-   s+='<line class="be-line" x1="'+bx.toFixed(1)+'" y1="'+Tp+'" x2="'+bx.toFixed(1)+'" y2="'+(Tp+ih)+'"/>'
-     +'<circle class="be-dot" cx="'+bx.toFixed(1)+'" cy="'+Y(brow.buyNW).toFixed(1)+'" r="5"/>'
+   var flash=selYear===r.breakeven?' class="be-flash"':'';
+   s+='<g'+flash+'><line class="be-line" x1="'+bx.toFixed(1)+'" y1="'+Tp+'" x2="'+bx.toFixed(1)+'" y2="'+(Tp+ih)+'"/>'
+     +'<circle class="be-dot" cx="'+bx.toFixed(1)+'" cy="'+Y(brow.buyNW).toFixed(1)+'" r="5"/></g>'
      +'<text class="be-label" x="'+Math.min(Math.max(bx+8,L+2),W-R-150).toFixed(1)+'" y="'+(Tp+14)+'">'
      +esc(fill(t("chartBreakeven"),{year:r.breakeven}))+"</text>";}
- function line(key,cls){return '<polyline class="'+cls+'" points="'
-   +pts.map(function(p){return X(p.year).toFixed(1)+","+Y(p[key]).toFixed(1);}).join(" ")+'"/>';}
- s+=line("rentNW","ln-rent")+line("buyNW","ln-buy");
- var last=pts[pts.length-1];
- s+='<circle class="dot-rent" cx="'+X(last.year).toFixed(1)+'" cy="'+Y(last.rentNW).toFixed(1)+'" r="4.5"/>'
-   +'<circle class="dot-buy" cx="'+X(last.year).toFixed(1)+'" cy="'+Y(last.buyNW).toFixed(1)+'" r="4.5"/>';
+ function line(key,cls,upto){var sub=upto===undefined?pts:pts.filter(function(p){return p.year<=upto;});
+   if(sub.length<2)sub=pts.slice(0,2);
+   return '<polyline class="'+cls+'" points="'
+   +sub.map(function(p){return X(p.year).toFixed(1)+","+Y(p[key]).toFixed(1);}).join(" ")+'"/>';}
+ var sel=(selYear===undefined||selYear===null)?maxY:Math.max(0,Math.min(maxY,selYear));
+ s+=line("rentNW","ln-rent ln-future")+line("buyNW","ln-buy ln-future");
+ s+='<line class="cursor" x1="'+X(sel).toFixed(1)+'" y1="'+Tp+'" x2="'+X(sel).toFixed(1)+'" y2="'+(Tp+ih)+'"/>';
+ s+=line("rentNW","ln-rent",sel)+line("buyNW","ln-buy",sel);
+ var cur=pts[sel]||pts[pts.length-1];
+ s+='<circle class="dot-rent" cx="'+X(cur.year).toFixed(1)+'" cy="'+Y(cur.rentNW).toFixed(1)+'" r="5.5"/>'
+   +'<circle class="dot-buy" cx="'+X(cur.year).toFixed(1)+'" cy="'+Y(cur.buyNW).toFixed(1)+'" r="5.5"/>';
  var be=r.breakeven!==null?fill(t("lineBeYes"),{year:r.breakeven}):fill(t("lineBeNo"),{years:inp.years});
  var desc=fill(t("lineDescA11y"),{years:inp.years,rent:fmt(r.rentNW),buy:fmt(r.buyNW),be:be});
  return '<svg viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(t("lineTitleA11y"))+'">'
@@ -1130,6 +1223,63 @@ function donutSVG(r){
  return '<svg viewBox="0 0 220 220" role="img" aria-label="'+esc(t("donutTitleA11y"))+'">'
    +"<title>"+esc(t("donutTitleA11y"))+"</title><desc>"+esc(desc)+"</desc>"+s+"</svg>";
 }
+
+function eqSeg(cls,val,total,label){
+ if(val<=0.5||total<=0)return "";
+ var h=Math.max(0,val/total*100),inner=h>=11?esc(label)+"<small>"+esc(fmt(val))+"</small>":"";
+ return '<div class="eqseg '+cls+'" style="height:'+h.toFixed(2)+'%" title="'+esc(label+" "+fmt(val))+'"><div>'+inner+"</div></div>";
+}
+function renderEqBars(inp,r){
+ var f=r.first,diff=f.outlay-f.rent,total=Math.max(f.outlay,f.rent,1);
+ var buyer=eqSeg("seg-mort",f.pay,total,t("mMortgage"))+eqSeg("seg-tax",f.tax,total,t("mTax"))
+  +eqSeg("seg-ins",f.ins,total,t("mIns"))+eqSeg("seg-maint",f.maint,total,t("mMaint"))
+  +eqSeg("seg-condo",f.condo,total,t("mCondo"));
+ var renter;
+ if(diff>=0)renter=eqSeg("seg-rent",f.rent,total,t("mRent"))+eqSeg("seg-invest",diff,total,t("investsLabel"));
+ else renter=eqSeg("seg-rent",f.outlay,total,t("mRent"))+eqSeg("seg-withdraw",-diff,total,t("withdrawsLabel"));
+ var capR=diff>=0?fill(t("eqSame"),{amt:fmt(f.outlay)}):fill(t("eqRentOnly"),{amt:fmt(f.rent)});
+ $("eqBars").innerHTML=
+  '<div class="eqcol"><div class="eqtrack">'+buyer+'</div><div class="eqcap">'+esc(t("eqBuyer"))
+  +"<span>"+esc(fill(t("eqSame"),{amt:fmt(f.outlay)}))+"</span></div></div>"
+  +'<div class="eqcol"><div class="eqtrack">'+renter+'</div><div class="eqcap">'+esc(t("eqRenter"))
+  +"<span>"+esc(capR)+"</span></div></div>";
+ $("eqBars").setAttribute("aria-label",fill(t("eqAria"),
+  {amt:fmt(f.outlay),rent:fmt(f.rent),verb:t(diff>=0?"investsLabel":"withdrawsLabel"),diff:fmt(Math.abs(diff))}));
+}
+function renderScenarios(inp,r){
+ var rets=[Math.max(-0.5,inp.ret-0.02),inp.ret,Math.min(1,inp.ret+0.02)];
+ $("scenGrid").innerHTML=rets.map(function(ret,idx){
+  var sr=idx===1?r:simulate(Object.assign({},inp,{ret:ret}));
+  var win=Math.abs(sr.diff)<0.5?'<p class="scen-win">'+esc(t("scenTie"))+"</p>"
+   :sr.diff>0?'<p class="scen-win buy">'+esc(fill(t("scenBuyWins"),{amt:fmt(sr.diff)}))+"</p>"
+   :'<p class="scen-win rent">'+esc(fill(t("scenRentWins"),{amt:fmt(-sr.diff)}))+"</p>";
+  return '<div class="scen-card'+(idx===1?" mid":"")+'"><div class="scen-ret">'
+   +esc(fill(t("scenReturn"),{ret:pct1(ret)}))+"</div>"
+   +'<div class="mrow"><span>'+esc(t("scenRent"))+"</span><b>"+esc(fmt(sr.rentNW))+"</b></div>"
+   +'<div class="mrow"><span>'+esc(t("scenBuy"))+"</span><b>"+esc(fmt(sr.buyNW))+"</b></div>"+win+"</div>";
+ }).join("");
+}
+function stopRace(){if(race.timer){clearInterval(race.timer);race.timer=null;}}
+function renderRace(){
+ if(!race.r)return;
+ var y=Math.max(0,Math.min(race.inp.years,race.year));race.year=y;
+ var p=race.pts[y]||race.pts[race.pts.length-1];
+ $("lineChart").innerHTML=lineChartSVG(race.inp,race.r,y);
+ $("raceRentV").textContent=fmt(p.rentNW);
+ $("raceBuyV").textContent=fmt(p.buyNW);
+ var d=p.buyNW-p.rentNW;
+ $("raceAhead").textContent=Math.abs(d)<0.5?t("raceAheadTie")
+  :d>0?fill(t("raceAheadBuy"),{amt:fmt(d)}):fill(t("raceAheadRent"),{amt:fmt(-d)});
+ var sl=$("raceYear");sl.max=race.inp.years;sl.value=y;
+ sl.setAttribute("aria-label",t("raceSliderAria"));
+ $("raceYearLabel").textContent=fill(t("raceYear"),{year:y});
+ $("racePlay").textContent=race.timer?t("racePause"):(y>=race.inp.years?t("raceReplay"):t("racePlay"));
+}
+function setupRace(inp,r){
+ stopRace();race.inp=inp;race.r=r;
+ race.pts=[{year:0,rentNW:r.upfront,buyNW:Math.max(0,inp.price)*(1-inp.selling)-r.loan}].concat(r.rows);
+ race.year=inp.years;renderRace();
+}
 function renderMoneyCharts(inp,r){
  var f=r.first,diff=f.outlay-f.rent;
  $("mBuyerTotal").textContent=fmt(f.outlay);
@@ -1141,7 +1291,9 @@ function renderMoneyCharts(inp,r){
  $("mInvestV").textContent=fmt(Math.abs(diff));
  $("moneyExplain").innerHTML=fill(t(diff>=0?"moneyExplain":"moneyExplainNeg"),
    {amt:fmt(f.outlay),upfront:fmt(r.upfront),ret:pct1(inp.ret)});
- $("lineChart").innerHTML=lineChartSVG(inp,r);
+ renderEqBars(inp,r);
+ setupRace(inp,r);
+ renderScenarios(inp,r);
  $("donutChart").innerHTML=donutSVG(r);
  $("dContribV").textContent=fmt(r.contrib);
  $("dGrowthV").textContent=fmt(r.growth);
@@ -1156,6 +1308,13 @@ function render(){
  $("horizon").textContent=fill(t("horizon"),{years:inp.years});
  var vKey=Math.abs(r.diff)<0.5?"verdictTie":(r.diff>0?"verdictBuy":"verdictRent");
  $("verdict").innerHTML=fill(t(vKey),{amt:fmt(Math.abs(r.diff)),years:inp.years});
+ var mdiff=r.first.outlay-r.first.rent;
+ var reasonKey=Math.abs(r.diff)<0.5?"verdictReasonTie"
+  :r.diff<0?(mdiff>=0?"verdictReasonRent":"verdictReasonRentNeg")
+  :(mdiff>=0?"verdictReasonBuy":"verdictReasonBuyNeg");
+ $("verdictReason").innerHTML=fill(t(reasonKey),
+  {monthly:fmt(Math.abs(mdiff)),upfront:fmt(r.upfront),ret:pct1(inp.ret),
+   year:r.breakeven!==null?r.breakeven:inp.years});
  $("breakeven").innerHTML=r.breakeven!==null
    ?fill(t("breakevenYes"),{year:r.breakeven})
    :fill(t("breakevenNo"),{years:inp.years});
@@ -1208,6 +1367,19 @@ $("eraseBtn").addEventListener("click",function(){
  $("amort").value="25";$("province").value="QC";
  render();var msg=$("erasedMsg");msg.textContent=t("erased");msg.hidden=false;});
 document.addEventListener("input",function(e){if(e.target.id!=="eraseBtn")$("erasedMsg").hidden=true;});
+$("raceYear").addEventListener("input",function(){stopRace();race.year=parseInt(this.value,10)||0;renderRace();});
+$("racePlay").addEventListener("click",function(){
+ if(race.timer){stopRace();renderRace();return;}
+ if(race.year>=race.inp.years)race.year=0;
+ renderRace();
+ var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+ race.timer=setInterval(function(){
+   if(race.year>=race.inp.years){stopRace();renderRace();return;}
+   race.year++;renderRace();
+   if(race.year>=race.inp.years){stopRace();renderRace();}
+ },reduced?1100:650);
+ renderRace();
+});
 buildAmort();buildProvinces();
 setLang("fr");
 </script>
