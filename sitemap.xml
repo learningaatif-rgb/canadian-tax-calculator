@@ -145,4 +145,22 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/fr/outils"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://refundready.ca/tools"/>
   </url>
+  <url>
+    <loc>https://refundready.ca/quebec-take-home-pay</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://refundready.ca/quebec-take-home-pay"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/fr/salaire-net-quebec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refundready.ca/quebec-take-home-pay"/>
+  </url>
+  <url>
+    <loc>https://refundready.ca/fr/salaire-net-quebec</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://refundready.ca/quebec-take-home-pay"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://refundready.ca/fr/salaire-net-quebec"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://refundready.ca/quebec-take-home-pay"/>
+  </url>
 </urlset>
